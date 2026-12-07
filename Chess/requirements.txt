@@ -1,0 +1,3 @@
+-r ../requirements.txt
+chess>=1.11
+JPype1>=1.5

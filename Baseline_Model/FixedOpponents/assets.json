@@ -1,0 +1,398 @@
+[
+  {
+    "path": "_shared/Ludii-1.3.14/downloads/Ludii-1.3.14.jar",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 21666905,
+    "sha256": "248a8bde801f347bc380a4957fdb48012b4bdf234a5591c9bf7479913d73068e"
+  },
+  {
+    "path": "Chess/Stockfish-19/downloads/stockfish-windows-x86-64-universal.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip",
+    "size": 81431614,
+    "sha256": "3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7"
+  },
+  {
+    "path": "Chess/Berserk-14/downloads/berserk-14-avx2.exe",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/jhonnold/berserk/releases/download/14/berserk-14-avx2.exe",
+    "size": 26567470,
+    "sha256": "129df854a536d72143d431d1b764ddbd7e50e2f54c28e6ac9ffb50d7a85d6462"
+  },
+  {
+    "path": "Chess/Ethereal-13/downloads/Ethereal-avx2.exe",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/AndyGrant/Ethereal/releases/download/v13.00/Ethereal-avx2.exe",
+    "size": 369606,
+    "sha256": "0ab8a004c8e67f715ec2f61442d06c4be766d3aec4e06761828b740faa1cab23"
+  },
+  {
+    "path": "Xiangqi/Pikafish-2026-09-06/downloads/Pikafish.2026-09-06.7z",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2026-09-06/Pikafish.2026-09-06.7z",
+    "size": 53603424,
+    "sha256": "41952bbfe2520faceb5902c69e6ab4845cc999841d2b49a95cc1be7867a25e5b"
+  },
+  {
+    "path": "Xiangqi/Fairy-Stockfish-XQ/downloads/fairy-stockfish-largeboard_x86-64-bmi2.exe",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/fairy-stockfish-largeboard_x86-64-bmi2.exe",
+    "size": 24401920,
+    "sha256": "3e95f29fc5ce4d8f7fb3df433bc8323f4ff0386cfa1bd8195316e7db35d3d503"
+  },
+  {
+    "path": "_shared/Fairy-Stockfish-14/downloads/fairy-stockfish-largeboard_x86-64-bmi2.exe",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-bmi2.exe",
+    "size": 1868288,
+    "sha256": "c9a88647985e12120cff34324bf9200ba2f3ddb50f3b33c4c47f44e14c0af20c"
+  },
+  {
+    "path": "Shogi/Apery-WCSC28/downloads/apery_wcsc28.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/HiraokaTakuya/Apery/releases/download/WCSC28/apery_wcsc28.zip",
+    "size": 640023888,
+    "sha256": "5de83bf2d3919272a23b095fa19949a82db2c42ded75825143469396fb2be7e9"
+  },
+  {
+    "path": "Shogi/Gikou-2.0.2/downloads/gikou2_win.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/gikou-official/Gikou/releases/download/v2.0.2/gikou2_win.zip",
+    "size": 175686072,
+    "sha256": "3bbb667bfd77e0236b052593b5c61b7fe1827ed72b5b5f437760c60974852757"
+  },
+  {
+    "path": "Shogi/Sunfish4/downloads/sunfish4_v0.1.3_win64.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/sunfish-shogi/sunfish4/releases/download/v0.1.3/sunfish4_v0.1.3_win64.zip",
+    "size": 33474725,
+    "sha256": "7c03f2313fe70ffce79d38e43f5e71f217c6ff64ae34db77f89fc64d52303dbf"
+  },
+  {
+    "path": "Go/KataGo-1.18.1/downloads/katago-v1.18.1-eigenavx2-windows-x64.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/lightvector/KataGo/releases/download/v1.18.1/katago-v1.18.1-eigenavx2-windows-x64.zip",
+    "size": 5899607,
+    "sha256": "0d62ffa41ee04dd89dd1b80fe45e306c837231cb1e2dccb4f5780d0ca7c313db"
+  },
+  {
+    "path": "Go/LeelaZero-0.17/downloads/leela-zero-0.17-cpuonly-win64.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/leela-zero/leela-zero/releases/download/v0.17/leela-zero-0.17-cpuonly-win64.zip",
+    "size": 11914130,
+    "sha256": "378c2fcc91cb0047bfbe7dd69b415ef27234fa49281bca25ccf9f047178ab161"
+  },
+  {
+    "path": "Go/Pachi-12.90/downloads/pachi-12.90-win64-avx.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/pasky/pachi/releases/download/pachi-12.90/pachi-12.90-win64-avx.zip",
+    "size": 63332061,
+    "sha256": "e07ef723ae293af42e192ef01c94348f158fe04ae7177f2fa7cfd04c312b902b"
+  },
+  {
+    "path": "Checker/CheckersSystemTal/downloads/Checkers-System-Tal-1.0-win64.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://github.com/Chris-Whittington-Chess/Checkers-System-Tal/releases/download/v1.0.0/Checkers-System-Tal-1.0-win64.zip",
+    "size": 13624340,
+    "sha256": "273d53330abcd317369ac75b7b49751f401bb84c66b55aafbd1d170c5c1ff5be"
+  },
+  {
+    "path": "Checker/Cake-1.89f/downloads/cake_189f.zip",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://www.fierz.ch/cake_189f.zip",
+    "size": 2507732,
+    "sha256": "af1e53afb5e34ec011dd2e785f3d0bd54cbf5ef3d4a302b4811737828d059555"
+  },
+  {
+    "path": "Qubic/Qubist-0.6/downloads/qubist-0.6.tar.gz",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://downloads.sourceforge.net/project/qubic/qubist-0.6.tar.gz",
+    "size": 143947,
+    "sha256": "51a6aadb7ecf67d0ab80da5c52ec740bafad1588662e47d8894285ec863f5aea"
+  },
+  {
+    "path": "Xiangqi/ElephantEye/downloads/eleeye.7z",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://www.xqbase.com/download/eleeye.7z",
+    "size": 1346659,
+    "sha256": "8b9530c88096e4937c5f11d85f36d6e2fa40b1f946989d7219c22c68e43eaac9"
+  },
+  {
+    "path": "Go/LeelaZero-0.17/downloads/0e9ea880fd3c4444695e8ff4b8a36310d2c03f7c858cadd37af3b76df1d1d15f.gz",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://zero.sjeng.org/networks/0e9ea880fd3c4444695e8ff4b8a36310d2c03f7c858cadd37af3b76df1d1d15f.gz",
+    "size": 93371591,
+    "sha256": "6937f00970b368c3a7f686f7152d3c0fc491a1ad580258c257de4d2bc58ac00d"
+  },
+  {
+    "path": "Go/kata1-b10c128-s1141046784-d204142634/upstream/kata1-b10c128-s1141046784-d204142634.txt.gz",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b10c128-s1141046784-d204142634.txt.gz",
+    "size": 14466254,
+    "sha256": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4"
+  },
+  {
+    "path": "Go/kata1-b6c96-s175395328-d26788732/upstream/kata1-b6c96-s175395328-d26788732.txt.gz",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b6c96-s175395328-d26788732.txt.gz",
+    "size": 4967720,
+    "sha256": "48d6754de3c4754f95bf6a5ca40957a49e5e915aaaeede133a17b9ccf8fa5fcb"
+  },
+  {
+    "path": "Agon/Agon-Software/downloads/e703c01a277c9513ffbf1d602a9eb3f9ec7ab3d0",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://codeload.github.com/sabotrax/agon-software/zip/e703c01a277c9513ffbf1d602a9eb3f9ec7ab3d0",
+    "size": 12036,
+    "sha256": "f21bd48ff592871bf19ae701478674fc0212768852b3e918b89959d27ef08ac4"
+  },
+  {
+    "path": "WatermelonChess/Watermelon-Chess-With-AI/downloads/91983d925f6b6628719870781173e5e5eed51bfd",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://codeload.github.com/wsp50317/Watermelon-Chess-With-AI/zip/91983d925f6b6628719870781173e5e5eed51bfd",
+    "size": 1123152,
+    "sha256": "b0256cb1c163c2cf60a8c5374dbf832d7138363aa93e94f6bcb00424fc5594bc"
+  },
+  {
+    "path": "ScoreFour/ScoreFourAI/downloads/6c5634fe5cca4b4702519f413783d453408d7ae0",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://codeload.github.com/T11retsujitu/ScoreFourAI/zip/6c5634fe5cca4b4702519f413783d453408d7ae0",
+    "size": 435750,
+    "sha256": "dfb4155b61996e2cd0d2ea5ec9d421c23099d0731a5adaa7fb4c43de06cb8bc6"
+  },
+  {
+    "path": "ScoreFour/score4_AI/downloads/54a0f7368b267015baa5b899e0c3e54fb293ba0b",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://codeload.github.com/mikanakim/score4_AI/zip/54a0f7368b267015baa5b899e0c3e54fb293ba0b",
+    "size": 189009,
+    "sha256": "fe5662faf37ba38cd59ab93494f7f0512f7f4b69fb5d89bd5f510100d979faf7"
+  },
+  {
+    "path": "Hex/MoHex2/downloads/8fd7e13aa501c05e1a328f019b95ef15ae1e785c",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://codeload.github.com/linusneumann/mohex2/zip/8fd7e13aa501c05e1a328f019b95ef15ae1e785c",
+    "size": 34051360,
+    "sha256": "77fffc767d7c7c84596b3812c153d1ceb55eb4f12ab86899a11332a12692ca21"
+  },
+  {
+    "path": "Othello/GeneralReversi/downloads/8246ce0c72203740b24afdd53cab89075106558c",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://codeload.github.com/yasushi-iwasaki/GeneralReversi/zip/8246ce0c72203740b24afdd53cab89075106558c",
+    "size": 77519,
+    "sha256": "4f7d6741f1eb0c0e38ab0a71c74cbdc445adc7e1b4e48901f3b2fb0a8952dfda"
+  },
+  {
+    "path": "Othello/Othello6x6/downloads/26914118c5b7ed6839be21cf1d6641af2f64cf6e",
+    "location": "FixedOpponents",
+    "label": "download",
+    "url": "https://codeload.github.com/yaskodama/othello6x6/zip/26914118c5b7ed6839be21cf1d6641af2f64cf6e",
+    "size": 370271,
+    "sha256": "6dece2d6201da7f6890092b65d6b2b4e4b91f02b7d8f1f449f0c820271da4ba5"
+  },
+  {
+    "path": "Qubic/Qubist-0.6/runtime/qubist.dll",
+    "location": "FixedOpponents",
+    "label": "locally built from unmodified Qubist 0.6 C sources",
+    "url": "https://qubic.sourceforge.net/",
+    "size": 211968,
+    "sha256": "18acd39ba81ad9b806fd9a1bc53f3216824b7afc4d823df7d2e6b2f2d398be76"
+  },
+  {
+    "path": "Xiangqi/ElephantEye/runtime/ElephantEye.exe",
+    "location": "FixedOpponents",
+    "label": "locally built from unmodified source",
+    "url": "https://www.xqbase.com/download/eleeye.7z",
+    "size": 430592,
+    "sha256": "af258ab835d5d86ded266af00531dc82e02fdb3c70cb98eacf8a711de4e00acc"
+  },
+  {
+    "path": "Go/Pachi-12.90/upstream/Pachi-12.90/g170e-b15c192-s1672170752-d466197061.bin.gz",
+    "location": "FixedOpponents",
+    "label": "unmodified KataGo weight packaged in Pachi",
+    "url": "https://github.com/pasky/pachi/releases/tag/pachi-12.90",
+    "size": 36948927,
+    "sha256": "1579a64e6190c3a8d73eeb96feb4dee1879f9e5e114279b15d6c56dbab3b0f78"
+  },
+  {
+    "path": "Go/KataGo-1.18.1/upstream/katago.exe",
+    "location": "FixedOpponents",
+    "label": "unmodified released executable",
+    "url": "https://github.com/lightvector/KataGo/releases/tag/v1.18.1",
+    "size": 7095808,
+    "sha256": "6e2e0416fea6392369c13dfeef05d5a5dce4b7f506b96aa609dd3cafeb3ff440"
+  },
+  {
+    "path": "Shogi/Gikou-2.0.2/upstream/params.bin",
+    "location": "FixedOpponents",
+    "label": "unmodified Gikou evaluation weights",
+    "url": "https://github.com/gikou-official/Gikou/releases/tag/v2.0.2",
+    "size": 259336912,
+    "sha256": "6bbc573306839fe019634dd94b06af7c22834a641e8bc060e23889ae9b3b2195"
+  },
+  {
+    "path": "Shogi/Apery-WCSC28/upstream/apery_wcsc28/bin/20180416/KPP.bin",
+    "location": "FixedOpponents",
+    "label": "unmodified Apery evaluation weights",
+    "url": "https://github.com/HiraokaTakuya/Apery/releases/tag/WCSC28",
+    "size": 776402496,
+    "sha256": "a6079147745b3a2811b8a06d14dcccbaed9e478c8dc5078a231b82bf5ced8f84"
+  },
+  {
+    "path": "Shogi/Apery-WCSC28/upstream/apery_wcsc28/bin/20180416/KKP.bin",
+    "location": "FixedOpponents",
+    "label": "unmodified Apery evaluation weights",
+    "url": "https://github.com/HiraokaTakuya/Apery/releases/tag/WCSC28",
+    "size": 40625712,
+    "sha256": "df45e209129ce39c4b45602870bc45cb3090b37f8c9c947559dcb89e766108c2"
+  },
+  {
+    "path": "Xiangqi/Pikafish-2026-09-06/upstream/pikafish.nnue",
+    "location": "FixedOpponents",
+    "label": "unmodified Pikafish NNUE",
+    "url": "https://github.com/official-pikafish/Pikafish/releases/tag/Pikafish-2026-09-06",
+    "size": 50706378,
+    "sha256": "7d13d73569a9b571ba0eb20cf1596247bc2a42738967e61afef6482b231e900e"
+  },
+  {
+    "path": "Baseline_Model/AlphaZeroGeneralCheckpoint/checkpoints/6x100x25_best.pth.tar",
+    "location": "project",
+    "label": "existing public neural checkpoint",
+    "url": "https://github.com/suragnair/alpha-zero-general/tree/f1a78e0505c614205f8c60eaa82cd644a07a84b3/pretrained_models",
+    "size": 38970645,
+    "sha256": "9ef4329c7fc42cf7a64f117ee71fcb7342ac055fdda7acfd5680c6b758a93e94"
+  },
+  {
+    "path": "Agon/Ludii-1.3.14/metadata/Agon_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 1280,
+    "sha256": "0d323eac031d2730071905ff395e6cf5ea0a0b206801ce52581498f5e8b68c96",
+    "archive_member": "def_ai/Agon_ai.def"
+  },
+  {
+    "path": "Bizingo/Ludii-1.3.14/metadata/Bizingo_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 1449,
+    "sha256": "48f5c5852bd30628fbd71730ea28d94ecd652aef294bf6ccf48a62d97b7d6eaf",
+    "archive_member": "def_ai/Bizingo_ai.def"
+  },
+  {
+    "path": "Checker/Ludii-1.3.14/metadata/English_Draughts_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 2160,
+    "sha256": "b70cb54be0d7d0f6611333ddcf003496c605b3948dad01cc87ef91518aa2bedb",
+    "archive_member": "def_ai/English Draughts_ai.def"
+  },
+  {
+    "path": "GameOfY/Ludii-1.3.14/metadata/Y_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 2137,
+    "sha256": "30fa169c924bfb678c2edd75bc0109848bd011d60fb7c6df9dbff97acbdf6952",
+    "archive_member": "def_ai/Y_ai.def"
+  },
+  {
+    "path": "Havannah/Ludii-1.3.14/metadata/Havannah_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 2515,
+    "sha256": "68bb87e586cd46f62b1404683fa89d4ad5978cf2c2a89593f0f8a0aaec1b38b9",
+    "archive_member": "def_ai/Havannah_ai.def"
+  },
+  {
+    "path": "Hex/Ludii-1.3.14/metadata/Hex_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 3499,
+    "sha256": "07f7ce4c0fafb0beb2f77e041119749989064157071cd67862e7a2701cc4964f",
+    "archive_member": "def_ai/Hex_ai.def"
+  },
+  {
+    "path": "MiniHexchess/Ludii-1.3.14/metadata/Mini_Hexchess_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 1362,
+    "sha256": "2a887a34f4c8c97b54fc6f167f3edfdb15ba0674bfb91d6ff986fb38617c412e",
+    "archive_member": "def_ai/Mini Hexchess_ai.def"
+  },
+  {
+    "path": "MuTorere/Ludii-1.3.14/metadata/Mu_Torere_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 7091,
+    "sha256": "e6fee5f1fcbefc850b1455bdb74795503d5f1f8e57feabc1067de5fd64cf6c62",
+    "archive_member": "def_ai/Mu Torere_ai.def"
+  },
+  {
+    "path": "Othello/Ludii-1.3.14/metadata/Reversi_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 1925,
+    "sha256": "d505cd70d22f0887e6e3509a0b82dc36823b52abdb9e6415ed516d16f1616518",
+    "archive_member": "def_ai/Reversi_ai.def"
+  },
+  {
+    "path": "Qubic/Ludii-1.3.14/metadata/3D_Tic-Tac-Toe_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 1693,
+    "sha256": "3dbb39b3cdefd0f7a6f990b2c3c6a9b84cb14d12a5135eefbd47fe5d80037361",
+    "archive_member": "def_ai/3D Tic-Tac-Toe_ai.def"
+  },
+  {
+    "path": "ScoreFour/Ludii-1.3.14/metadata/Score_Four_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 134,
+    "sha256": "cb11320a4df04a82ad536e971cb81492586f5fd6268d0fded35ce2d2b81b6a83",
+    "archive_member": "def_ai/Score Four_ai.def"
+  },
+  {
+    "path": "Toono/Ludii-1.3.14/metadata/Toono_ai.def",
+    "location": "FixedOpponents",
+    "label": "unmodified Ludii archive member",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "size": 2121,
+    "sha256": "a987bc710c0ec8ec81c0cb7d4fc2510349e64d7317ac1c9f5b71c53cd76f8a5b",
+    "archive_member": "def_ai/Toono_ai.def"
+  }
+]

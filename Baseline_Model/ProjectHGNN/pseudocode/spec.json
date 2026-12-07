@@ -1,0 +1,23 @@
+{
+  "id": "ProjectHGNN",
+  "group": "architecture",
+  "identity": "adapted_backbone",
+  "preserved_core": "kiến trúc HGNN dự án và cấu hình phiên bản đã khóa",
+  "adapter_design": "Đọc cùng thông tin X/H/history/candidates hợp lệ; giữ thông tin quyền đặc biệt, lượt và global actions. Graph projection/pooling/padding phải có báo cáo.",
+  "training_design": "Gắn candidate policy/value head cùng contract; chạy bốn pipeline supervised, supervised+SAC, supervised+EA, supervised+SAC+EA; tuning riêng cùng ngân sách.",
+  "compatibility_gate": "Cần action head rời rạc, node mask, dimension audit; không dùng checkpoint node classification làm agent đã học chơi cờ.",
+  "source_reference": "Project-local Chess/checkpoints.py, Chess/policy.py and selected native checkpoint",
+  "source_status": "existing_native_checkpoint_tested_frozen",
+  "upstream_path": "Chess",
+  "pseudocode_path": "Baseline_Model/ProjectHGNN/pseudocode",
+  "checkpoint_path": "Chess/report_20261106_full_20261106_204254_881385/elite_01.pt",
+  "verified_games": [
+    "Chess-project-standard-claims-disabled-v1"
+  ],
+  "execution_enabled": false,
+  "resource_decision": "Giữ ưu tiên",
+  "resource_reason": "Đã đánh giá native checkpoint HGNN Chess sẵn có, không coi đã triển khai toàn bộ backbone/game descriptor.",
+  "resource_cost": "Thấp đến trung bình với mạng nhỏ; phụ thuộc pipeline/budget, chưa có phép đo riêng.",
+  "actual_run_this_round": true,
+  "actual_implementation": "Baseline_Model/ProjectHGNN/run.py"
+}

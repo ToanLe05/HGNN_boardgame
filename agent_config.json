@@ -1,0 +1,24 @@
+{
+  "hidden_dim": 64,
+  "hgnn_depth": 2,
+  "num_evolved_hyperedges": 8,
+  "policy_hidden_dims": [
+    64
+  ],
+  "value_hidden_dims": [],
+  "dnn_activation": "relu",
+  "learning_rate": 0.002,
+  "evolution_top_k": 10,
+  "fitness_alpha": 0.5,
+  "fitness_self_play_games": 100,
+  "subpopulation_size": 10,
+  "collaboration_trials": 2,
+  "evolution_mutation_rate": 0.1,
+  "evolution_mutation_std": 0.01,
+  "evolution_burst_patience": 5,
+  "hgnn_normalization": "symmetric",
+  "node_pooling": "masked",
+  "sac_critic_warmup": 32,
+  "sac_min_actor_updates": 32,
+  "evolution_diagnostics": true
+}

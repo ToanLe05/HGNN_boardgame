@@ -1,0 +1,182 @@
+{
+  "roster_sha256": "bd38cd2aa46d13adb6b758e1d86168cb534dfb2d8dca5c046b2759300133da67",
+  "baselines": {
+    "Chess": {
+      "id": "Stockfish 19",
+      "adapter": "uci",
+      "kind": "game_engine",
+      "binary": "Chess/Stockfish-19/upstream/stockfish/*.exe",
+      "limit": "nodes 2048"
+    },
+    "Xiangqi": {
+      "id": "Pikafish 2026-09-06",
+      "adapter": "uci",
+      "kind": "game_engine",
+      "binary": "Xiangqi/Pikafish-2026-09-06/upstream/Pikafish-Windows-x86-64-universal.exe",
+      "limit": "nodes 2048",
+      "zero_based_rank": true
+    },
+    "Shogi": {
+      "id": "Gikou 2.0.2",
+      "adapter": "uci",
+      "kind": "game_engine",
+      "binary": "Shogi/Gikou-2.0.2/upstream/gikou.exe",
+      "mode": "usi",
+      "limit": "depth 4",
+      "startup_timeout": 120
+    },
+    "Go": {
+      "id": "KataGo 1.18.1 g170e-b15",
+      "adapter": "gtp",
+      "kind": "neural_checkpoint",
+      "binary": "Go/KataGo-1.18.1/upstream/katago.exe",
+      "args": [
+        "gtp",
+        "-model",
+        "{home}/Go/Pachi-12.90/upstream/Pachi-12.90/g170e-b15c192-s1672170752-d466197061.bin.gz",
+        "-config",
+        "{home}/Go/KataGo-1.18.1/upstream/default_gtp.cfg",
+        "-override-config",
+        "numSearchThreads=1,maxVisits=4,allowResignation=false,logToStderr=false,ponderingEnabled=false"
+      ],
+      "setup": [
+        "kata-set-rules tromp-taylor"
+      ]
+    },
+    "Agon": {
+      "id": "Ludii MC-GRAVE",
+      "adapter": "ludii",
+      "agent": "MC-GRAVE",
+      "kind": "general_engine",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": -1
+      }
+    },
+    "Bizingo": {
+      "id": "Ludii Alpha-Beta",
+      "adapter": "ludii",
+      "agent": "Alpha-Beta",
+      "kind": "general_engine_with_game_metadata",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": 3
+      }
+    },
+    "Checker": {
+      "id": "Checkers System Tal 1.0",
+      "adapter": "checkerboard",
+      "kind": "game_engine",
+      "binary": "Checker/CheckersSystemTal/upstream/*/cstal64.dll",
+      "seconds": 0.045
+    },
+    "GameOfY": {
+      "id": "Ludii MC-GRAVE",
+      "adapter": "ludii",
+      "agent": "MC-GRAVE",
+      "kind": "general_engine",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": -1
+      }
+    },
+    "Havannah": {
+      "id": "Ludii Alpha-Beta",
+      "adapter": "ludii",
+      "agent": "Alpha-Beta",
+      "kind": "general_engine_with_game_metadata",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": 3
+      }
+    },
+    "Hex": {
+      "id": "Ludii MC-GRAVE",
+      "adapter": "ludii",
+      "agent": "MC-GRAVE",
+      "kind": "general_engine",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": -1
+      }
+    },
+    "MiniHexchess": {
+      "id": "Ludii Alpha-Beta",
+      "adapter": "ludii",
+      "agent": "Alpha-Beta",
+      "kind": "general_engine_with_game_metadata",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": 3
+      }
+    },
+    "MuTorere": {
+      "id": "Ludii Alpha-Beta",
+      "adapter": "ludii",
+      "agent": "Alpha-Beta",
+      "kind": "general_engine_with_game_metadata",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": 3
+      }
+    },
+    "Othello": {
+      "id": "AlphaZero General 6x6",
+      "adapter": "az_othello",
+      "kind": "neural_checkpoint"
+    },
+    "Qubic": {
+      "id": "Qubist 0.6 Intermediate",
+      "adapter": "qubist",
+      "kind": "game_engine",
+      "binary": "Qubic/Qubist-0.6/runtime/qubist.dll",
+      "difficulty": 1
+    },
+    "Qubic:ludii56": {
+      "id": "Ludii Alpha-Beta",
+      "adapter": "ludii",
+      "agent": "Alpha-Beta",
+      "kind": "general_engine_with_game_metadata",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": 3
+      }
+    },
+    "ScoreFour": {
+      "id": "ScoreFourAI",
+      "adapter": "scorefourai",
+      "kind": "game_engine",
+      "depth": 4
+    },
+    "Toono": {
+      "id": "Ludii Alpha-Beta",
+      "adapter": "ludii",
+      "agent": "Alpha-Beta",
+      "kind": "general_engine_with_game_metadata",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": 3
+      }
+    },
+    "WatermelonChess": {
+      "id": "Ludii Alpha-Beta",
+      "adapter": "ludii",
+      "agent": "Alpha-Beta",
+      "kind": "general_engine",
+      "budget": {
+        "seconds": 0.075,
+        "iterations": 48,
+        "depth": 3
+      }
+    }
+  }
+}

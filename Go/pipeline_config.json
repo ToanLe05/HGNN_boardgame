@@ -1,0 +1,7 @@
+{
+  "game": "Go",
+  "data": {
+    "segments": "D:\\HGNN_boardgame\\Data\\Go\\segments.jsonl",
+    "missing_policy": "skip_supervised"
+  }
+}

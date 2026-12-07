@@ -1,0 +1,44 @@
+{
+  "output": null,
+  "train_games": [
+    "Toono"
+  ],
+  "test_games": [
+    "Toono",
+    "MuTorere"
+  ],
+  "game_overrides": {},
+  "source_checkpoints": {},
+  "modes": [
+    "same_game",
+    "zero_shot",
+    "fine_tune",
+    "scratch"
+  ],
+  "pairs": null,
+  "models_per_source": 1,
+  "continue_on_error": true,
+  "comparison_baseline": "initial",
+  "report": {
+    "plots": true,
+    "dpi": 140,
+    "formats": [
+      "png",
+      "svg"
+    ],
+    "comparisons_per_page": 12,
+    "annotate_heatmap": true
+  },
+  "scratch_overrides": null,
+  "fine_tune_overrides": {
+    "supervised": {
+      "max_epochs": 5
+    },
+    "evolution": {
+      "enabled": false
+    },
+    "self_play": {
+      "rounds_per_generation": 1
+    }
+  }
+}

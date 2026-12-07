@@ -1,0 +1,10 @@
+# Tested Windows game runtime; optional JAX baselines use a separate environment.
+-r requirements.txt
+chess==1.11.2
+JPype1==1.7.1
+pyffish==0.0.90
+sgfmill==1.1.1
+matplotlib==3.10.7
+ipykernel==7.1.0
+tqdm==4.67.1  # AlphaZero General Othello baseline
+networkx>=2.5.1  # Swiss pairing

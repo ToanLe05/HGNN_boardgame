@@ -1,0 +1,3 @@
+-r requirements.txt
+JPype1==1.7.1
+jdk4py==25.0.2.1

@@ -1,0 +1,3 @@
+-r requirements.txt
+JPype1
+# Existing Ludii 1.3.14 JAR and a compatible Java runtime are needed for oracle only.

@@ -1,0 +1,2840 @@
+{
+  "updated": "2026-11-24 16:56:00 (UTC+7)",
+  "totals": {
+    "scheduled": 5400,
+    "processed": 5400,
+    "completed": 4425,
+    "truncated": 967,
+    "technical": 8,
+    "active": 0
+  },
+  "tracks": {
+    "Chess": {
+      "names": [
+        "Stockfish 19",
+        "Berserk 14",
+        "Ethereal 13"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 300,
+        "wins": 0,
+        "draws": 11,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Stockfish 19": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 185,
+          "draws": 7,
+          "losses": 8,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.925
+        },
+        "Berserk 14": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 100,
+          "draws": 11,
+          "losses": 89,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.5
+        },
+        "Ethereal 13": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 4,
+          "draws": 4,
+          "losses": 192,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.02
+        }
+      },
+      "pairs": [
+        {
+          "first": "Stockfish 19",
+          "second": "Berserk 14",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 85,
+            "draws": 7,
+            "losses": 8,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.85
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 8,
+            "draws": 7,
+            "losses": 85,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.08
+          }
+        },
+        {
+          "first": "Stockfish 19",
+          "second": "Ethereal 13",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Berserk 14",
+          "second": "Ethereal 13",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 92,
+            "draws": 4,
+            "losses": 4,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.92
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 4,
+            "draws": 4,
+            "losses": 92,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.04
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Stockfish 19",
+      "leader": "Stockfish 19",
+      "tied": [
+        "Stockfish 19"
+      ],
+      "versus_leader": {
+        "Berserk 14": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 8,
+          "draws": 7,
+          "losses": 85,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.08
+        },
+        "Ethereal 13": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Xiangqi": {
+      "names": [
+        "Pikafish 2026-09-06",
+        "Fairy-Stockfish XQ NNUE",
+        "ElephantEye"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 298,
+        "wins": 0,
+        "draws": 1,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 2,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Pikafish 2026-09-06": {
+          "processed": 200,
+          "completed": 198,
+          "wins": 197,
+          "draws": 1,
+          "losses": 0,
+          "truncated": 0,
+          "technical": 2,
+          "win_rate": 0.9949494949494949
+        },
+        "Fairy-Stockfish XQ NNUE": {
+          "processed": 200,
+          "completed": 198,
+          "wins": 100,
+          "draws": 1,
+          "losses": 97,
+          "truncated": 0,
+          "technical": 2,
+          "win_rate": 0.5050505050505051
+        },
+        "ElephantEye": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 0,
+          "draws": 0,
+          "losses": 200,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "pairs": [
+        {
+          "first": "Pikafish 2026-09-06",
+          "second": "Fairy-Stockfish XQ NNUE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 98,
+            "wins": 97,
+            "draws": 1,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 2,
+            "win_rate": 0.9897959183673469
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 98,
+            "wins": 0,
+            "draws": 1,
+            "losses": 97,
+            "truncated": 0,
+            "technical": 2,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Pikafish 2026-09-06",
+          "second": "ElephantEye",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Fairy-Stockfish XQ NNUE",
+          "second": "ElephantEye",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Pikafish 2026-09-06",
+      "leader": "Pikafish 2026-09-06",
+      "tied": [
+        "Pikafish 2026-09-06"
+      ],
+      "versus_leader": {
+        "Fairy-Stockfish XQ NNUE": {
+          "processed": 100,
+          "completed": 98,
+          "wins": 0,
+          "draws": 1,
+          "losses": 97,
+          "truncated": 0,
+          "technical": 2,
+          "win_rate": 0.0
+        },
+        "ElephantEye": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Shogi": {
+      "names": [
+        "Apery WCSC28",
+        "Gikou 2.0.2",
+        "Fairy-Stockfish 14 Shogi"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 296,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 4,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Apery WCSC28": {
+          "processed": 200,
+          "completed": 196,
+          "wins": 99,
+          "draws": 0,
+          "losses": 97,
+          "truncated": 0,
+          "technical": 4,
+          "win_rate": 0.5051020408163265
+        },
+        "Gikou 2.0.2": {
+          "processed": 200,
+          "completed": 196,
+          "wins": 196,
+          "draws": 0,
+          "losses": 0,
+          "truncated": 0,
+          "technical": 4,
+          "win_rate": 1.0
+        },
+        "Fairy-Stockfish 14 Shogi": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 1,
+          "draws": 0,
+          "losses": 199,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.005
+        }
+      },
+      "pairs": [
+        {
+          "first": "Apery WCSC28",
+          "second": "Gikou 2.0.2",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 96,
+            "wins": 0,
+            "draws": 0,
+            "losses": 96,
+            "truncated": 0,
+            "technical": 4,
+            "win_rate": 0.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 96,
+            "wins": 96,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 4,
+            "win_rate": 1.0
+          }
+        },
+        {
+          "first": "Apery WCSC28",
+          "second": "Fairy-Stockfish 14 Shogi",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 99,
+            "draws": 0,
+            "losses": 1,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.99
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 1,
+            "draws": 0,
+            "losses": 99,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.01
+          }
+        },
+        {
+          "first": "Gikou 2.0.2",
+          "second": "Fairy-Stockfish 14 Shogi",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Gikou 2.0.2",
+      "leader": "Gikou 2.0.2",
+      "tied": [
+        "Gikou 2.0.2"
+      ],
+      "versus_leader": {
+        "Apery WCSC28": {
+          "processed": 100,
+          "completed": 96,
+          "wins": 0,
+          "draws": 0,
+          "losses": 96,
+          "truncated": 0,
+          "technical": 4,
+          "win_rate": 0.0
+        },
+        "Fairy-Stockfish 14 Shogi": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Go": {
+      "names": [
+        "KataGo 1.18.1 g170-b6",
+        "KataGo 1.18.1 g170e-b10",
+        "KataGo 1.18.1 g170e-b15"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 252,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 48,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "KataGo 1.18.1 g170-b6": {
+          "processed": 200,
+          "completed": 153,
+          "wins": 5,
+          "draws": 0,
+          "losses": 148,
+          "truncated": 47,
+          "technical": 0,
+          "win_rate": 0.032679738562091505
+        },
+        "KataGo 1.18.1 g170e-b10": {
+          "processed": 200,
+          "completed": 191,
+          "wins": 100,
+          "draws": 0,
+          "losses": 91,
+          "truncated": 9,
+          "technical": 0,
+          "win_rate": 0.5235602094240838
+        },
+        "KataGo 1.18.1 g170e-b15": {
+          "processed": 200,
+          "completed": 160,
+          "wins": 147,
+          "draws": 0,
+          "losses": 13,
+          "truncated": 40,
+          "technical": 0,
+          "win_rate": 0.91875
+        }
+      },
+      "pairs": [
+        {
+          "first": "KataGo 1.18.1 g170-b6",
+          "second": "KataGo 1.18.1 g170e-b10",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 92,
+            "wins": 4,
+            "draws": 0,
+            "losses": 88,
+            "truncated": 8,
+            "technical": 0,
+            "win_rate": 0.043478260869565216
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 92,
+            "wins": 88,
+            "draws": 0,
+            "losses": 4,
+            "truncated": 8,
+            "technical": 0,
+            "win_rate": 0.9565217391304348
+          }
+        },
+        {
+          "first": "KataGo 1.18.1 g170-b6",
+          "second": "KataGo 1.18.1 g170e-b15",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 61,
+            "wins": 1,
+            "draws": 0,
+            "losses": 60,
+            "truncated": 39,
+            "technical": 0,
+            "win_rate": 0.01639344262295082
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 61,
+            "wins": 60,
+            "draws": 0,
+            "losses": 1,
+            "truncated": 39,
+            "technical": 0,
+            "win_rate": 0.9836065573770492
+          }
+        },
+        {
+          "first": "KataGo 1.18.1 g170e-b10",
+          "second": "KataGo 1.18.1 g170e-b15",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 99,
+            "wins": 12,
+            "draws": 0,
+            "losses": 87,
+            "truncated": 1,
+            "technical": 0,
+            "win_rate": 0.12121212121212122
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 99,
+            "wins": 87,
+            "draws": 0,
+            "losses": 12,
+            "truncated": 1,
+            "technical": 0,
+            "win_rate": 0.8787878787878788
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "KataGo 1.18.1 g170e-b15",
+      "leader": "KataGo 1.18.1 g170e-b15",
+      "tied": [
+        "KataGo 1.18.1 g170e-b15"
+      ],
+      "versus_leader": {
+        "KataGo 1.18.1 g170-b6": {
+          "processed": 100,
+          "completed": 61,
+          "wins": 1,
+          "draws": 0,
+          "losses": 60,
+          "truncated": 39,
+          "technical": 0,
+          "win_rate": 0.01639344262295082
+        },
+        "KataGo 1.18.1 g170e-b10": {
+          "processed": 100,
+          "completed": 99,
+          "wins": 12,
+          "draws": 0,
+          "losses": 87,
+          "truncated": 1,
+          "technical": 0,
+          "win_rate": 0.12121212121212122
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Agon": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 114,
+        "wins": 0,
+        "draws": 49,
+        "losses": 0,
+        "truncated": 186,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 48,
+          "wins": 0,
+          "draws": 38,
+          "losses": 10,
+          "truncated": 152,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 90,
+          "wins": 50,
+          "draws": 27,
+          "losses": 13,
+          "truncated": 110,
+          "technical": 0,
+          "win_rate": 0.5555555555555556
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 90,
+          "wins": 15,
+          "draws": 33,
+          "losses": 42,
+          "truncated": 110,
+          "technical": 0,
+          "win_rate": 0.16666666666666666
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 24,
+            "wins": 0,
+            "draws": 16,
+            "losses": 8,
+            "truncated": 76,
+            "technical": 0,
+            "win_rate": 0.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 24,
+            "wins": 8,
+            "draws": 16,
+            "losses": 0,
+            "truncated": 76,
+            "technical": 0,
+            "win_rate": 0.3333333333333333
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 24,
+            "wins": 0,
+            "draws": 22,
+            "losses": 2,
+            "truncated": 76,
+            "technical": 0,
+            "win_rate": 0.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 24,
+            "wins": 2,
+            "draws": 22,
+            "losses": 0,
+            "truncated": 76,
+            "technical": 0,
+            "win_rate": 0.08333333333333333
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 66,
+            "wins": 42,
+            "draws": 11,
+            "losses": 13,
+            "truncated": 34,
+            "technical": 0,
+            "win_rate": 0.6363636363636364
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 66,
+            "wins": 13,
+            "draws": 11,
+            "losses": 42,
+            "truncated": 34,
+            "technical": 0,
+            "win_rate": 0.19696969696969696
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii MC-GRAVE",
+      "leader": "Ludii MC-GRAVE",
+      "tied": [
+        "Ludii MC-GRAVE"
+      ],
+      "versus_leader": {
+        "Ludii Alpha-Beta": {
+          "processed": 100,
+          "completed": 24,
+          "wins": 0,
+          "draws": 16,
+          "losses": 8,
+          "truncated": 76,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 66,
+          "wins": 13,
+          "draws": 11,
+          "losses": 42,
+          "truncated": 34,
+          "technical": 0,
+          "win_rate": 0.19696969696969696
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Bizingo": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 11,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 289,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 11,
+          "wins": 11,
+          "draws": 0,
+          "losses": 0,
+          "truncated": 189,
+          "technical": 0,
+          "win_rate": 1.0
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "truncated": 196,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 7,
+          "wins": 0,
+          "draws": 0,
+          "losses": 7,
+          "truncated": 193,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 4,
+            "wins": 4,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 96,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 4,
+            "wins": 0,
+            "draws": 0,
+            "losses": 4,
+            "truncated": 96,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 7,
+            "wins": 7,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 93,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 7,
+            "wins": 0,
+            "draws": 0,
+            "losses": 7,
+            "truncated": 93,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 0,
+            "wins": 0,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 100,
+            "technical": 0,
+            "win_rate": null
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 0,
+            "wins": 0,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 100,
+            "technical": 0,
+            "win_rate": null
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii Alpha-Beta",
+      "leader": "Ludii Alpha-Beta",
+      "tied": [
+        "Ludii Alpha-Beta"
+      ],
+      "versus_leader": {
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 4,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "truncated": 96,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 7,
+          "wins": 0,
+          "draws": 0,
+          "losses": 7,
+          "truncated": 93,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Checker": {
+      "names": [
+        "Checkers System Tal 1.0",
+        "Cake 1.89f",
+        "Ludii Alpha-Beta"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 298,
+        "wins": 0,
+        "draws": 73,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 2,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Checkers System Tal 1.0": {
+          "processed": 200,
+          "completed": 198,
+          "wins": 117,
+          "draws": 73,
+          "losses": 8,
+          "truncated": 0,
+          "technical": 2,
+          "win_rate": 0.5909090909090909
+        },
+        "Cake 1.89f": {
+          "processed": 200,
+          "completed": 198,
+          "wins": 108,
+          "draws": 73,
+          "losses": 17,
+          "truncated": 0,
+          "technical": 2,
+          "win_rate": 0.5454545454545454
+        },
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 0,
+          "draws": 0,
+          "losses": 200,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "pairs": [
+        {
+          "first": "Checkers System Tal 1.0",
+          "second": "Cake 1.89f",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 98,
+            "wins": 17,
+            "draws": 73,
+            "losses": 8,
+            "truncated": 0,
+            "technical": 2,
+            "win_rate": 0.17346938775510204
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 98,
+            "wins": 8,
+            "draws": 73,
+            "losses": 17,
+            "truncated": 0,
+            "technical": 2,
+            "win_rate": 0.08163265306122448
+          }
+        },
+        {
+          "first": "Checkers System Tal 1.0",
+          "second": "Ludii Alpha-Beta",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Cake 1.89f",
+          "second": "Ludii Alpha-Beta",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Checkers System Tal 1.0",
+      "leader": "Checkers System Tal 1.0",
+      "tied": [
+        "Checkers System Tal 1.0"
+      ],
+      "versus_leader": {
+        "Cake 1.89f": {
+          "processed": 100,
+          "completed": 98,
+          "wins": 8,
+          "draws": 73,
+          "losses": 17,
+          "truncated": 0,
+          "technical": 2,
+          "win_rate": 0.08163265306122448
+        },
+        "Ludii Alpha-Beta": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "GameOfY": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 300,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 13,
+          "draws": 0,
+          "losses": 187,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.065
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 158,
+          "draws": 0,
+          "losses": 42,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.79
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 129,
+          "draws": 0,
+          "losses": 71,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.645
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 3,
+            "draws": 0,
+            "losses": 97,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.03
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 97,
+            "draws": 0,
+            "losses": 3,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.97
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 10,
+            "draws": 0,
+            "losses": 90,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.1
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 90,
+            "draws": 0,
+            "losses": 10,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.9
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 61,
+            "draws": 0,
+            "losses": 39,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.61
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 39,
+            "draws": 0,
+            "losses": 61,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.39
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii MC-GRAVE",
+      "leader": "Ludii MC-GRAVE",
+      "tied": [
+        "Ludii MC-GRAVE"
+      ],
+      "versus_leader": {
+        "Ludii Alpha-Beta": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 3,
+          "draws": 0,
+          "losses": 97,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.03
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 39,
+          "draws": 0,
+          "losses": 61,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.39
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Havannah": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 300,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 200,
+          "draws": 0,
+          "losses": 0,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 1.0
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 5,
+          "draws": 0,
+          "losses": 195,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.025
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 95,
+          "draws": 0,
+          "losses": 105,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.475
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 5,
+            "draws": 0,
+            "losses": 95,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.05
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 95,
+            "draws": 0,
+            "losses": 5,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.95
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii Alpha-Beta",
+      "leader": "Ludii Alpha-Beta",
+      "tied": [
+        "Ludii Alpha-Beta"
+      ],
+      "versus_leader": {
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Hex": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 300,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 103,
+          "draws": 0,
+          "losses": 97,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.515
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 138,
+          "draws": 0,
+          "losses": 62,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.69
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 59,
+          "draws": 0,
+          "losses": 141,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.295
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 20,
+            "draws": 0,
+            "losses": 80,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.2
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 80,
+            "draws": 0,
+            "losses": 20,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.8
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 83,
+            "draws": 0,
+            "losses": 17,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.83
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 17,
+            "draws": 0,
+            "losses": 83,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.17
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 58,
+            "draws": 0,
+            "losses": 42,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.58
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 42,
+            "draws": 0,
+            "losses": 58,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.42
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii MC-GRAVE",
+      "leader": "Ludii MC-GRAVE",
+      "tied": [
+        "Ludii MC-GRAVE"
+      ],
+      "versus_leader": {
+        "Ludii Alpha-Beta": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 20,
+          "draws": 0,
+          "losses": 80,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.2
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 42,
+          "draws": 0,
+          "losses": 58,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.42
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "MiniHexchess": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 289,
+        "wins": 0,
+        "draws": 47,
+        "losses": 0,
+        "truncated": 11,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 198,
+          "wins": 197,
+          "draws": 0,
+          "losses": 1,
+          "truncated": 2,
+          "technical": 0,
+          "win_rate": 0.9949494949494949
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 191,
+          "wins": 21,
+          "draws": 47,
+          "losses": 123,
+          "truncated": 9,
+          "technical": 0,
+          "win_rate": 0.1099476439790576
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 189,
+          "wins": 24,
+          "draws": 47,
+          "losses": 118,
+          "truncated": 11,
+          "technical": 0,
+          "win_rate": 0.12698412698412698
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 98,
+            "wins": 97,
+            "draws": 0,
+            "losses": 1,
+            "truncated": 2,
+            "technical": 0,
+            "win_rate": 0.9897959183673469
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 98,
+            "wins": 1,
+            "draws": 0,
+            "losses": 97,
+            "truncated": 2,
+            "technical": 0,
+            "win_rate": 0.01020408163265306
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 91,
+            "wins": 21,
+            "draws": 47,
+            "losses": 23,
+            "truncated": 9,
+            "technical": 0,
+            "win_rate": 0.23076923076923078
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 91,
+            "wins": 23,
+            "draws": 47,
+            "losses": 21,
+            "truncated": 9,
+            "technical": 0,
+            "win_rate": 0.25274725274725274
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii Alpha-Beta",
+      "leader": "Ludii Alpha-Beta",
+      "tied": [
+        "Ludii Alpha-Beta"
+      ],
+      "versus_leader": {
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 98,
+          "wins": 1,
+          "draws": 0,
+          "losses": 97,
+          "truncated": 2,
+          "technical": 0,
+          "win_rate": 0.01020408163265306
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "MuTorere": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 55,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 245,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 15,
+          "wins": 15,
+          "draws": 0,
+          "losses": 0,
+          "truncated": 185,
+          "technical": 0,
+          "win_rate": 1.0
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 55,
+          "wins": 0,
+          "draws": 0,
+          "losses": 55,
+          "truncated": 145,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 40,
+          "wins": 40,
+          "draws": 0,
+          "losses": 0,
+          "truncated": 160,
+          "technical": 0,
+          "win_rate": 1.0
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 15,
+            "wins": 15,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 85,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 15,
+            "wins": 0,
+            "draws": 0,
+            "losses": 15,
+            "truncated": 85,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 0,
+            "wins": 0,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 100,
+            "technical": 0,
+            "win_rate": null
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 0,
+            "wins": 0,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 100,
+            "technical": 0,
+            "win_rate": null
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 40,
+            "wins": 0,
+            "draws": 0,
+            "losses": 40,
+            "truncated": 60,
+            "technical": 0,
+            "win_rate": 0.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 40,
+            "wins": 40,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 60,
+            "technical": 0,
+            "win_rate": 1.0
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii Alpha-Beta",
+      "leader": "Ludii Alpha-Beta",
+      "tied": [
+        "Ludii Alpha-Beta",
+        "Ludii Biased MCTS"
+      ],
+      "versus_leader": {
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 15,
+          "wins": 0,
+          "draws": 0,
+          "losses": 15,
+          "truncated": 85,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 0,
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "truncated": 100,
+          "technical": 0,
+          "win_rate": null
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Othello": {
+      "names": [
+        "AlphaZero General 6x6",
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 300,
+        "wins": 0,
+        "draws": 6,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "AlphaZero General 6x6": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 139,
+          "draws": 5,
+          "losses": 56,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.695
+        },
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 57,
+          "draws": 1,
+          "losses": 142,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.285
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 98,
+          "draws": 6,
+          "losses": 96,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.49
+        }
+      },
+      "pairs": [
+        {
+          "first": "AlphaZero General 6x6",
+          "second": "Ludii Alpha-Beta",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 76,
+            "draws": 0,
+            "losses": 24,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.76
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 24,
+            "draws": 0,
+            "losses": 76,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.24
+          }
+        },
+        {
+          "first": "AlphaZero General 6x6",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 63,
+            "draws": 5,
+            "losses": 32,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.63
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 32,
+            "draws": 5,
+            "losses": 63,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.32
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 33,
+            "draws": 1,
+            "losses": 66,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.33
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 66,
+            "draws": 1,
+            "losses": 33,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.66
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "AlphaZero General 6x6",
+      "leader": "AlphaZero General 6x6",
+      "tied": [
+        "AlphaZero General 6x6"
+      ],
+      "versus_leader": {
+        "Ludii Alpha-Beta": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 24,
+          "draws": 0,
+          "losses": 76,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.24
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 32,
+          "draws": 5,
+          "losses": 63,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.32
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Qubic": {
+      "names": [
+        "Qubist 0.6 Intermediate",
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 300,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Qubist 0.6 Intermediate": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 197,
+          "draws": 0,
+          "losses": 3,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.985
+        },
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 93,
+          "draws": 0,
+          "losses": 107,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.465
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 10,
+          "draws": 0,
+          "losses": 190,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.05
+        }
+      },
+      "pairs": [
+        {
+          "first": "Qubist 0.6 Intermediate",
+          "second": "Ludii Alpha-Beta",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 97,
+            "draws": 0,
+            "losses": 3,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.97
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 3,
+            "draws": 0,
+            "losses": 97,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.03
+          }
+        },
+        {
+          "first": "Qubist 0.6 Intermediate",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 90,
+            "draws": 0,
+            "losses": 10,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.9
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 10,
+            "draws": 0,
+            "losses": 90,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.1
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Qubist 0.6 Intermediate",
+      "leader": "Qubist 0.6 Intermediate",
+      "tied": [
+        "Qubist 0.6 Intermediate"
+      ],
+      "versus_leader": {
+        "Ludii Alpha-Beta": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 3,
+          "draws": 0,
+          "losses": 97,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.03
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Qubic:ludii56": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 300,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 161,
+          "draws": 0,
+          "losses": 39,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.805
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 20,
+          "draws": 0,
+          "losses": 180,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.1
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 119,
+          "draws": 0,
+          "losses": 81,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.595
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 90,
+            "draws": 0,
+            "losses": 10,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.9
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 10,
+            "draws": 0,
+            "losses": 90,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.1
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 71,
+            "draws": 0,
+            "losses": 29,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.71
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 29,
+            "draws": 0,
+            "losses": 71,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.29
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 10,
+            "draws": 0,
+            "losses": 90,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.1
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 90,
+            "draws": 0,
+            "losses": 10,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.9
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii Alpha-Beta",
+      "leader": "Ludii Alpha-Beta",
+      "tied": [
+        "Ludii Alpha-Beta"
+      ],
+      "versus_leader": {
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 10,
+          "draws": 0,
+          "losses": 90,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.1
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 29,
+          "draws": 0,
+          "losses": 71,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.29
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "ScoreFour": {
+      "names": [
+        "ScoreFourAI",
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 300,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 0,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "ScoreFourAI": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 199,
+          "draws": 0,
+          "losses": 1,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.995
+        },
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 93,
+          "draws": 0,
+          "losses": 107,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.465
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 200,
+          "wins": 8,
+          "draws": 0,
+          "losses": 192,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.04
+        }
+      },
+      "pairs": [
+        {
+          "first": "ScoreFourAI",
+          "second": "Ludii Alpha-Beta",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 99,
+            "draws": 0,
+            "losses": 1,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.99
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 1,
+            "draws": 0,
+            "losses": 99,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.01
+          }
+        },
+        {
+          "first": "ScoreFourAI",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 100,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 0,
+            "draws": 0,
+            "losses": 100,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 92,
+            "draws": 0,
+            "losses": 8,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.92
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 8,
+            "draws": 0,
+            "losses": 92,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.08
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "ScoreFourAI",
+      "leader": "ScoreFourAI",
+      "tied": [
+        "ScoreFourAI"
+      ],
+      "versus_leader": {
+        "Ludii Alpha-Beta": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 1,
+          "draws": 0,
+          "losses": 99,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.01
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 100,
+          "wins": 0,
+          "draws": 0,
+          "losses": 100,
+          "truncated": 0,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "Toono": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii Biased MCTS"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 282,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 18,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 182,
+          "wins": 165,
+          "draws": 0,
+          "losses": 17,
+          "truncated": 18,
+          "technical": 0,
+          "win_rate": 0.9065934065934066
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 197,
+          "wins": 10,
+          "draws": 0,
+          "losses": 187,
+          "truncated": 3,
+          "technical": 0,
+          "win_rate": 0.050761421319796954
+        },
+        "Ludii Biased MCTS": {
+          "processed": 200,
+          "completed": 185,
+          "wins": 107,
+          "draws": 0,
+          "losses": 78,
+          "truncated": 15,
+          "technical": 0,
+          "win_rate": 0.5783783783783784
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 97,
+            "wins": 96,
+            "draws": 0,
+            "losses": 1,
+            "truncated": 3,
+            "technical": 0,
+            "win_rate": 0.9896907216494846
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 97,
+            "wins": 1,
+            "draws": 0,
+            "losses": 96,
+            "truncated": 3,
+            "technical": 0,
+            "win_rate": 0.010309278350515464
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 85,
+            "wins": 69,
+            "draws": 0,
+            "losses": 16,
+            "truncated": 15,
+            "technical": 0,
+            "win_rate": 0.8117647058823529
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 85,
+            "wins": 16,
+            "draws": 0,
+            "losses": 69,
+            "truncated": 15,
+            "technical": 0,
+            "win_rate": 0.18823529411764706
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii Biased MCTS",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 9,
+            "draws": 0,
+            "losses": 91,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.09
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 100,
+            "wins": 91,
+            "draws": 0,
+            "losses": 9,
+            "truncated": 0,
+            "technical": 0,
+            "win_rate": 0.91
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii Alpha-Beta",
+      "leader": "Ludii Alpha-Beta",
+      "tied": [
+        "Ludii Alpha-Beta"
+      ],
+      "versus_leader": {
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 97,
+          "wins": 1,
+          "draws": 0,
+          "losses": 96,
+          "truncated": 3,
+          "technical": 0,
+          "win_rate": 0.010309278350515464
+        },
+        "Ludii Biased MCTS": {
+          "processed": 100,
+          "completed": 85,
+          "wins": 16,
+          "draws": 0,
+          "losses": 69,
+          "truncated": 15,
+          "technical": 0,
+          "win_rate": 0.18823529411764706
+        }
+      },
+      "paired_games_per_pair": 100
+    },
+    "WatermelonChess": {
+      "names": [
+        "Ludii Alpha-Beta",
+        "Ludii MC-GRAVE",
+        "Ludii UCT"
+      ],
+      "totals": {
+        "processed": 300,
+        "completed": 130,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "truncated": 170,
+        "technical": 0,
+        "win_rate": null,
+        "scheduled": 300,
+        "active": 0
+      },
+      "standings": {
+        "Ludii Alpha-Beta": {
+          "processed": 200,
+          "completed": 130,
+          "wins": 130,
+          "draws": 0,
+          "losses": 0,
+          "truncated": 70,
+          "technical": 0,
+          "win_rate": 1.0
+        },
+        "Ludii MC-GRAVE": {
+          "processed": 200,
+          "completed": 60,
+          "wins": 0,
+          "draws": 0,
+          "losses": 60,
+          "truncated": 140,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii UCT": {
+          "processed": 200,
+          "completed": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 70,
+          "truncated": 130,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "pairs": [
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii MC-GRAVE",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 60,
+            "wins": 60,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 40,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 60,
+            "wins": 0,
+            "draws": 0,
+            "losses": 60,
+            "truncated": 40,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii Alpha-Beta",
+          "second": "Ludii UCT",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 70,
+            "wins": 70,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 30,
+            "technical": 0,
+            "win_rate": 1.0
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 70,
+            "wins": 0,
+            "draws": 0,
+            "losses": 70,
+            "truncated": 30,
+            "technical": 0,
+            "win_rate": 0.0
+          }
+        },
+        {
+          "first": "Ludii MC-GRAVE",
+          "second": "Ludii UCT",
+          "scheduled": 100,
+          "first_stats": {
+            "processed": 100,
+            "completed": 0,
+            "wins": 0,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 100,
+            "technical": 0,
+            "win_rate": null
+          },
+          "second_stats": {
+            "processed": 100,
+            "completed": 0,
+            "wins": 0,
+            "draws": 0,
+            "losses": 0,
+            "truncated": 100,
+            "technical": 0,
+            "win_rate": null
+          }
+        }
+      ],
+      "complete": true,
+      "selected": "Ludii Alpha-Beta",
+      "leader": "Ludii Alpha-Beta",
+      "tied": [
+        "Ludii Alpha-Beta"
+      ],
+      "versus_leader": {
+        "Ludii MC-GRAVE": {
+          "processed": 100,
+          "completed": 60,
+          "wins": 0,
+          "draws": 0,
+          "losses": 60,
+          "truncated": 40,
+          "technical": 0,
+          "win_rate": 0.0
+        },
+        "Ludii UCT": {
+          "processed": 100,
+          "completed": 70,
+          "wins": 0,
+          "draws": 0,
+          "losses": 70,
+          "truncated": 30,
+          "technical": 0,
+          "win_rate": 0.0
+        }
+      },
+      "paired_games_per_pair": 100
+    }
+  }
+}

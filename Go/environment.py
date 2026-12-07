@@ -1,0 +1,24 @@
+"""Go environment retaining exact positional-superko history."""
+from .rules import Board
+from .encoding import board_to_tensor
+from .hypergraphs import create_go_hyperedges
+from .actions import encode_candidates
+
+
+class GoEnvironment:
+    def __init__(self,board=None): self.board=Board() if board is None else board.copy()
+
+    def reset(self,board=None):
+        self.board=Board() if board is None else board.copy()
+        return self.observe()
+
+    def outcome(self): return self.board.outcome()
+
+    def observe(self):
+        moves=self.board.legal_moves
+        return dict(state=board_to_tensor(self.board),H=create_go_hyperedges(self.board),
+                    moves=moves,candidates=encode_candidates(self.board,moves))
+
+    def step(self,move,return_observation=True):
+        self.board.push(move)
+        return self.observe() if return_observation else None,self.outcome()

@@ -1,0 +1,20 @@
+{
+  "id": "Random",
+  "group": "fixed_opponent",
+  "identity": "fixed_opponent",
+  "preserved_core": "uniform random legal move",
+  "adapter_design": "Dùng RNG seed theo match pair, chỉ chọn trong legal set.",
+  "training_design": "Không train trong frozen track. Nếu có train/fine-tune phải tạo nhánh mới có provenance riêng.",
+  "compatibility_gate": "Không dùng làm đối chứng sức mạnh chính.",
+  "source_reference": null,
+  "source_status": "assumed_present_not_verified",
+  "upstream_path": "Baseline_Model/Random/upstream",
+  "pseudocode_path": "Baseline_Model/Random/pseudocode",
+  "checkpoint_path": null,
+  "verified_games": [],
+  "execution_enabled": false,
+  "resource_decision": "Giữ ưu tiên",
+  "resource_reason": "Sanity/calibration cần thiết. Không dùng làm bằng chứng chính về sức mạnh.",
+  "resource_cost": "Không train; inference nhẹ, nhưng match rollout vẫn có chi phí.",
+  "actual_run_this_round": false
+}

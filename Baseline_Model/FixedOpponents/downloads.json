@@ -1,0 +1,178 @@
+[
+  {
+    "game": "_shared",
+    "engine": "Ludii-1.3.14",
+    "url": "https://ludii.games/downloads/Ludii-1.3.14.jar",
+    "path": "_shared/Ludii-1.3.14/downloads/Ludii-1.3.14.jar",
+    "size": 21666905,
+    "sha256": "248a8bde801f347bc380a4957fdb48012b4bdf234a5591c9bf7479913d73068e"
+  },
+  {
+    "game": "Chess",
+    "engine": "Stockfish-19",
+    "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip",
+    "path": "Chess/Stockfish-19/downloads/stockfish-windows-x86-64-universal.zip",
+    "size": 81431614,
+    "sha256": "3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7"
+  },
+  {
+    "game": "Chess",
+    "engine": "Berserk-14",
+    "url": "https://github.com/jhonnold/berserk/releases/download/14/berserk-14-avx2.exe",
+    "path": "Chess/Berserk-14/downloads/berserk-14-avx2.exe",
+    "size": 26567470,
+    "sha256": "129df854a536d72143d431d1b764ddbd7e50e2f54c28e6ac9ffb50d7a85d6462"
+  },
+  {
+    "game": "Chess",
+    "engine": "Ethereal-13",
+    "url": "https://github.com/AndyGrant/Ethereal/releases/download/v13.00/Ethereal-avx2.exe",
+    "path": "Chess/Ethereal-13/downloads/Ethereal-avx2.exe",
+    "size": 369606,
+    "sha256": "0ab8a004c8e67f715ec2f61442d06c4be766d3aec4e06761828b740faa1cab23"
+  },
+  {
+    "game": "Xiangqi",
+    "engine": "Pikafish-2026-09-06",
+    "url": "https://github.com/official-pikafish/Pikafish/releases/download/Pikafish-2026-09-06/Pikafish.2026-09-06.7z",
+    "path": "Xiangqi/Pikafish-2026-09-06/downloads/Pikafish.2026-09-06.7z",
+    "size": 53603424,
+    "sha256": "41952bbfe2520faceb5902c69e6ab4845cc999841d2b49a95cc1be7867a25e5b"
+  },
+  {
+    "game": "Xiangqi",
+    "engine": "Fairy-Stockfish-XQ",
+    "url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14_0_1_xq/fairy-stockfish-largeboard_x86-64-bmi2.exe",
+    "path": "Xiangqi/Fairy-Stockfish-XQ/downloads/fairy-stockfish-largeboard_x86-64-bmi2.exe",
+    "size": 24401920,
+    "sha256": "3e95f29fc5ce4d8f7fb3df433bc8323f4ff0386cfa1bd8195316e7db35d3d503"
+  },
+  {
+    "game": "_shared",
+    "engine": "Fairy-Stockfish-14",
+    "url": "https://github.com/fairy-stockfish/Fairy-Stockfish/releases/download/fairy_sf_14/fairy-stockfish-largeboard_x86-64-bmi2.exe",
+    "path": "_shared/Fairy-Stockfish-14/downloads/fairy-stockfish-largeboard_x86-64-bmi2.exe",
+    "size": 1868288,
+    "sha256": "c9a88647985e12120cff34324bf9200ba2f3ddb50f3b33c4c47f44e14c0af20c"
+  },
+  {
+    "game": "Shogi",
+    "engine": "Apery-WCSC28",
+    "url": "https://github.com/HiraokaTakuya/Apery/releases/download/WCSC28/apery_wcsc28.zip",
+    "path": "Shogi/Apery-WCSC28/downloads/apery_wcsc28.zip",
+    "size": 640023888,
+    "sha256": "5de83bf2d3919272a23b095fa19949a82db2c42ded75825143469396fb2be7e9"
+  },
+  {
+    "game": "Shogi",
+    "engine": "Sunfish4",
+    "url": "https://github.com/sunfish-shogi/sunfish4/releases/download/v0.1.3/sunfish4_v0.1.3_win64.zip",
+    "path": "Shogi/Sunfish4/downloads/sunfish4_v0.1.3_win64.zip",
+    "size": 33474725,
+    "sha256": "7c03f2313fe70ffce79d38e43f5e71f217c6ff64ae34db77f89fc64d52303dbf"
+  },
+  {
+    "game": "Go",
+    "engine": "KataGo-1.18.1",
+    "url": "https://github.com/lightvector/KataGo/releases/download/v1.18.1/katago-v1.18.1-eigenavx2-windows-x64.zip",
+    "path": "Go/KataGo-1.18.1/downloads/katago-v1.18.1-eigenavx2-windows-x64.zip",
+    "size": 5899607,
+    "sha256": "0d62ffa41ee04dd89dd1b80fe45e306c837231cb1e2dccb4f5780d0ca7c313db"
+  },
+  {
+    "game": "Go",
+    "engine": "LeelaZero-0.17",
+    "url": "https://github.com/leela-zero/leela-zero/releases/download/v0.17/leela-zero-0.17-cpuonly-win64.zip",
+    "path": "Go/LeelaZero-0.17/downloads/leela-zero-0.17-cpuonly-win64.zip",
+    "size": 11914130,
+    "sha256": "378c2fcc91cb0047bfbe7dd69b415ef27234fa49281bca25ccf9f047178ab161"
+  },
+  {
+    "game": "Go",
+    "engine": "Pachi-12.90",
+    "url": "https://github.com/pasky/pachi/releases/download/pachi-12.90/pachi-12.90-win64-avx.zip",
+    "path": "Go/Pachi-12.90/downloads/pachi-12.90-win64-avx.zip",
+    "size": 63332061,
+    "sha256": "e07ef723ae293af42e192ef01c94348f158fe04ae7177f2fa7cfd04c312b902b"
+  },
+  {
+    "game": "Go",
+    "engine": "LeelaZero-0.17",
+    "url": "https://zero.sjeng.org/networks/0e9ea880fd3c4444695e8ff4b8a36310d2c03f7c858cadd37af3b76df1d1d15f.gz",
+    "path": "Go/LeelaZero-0.17/downloads/0e9ea880fd3c4444695e8ff4b8a36310d2c03f7c858cadd37af3b76df1d1d15f.gz",
+    "size": 93371591,
+    "sha256": "6937f00970b368c3a7f686f7152d3c0fc491a1ad580258c257de4d2bc58ac00d"
+  },
+  {
+    "game": "Checker",
+    "engine": "CheckersSystemTal",
+    "url": "https://github.com/Chris-Whittington-Chess/Checkers-System-Tal/releases/download/v1.0.0/Checkers-System-Tal-1.0-win64.zip",
+    "path": "Checker/CheckersSystemTal/downloads/Checkers-System-Tal-1.0-win64.zip",
+    "size": 13624340,
+    "sha256": "273d53330abcd317369ac75b7b49751f401bb84c66b55aafbd1d170c5c1ff5be"
+  },
+  {
+    "game": "Checker",
+    "engine": "Cake-1.89f",
+    "url": "https://www.fierz.ch/cake_189f.zip",
+    "path": "Checker/Cake-1.89f/downloads/cake_189f.zip",
+    "size": 2507732,
+    "sha256": "af1e53afb5e34ec011dd2e785f3d0bd54cbf5ef3d4a302b4811737828d059555"
+  },
+  {
+    "game": "Agon",
+    "engine": "Agon-Software",
+    "url": "https://codeload.github.com/sabotrax/agon-software/zip/e703c01a277c9513ffbf1d602a9eb3f9ec7ab3d0",
+    "path": "Agon/Agon-Software/downloads/e703c01a277c9513ffbf1d602a9eb3f9ec7ab3d0",
+    "size": 12036,
+    "sha256": "f21bd48ff592871bf19ae701478674fc0212768852b3e918b89959d27ef08ac4"
+  },
+  {
+    "game": "WatermelonChess",
+    "engine": "Watermelon-Chess-With-AI",
+    "url": "https://codeload.github.com/wsp50317/Watermelon-Chess-With-AI/zip/91983d925f6b6628719870781173e5e5eed51bfd",
+    "path": "WatermelonChess/Watermelon-Chess-With-AI/downloads/91983d925f6b6628719870781173e5e5eed51bfd",
+    "size": 1123152,
+    "sha256": "b0256cb1c163c2cf60a8c5374dbf832d7138363aa93e94f6bcb00424fc5594bc"
+  },
+  {
+    "game": "ScoreFour",
+    "engine": "ScoreFourAI",
+    "url": "https://codeload.github.com/T11retsujitu/ScoreFourAI/zip/6c5634fe5cca4b4702519f413783d453408d7ae0",
+    "path": "ScoreFour/ScoreFourAI/downloads/6c5634fe5cca4b4702519f413783d453408d7ae0",
+    "size": 435750,
+    "sha256": "dfb4155b61996e2cd0d2ea5ec9d421c23099d0731a5adaa7fb4c43de06cb8bc6"
+  },
+  {
+    "game": "ScoreFour",
+    "engine": "score4_AI",
+    "url": "https://codeload.github.com/mikanakim/score4_AI/zip/54a0f7368b267015baa5b899e0c3e54fb293ba0b",
+    "path": "ScoreFour/score4_AI/downloads/54a0f7368b267015baa5b899e0c3e54fb293ba0b",
+    "size": 189009,
+    "sha256": "fe5662faf37ba38cd59ab93494f7f0512f7f4b69fb5d89bd5f510100d979faf7"
+  },
+  {
+    "game": "Hex",
+    "engine": "MoHex2",
+    "url": "https://codeload.github.com/linusneumann/mohex2/zip/8fd7e13aa501c05e1a328f019b95ef15ae1e785c",
+    "path": "Hex/MoHex2/downloads/8fd7e13aa501c05e1a328f019b95ef15ae1e785c",
+    "size": 34051360,
+    "sha256": "77fffc767d7c7c84596b3812c153d1ceb55eb4f12ab86899a11332a12692ca21"
+  },
+  {
+    "game": "Othello",
+    "engine": "GeneralReversi",
+    "url": "https://codeload.github.com/yasushi-iwasaki/GeneralReversi/zip/8246ce0c72203740b24afdd53cab89075106558c",
+    "path": "Othello/GeneralReversi/downloads/8246ce0c72203740b24afdd53cab89075106558c",
+    "size": 77519,
+    "sha256": "4f7d6741f1eb0c0e38ab0a71c74cbdc445adc7e1b4e48901f3b2fb0a8952dfda"
+  },
+  {
+    "game": "Othello",
+    "engine": "Othello6x6",
+    "url": "https://codeload.github.com/yaskodama/othello6x6/zip/26914118c5b7ed6839be21cf1d6641af2f64cf6e",
+    "path": "Othello/Othello6x6/downloads/26914118c5b7ed6839be21cf1d6641af2f64cf6e",
+    "size": 370271,
+    "sha256": "6dece2d6201da7f6890092b65d6b2b4e4b91f02b7d8f1f449f0c820271da4ba5"
+  }
+]

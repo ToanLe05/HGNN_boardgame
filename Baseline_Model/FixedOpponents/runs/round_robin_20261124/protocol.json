@@ -1,0 +1,704 @@
+{
+  "roster_sha256": "bd38cd2aa46d13adb6b758e1d86168cb534dfb2d8dca5c046b2759300133da67",
+  "games_per_pair": 100,
+  "first_seed": 241100,
+  "tracks": {
+    "Chess": {
+      "opponents": [
+        {
+          "id": "Stockfish 19",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "Chess/Stockfish-19/upstream/stockfish/*.exe",
+          "limit": "nodes 2048"
+        },
+        {
+          "id": "Berserk 14",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "Chess/Berserk-14/upstream/*.exe",
+          "limit": "nodes 2048"
+        },
+        {
+          "id": "Ethereal 13",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "Chess/Ethereal-13/upstream/*.exe",
+          "limit": "nodes 2048"
+        }
+      ],
+      "max_plies": 600,
+      "opening_plies": 2
+    },
+    "Xiangqi": {
+      "opponents": [
+        {
+          "id": "Pikafish 2026-09-06",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "Xiangqi/Pikafish-2026-09-06/upstream/Pikafish-Windows-x86-64-universal.exe",
+          "limit": "nodes 2048",
+          "zero_based_rank": true
+        },
+        {
+          "id": "Fairy-Stockfish XQ NNUE",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "Xiangqi/Fairy-Stockfish-XQ/upstream/*.exe",
+          "limit": "nodes 2048",
+          "options": {
+            "UCI_Variant": "xiangqi"
+          }
+        },
+        {
+          "id": "ElephantEye",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "Xiangqi/ElephantEye/runtime/ElephantEye.exe",
+          "mode": "ucci",
+          "zero_based_rank": true,
+          "limit": "depth 4"
+        }
+      ],
+      "max_plies": 450,
+      "opening_plies": 2
+    },
+    "Shogi": {
+      "opponents": [
+        {
+          "id": "Apery WCSC28",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "Shogi/Apery-WCSC28/upstream/*/bin/apery_wcsc28_bmi2.exe",
+          "mode": "usi",
+          "limit": "depth 4",
+          "startup_timeout": 120
+        },
+        {
+          "id": "Gikou 2.0.2",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "Shogi/Gikou-2.0.2/upstream/gikou.exe",
+          "mode": "usi",
+          "limit": "depth 4",
+          "startup_timeout": 120
+        },
+        {
+          "id": "Fairy-Stockfish 14 Shogi",
+          "adapter": "uci",
+          "kind": "game_engine",
+          "binary": "_shared/Fairy-Stockfish-14/upstream/*.exe",
+          "limit": "depth 4",
+          "mode": "usi",
+          "options": {
+            "UCI_Variant": "shogi"
+          }
+        }
+      ],
+      "max_plies": 550,
+      "opening_plies": 2
+    },
+    "Go": {
+      "opponents": [
+        {
+          "id": "KataGo 1.18.1 g170-b6",
+          "adapter": "gtp",
+          "kind": "neural_checkpoint",
+          "binary": "Go/KataGo-1.18.1/upstream/katago.exe",
+          "args": [
+            "gtp",
+            "-model",
+            "{home}/Go/kata1-b6c96-s175395328-d26788732/upstream/kata1-b6c96-s175395328-d26788732.txt.gz",
+            "-config",
+            "{home}/Go/KataGo-1.18.1/upstream/default_gtp.cfg",
+            "-override-config",
+            "numSearchThreads=1,maxVisits=4,allowResignation=false,logToStderr=false,ponderingEnabled=false"
+          ],
+          "setup": [
+            "kata-set-rules tromp-taylor"
+          ]
+        },
+        {
+          "id": "KataGo 1.18.1 g170e-b10",
+          "adapter": "gtp",
+          "kind": "neural_checkpoint",
+          "binary": "Go/KataGo-1.18.1/upstream/katago.exe",
+          "args": [
+            "gtp",
+            "-model",
+            "{home}/Go/kata1-b10c128-s1141046784-d204142634/upstream/kata1-b10c128-s1141046784-d204142634.txt.gz",
+            "-config",
+            "{home}/Go/KataGo-1.18.1/upstream/default_gtp.cfg",
+            "-override-config",
+            "numSearchThreads=1,maxVisits=4,allowResignation=false,logToStderr=false,ponderingEnabled=false"
+          ],
+          "setup": [
+            "kata-set-rules tromp-taylor"
+          ]
+        },
+        {
+          "id": "KataGo 1.18.1 g170e-b15",
+          "adapter": "gtp",
+          "kind": "neural_checkpoint",
+          "binary": "Go/KataGo-1.18.1/upstream/katago.exe",
+          "args": [
+            "gtp",
+            "-model",
+            "{home}/Go/Pachi-12.90/upstream/Pachi-12.90/g170e-b15c192-s1672170752-d466197061.bin.gz",
+            "-config",
+            "{home}/Go/KataGo-1.18.1/upstream/default_gtp.cfg",
+            "-override-config",
+            "numSearchThreads=1,maxVisits=4,allowResignation=false,logToStderr=false,ponderingEnabled=false"
+          ],
+          "setup": [
+            "kata-set-rules tromp-taylor"
+          ]
+        }
+      ],
+      "max_plies": 420,
+      "opening_plies": 0,
+      "board": {
+        "size": 19,
+        "komi": 7.5
+      }
+    },
+    "Agon": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 280,
+      "opening_plies": 2
+    },
+    "Bizingo": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 380,
+      "opening_plies": 2
+    },
+    "Checker": {
+      "opponents": [
+        {
+          "id": "Checkers System Tal 1.0",
+          "adapter": "checkerboard",
+          "kind": "game_engine",
+          "binary": "Checker/CheckersSystemTal/upstream/*/cstal64.dll",
+          "seconds": 0.045
+        },
+        {
+          "id": "Cake 1.89f",
+          "adapter": "checkerboard",
+          "kind": "game_engine",
+          "binary": "Checker/Cake-1.89f/upstream/cake_189f.dll",
+          "seconds": 0.045
+        },
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        }
+      ],
+      "max_plies": 420,
+      "opening_plies": 2
+    },
+    "GameOfY": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 66,
+      "opening_plies": 2,
+      "board": {
+        "size": 11
+      }
+    },
+    "Havannah": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 178,
+      "opening_plies": 1,
+      "board": {
+        "size": 8
+      }
+    },
+    "Hex": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 170,
+      "opening_plies": 1,
+      "board": {
+        "size": 13
+      }
+    },
+    "MiniHexchess": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 320,
+      "opening_plies": 2
+    },
+    "MuTorere": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 180,
+      "opening_plies": 2
+    },
+    "Othello": {
+      "opponents": [
+        {
+          "id": "AlphaZero General 6x6",
+          "adapter": "az_othello",
+          "kind": "neural_checkpoint"
+        },
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 100,
+      "opening_plies": 2,
+      "board": {
+        "size": 6
+      }
+    },
+    "Qubic": {
+      "opponents": [
+        {
+          "id": "Qubist 0.6 Intermediate",
+          "adapter": "qubist",
+          "kind": "game_engine",
+          "binary": "Qubic/Qubist-0.6/runtime/qubist.dll",
+          "difficulty": 1
+        },
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 64,
+      "opening_plies": 2
+    },
+    "Qubic:ludii56": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 64,
+      "opening_plies": 2,
+      "board": {
+        "variant": "ludii56"
+      }
+    },
+    "ScoreFour": {
+      "opponents": [
+        {
+          "id": "ScoreFourAI",
+          "adapter": "scorefourai",
+          "kind": "game_engine",
+          "depth": 4
+        },
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 64,
+      "opening_plies": 2
+    },
+    "Toono": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii Biased MCTS",
+          "adapter": "ludii",
+          "agent": "Biased MCTS",
+          "kind": "general_engine_with_game_metadata",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 380,
+      "opening_plies": 2
+    },
+    "WatermelonChess": {
+      "opponents": [
+        {
+          "id": "Ludii Alpha-Beta",
+          "adapter": "ludii",
+          "agent": "Alpha-Beta",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": 3
+          }
+        },
+        {
+          "id": "Ludii MC-GRAVE",
+          "adapter": "ludii",
+          "agent": "MC-GRAVE",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        },
+        {
+          "id": "Ludii UCT",
+          "adapter": "ludii",
+          "agent": "UCT",
+          "kind": "general_engine",
+          "budget": {
+            "seconds": 0.075,
+            "iterations": 48,
+            "depth": -1
+          }
+        }
+      ],
+      "max_plies": 270,
+      "opening_plies": 2
+    }
+  }
+}

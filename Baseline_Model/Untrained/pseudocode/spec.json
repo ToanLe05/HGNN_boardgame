@@ -1,0 +1,20 @@
+{
+  "id": "Untrained",
+  "group": "fixed_opponent",
+  "identity": "fixed_opponent",
+  "preserved_core": "kiến trúc/chính sách khởi tạo ngẫu nhiên đóng băng",
+  "adapter_design": "Nạp seed/init checkpoint cùng shape, không train hoặc mutate trong test.",
+  "training_design": "Không train trong frozen track. Nếu có train/fine-tune phải tạo nhánh mới có provenance riêng.",
+  "compatibility_gate": "Model identity/param count phải ghi; không chọn init tốt theo test.",
+  "source_reference": null,
+  "source_status": "assumed_present_not_verified",
+  "upstream_path": "Baseline_Model/Untrained/upstream",
+  "pseudocode_path": "Baseline_Model/Untrained/pseudocode",
+  "checkpoint_path": null,
+  "verified_games": [],
+  "execution_enabled": false,
+  "resource_decision": "Giữ ưu tiên",
+  "resource_reason": "Sanity/calibration cần thiết. Không dùng làm bằng chứng chính về sức mạnh.",
+  "resource_cost": "Không train; inference nhẹ, nhưng match rollout vẫn có chi phí.",
+  "actual_run_this_round": false
+}

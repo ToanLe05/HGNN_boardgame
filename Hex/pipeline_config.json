@@ -1,0 +1,169 @@
+{
+  "seed": 1729,
+  "device": "cpu",
+  "threads": 1,
+  "output": null,
+  "initial_checkpoint": null,
+  "board": {},
+  "data": {
+    "segments": null,
+    "rows": null,
+    "missing_policy": "skip_supervised",
+    "max_rows_per_split": null,
+    "max_per_kind": null,
+    "encoding_cache_size": 128,
+    "teacher_rollouts": 6,
+    "teacher_positions_per_rollout": 4,
+    "teacher_warmup_plies": 6,
+    "teacher_depth": 1,
+    "teacher_max_nodes": 10000
+  },
+  "network": {
+    "hidden_dim": 64,
+    "hgnn_depth": 2,
+    "num_evolved_hyperedges": 8,
+    "policy_hidden_dims": [
+      64
+    ],
+    "value_hidden_dims": [],
+    "dnn_activation": "relu",
+    "hgnn_normalization": "symmetric",
+    "node_pooling": "masked",
+    "evolved_topology": false
+  },
+  "supervised": {
+    "enabled": true,
+    "max_epochs": 20,
+    "batch_size": 16,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0,
+    "optimizer_kwargs": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "scheduler": "none",
+    "scheduler_kwargs": {},
+    "policy_weight": 1.0,
+    "value_weight": 0.5,
+    "label_smoothing": 0.0,
+    "gradient_clip": 1.0,
+    "patience": 5,
+    "min_delta": 0.0001,
+    "selection_metric": "cross_entropy",
+    "freeze": []
+  },
+  "self_play": {
+    "enabled": true,
+    "rounds_per_generation": 1,
+    "games_per_pair": 2,
+    "max_plies": 1000,
+    "temperature": 1.0,
+    "updates_per_round": 64,
+    "batch_size": 16,
+    "replay_capacity": 4096,
+    "critic_warmup": 32,
+    "min_actor_updates": 32,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0003,
+    "actor_optimizer_kwargs": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "critic_optimizer_kwargs": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "gamma": 0.99,
+    "entropy_alpha": 0.02,
+    "prior_weight": 0.2,
+    "target_tau": 0.01,
+    "huber_beta": 1.0,
+    "prior_value_weight": 0.2,
+    "actor_grad_clip": 1.0,
+    "critic_grad_clip": 2.0,
+    "freeze": []
+  },
+  "evolution": {
+    "enabled": true,
+    "generations": 3,
+    "population_size": 4,
+    "elite_count": 2,
+    "parent_fraction": 1.0,
+    "keep_fraction": 0.5,
+    "selection": "tournament",
+    "tournament_size": 2,
+    "crossover": "uniform",
+    "crossover_rate": 0.9,
+    "parent_a_probability": 0.5,
+    "blend_alpha": 0.25,
+    "mutation": "gaussian",
+    "mutation_rate": 0.1,
+    "mutation_child_probability": 1.0,
+    "mutation_sigma": 0.01,
+    "sigma_decay": 1.0,
+    "sigma_min": 0.0001,
+    "sigma_max": 0.2,
+    "weight_clip": null,
+    "hypermutation_fraction": 0.0,
+    "stagnation_patience": 5,
+    "burst_multiplier": 2.0,
+    "topology_bit_flip_rate": 0.0,
+    "freeze": [],
+    "fitness_games_per_pair": 2,
+    "fitness_temperature": 1.0,
+    "fitness_max_plies": 1000,
+    "fitness_policy_weight": 0.5,
+    "fitness_score_weight": 0.5,
+    "fitness_value_weight": 0.0,
+    "draw_score": 0.5,
+    "min_completed_games": 1,
+    "truncation_policy": "reject_generation",
+    "diagnostics": true,
+    "diagnostic_positions": 32
+  },
+  "test": {
+    "enabled": true,
+    "all_elites": true,
+    "games_per_baseline": 10,
+    "max_plies": 1000,
+    "temperature": 0.0,
+    "baseline_temperature": 0.0,
+    "baselines": [
+      "initial",
+      "random"
+    ],
+    "baseline_checkpoints": {},
+    "openings": null,
+    "opening_random_plies": 0,
+    "seed": 2718,
+    "bootstrap_repetitions": 200,
+    "confidence": 0.95
+  },
+  "report": {
+    "save_games": true,
+    "save_replay": true,
+    "save_sac": true,
+    "plots": true,
+    "dpi": 140,
+    "formats": [
+      "png",
+      "svg"
+    ]
+  },
+  "metrics": {
+    "enabled": true,
+    "games_per_baseline": 2,
+    "threshold": 0.5
+  }
+}

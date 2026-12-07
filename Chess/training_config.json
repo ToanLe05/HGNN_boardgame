@@ -1,0 +1,6 @@
+{
+  "max_plies": 1000,
+  "longest_game_plies": 247,
+  "training_ply_cutoff": false,
+  "unit": "half-moves / plies"
+}

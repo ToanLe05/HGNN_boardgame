@@ -1,0 +1,7 @@
+{
+  "game": "Bizingo",
+  "data": {
+    "segments": "D:\\HGNN_boardgame\\Data\\Bizingo\\segments.jsonl",
+    "missing_policy": "skip_supervised"
+  }
+}
