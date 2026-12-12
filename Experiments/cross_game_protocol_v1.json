@@ -1,0 +1,471 @@
+{
+  "protocol_id": "cross_game_transfer_v1",
+  "title": "Giao thức chuyển giao tác nhân giữa các trò chơi bàn cờ",
+  "scope": "Đặc tả cho P1, P2, P3 và đánh giá xác nhận theo đề cương. Các ngân sách, seed, đối thủ và ngưỡng bên dưới là lựa chọn thiết kế. Bộ điều phối liên trò và các kết quả học là đầu ra của các bước sau.",
+  "engine": {
+    "name": "Ludii",
+    "version": "1.3.14",
+    "jar": "LudiiPythonAI/Ludii.jar",
+    "sha256": "248a8bde801f347bc380a4957fdb48012b4bdf234a5591c9bf7479913d73068e",
+    "authority": "Cùng JAR và tùy chọn .lud cho luật, nước hợp lệ, chuyển trạng thái và kết quả trong mọi nhánh. Mọi ván có hai người, thông tin hoàn hảo và hành động tuần tự. Ánh xạ người chơi sang ghế phải theo engine khi đổi bên."
+  },
+  "games": [
+    {
+      "id": "hex7",
+      "family": "Hex",
+      "role": "source",
+      "tier": "source",
+      "lud": "lud/board/space/connection/Hex.lud",
+      "options": [
+        "Board Size/7x7",
+        "Swap Rules/On",
+        "End Rules/Standard"
+      ],
+      "sha256_lud": "8a5b7a8c29313ec5f49259724f51db7a2caaddb7866bd42f964981147ad695d7",
+      "board_sites_ludii": 49,
+      "legal_moves_at_start_checked": 49
+    },
+    {
+      "id": "score_four",
+      "family": "Score Four",
+      "role": "source",
+      "tier": "source",
+      "lud": "lud/board/space/line/Score Four.lud",
+      "options": [],
+      "sha256_lud": "47a803338caa1d349dd760b084cfcefcfed39ff0c2dad6817a32e5fe34f4c536",
+      "board_sites_ludii": 16,
+      "legal_moves_at_start_checked": 16
+    },
+    {
+      "id": "mu_torere",
+      "family": "Mū Tōrere",
+      "role": "source",
+      "tier": "source",
+      "lud": "lud/board/space/blocking/Mu Torere.lud",
+      "options": [
+        "Board/Wheel Shape",
+        "Play Rules/Adjacent Enemy to Centre"
+      ],
+      "sha256_lud": "e9f1bb8bebf493d8c43cf5ade2db4863ef1445b94823a61803a5b094ec76f4d7",
+      "board_sites_ludii": 9,
+      "legal_moves_at_start_checked": 2
+    },
+    {
+      "id": "hex9",
+      "family": "Hex",
+      "role": "development",
+      "tier": "same_family",
+      "lud": "lud/board/space/connection/Hex.lud",
+      "options": [
+        "Board Size/9x9",
+        "Swap Rules/On",
+        "End Rules/Standard"
+      ],
+      "sha256_lud": "8a5b7a8c29313ec5f49259724f51db7a2caaddb7866bd42f964981147ad695d7",
+      "board_sites_ludii": 81,
+      "legal_moves_at_start_checked": 81
+    },
+    {
+      "id": "y7",
+      "family": "Y",
+      "role": "development",
+      "tier": "related",
+      "lud": "lud/board/space/connection/Y.lud",
+      "options": [
+        "Board Size/7",
+        "End Rules/Standard"
+      ],
+      "sha256_lud": "2b94e50bdedb9fdf2298068dcf1a998f7f07f1e72a866209280fd8875d97d4d4",
+      "board_sites_ludii": 28,
+      "legal_moves_at_start_checked": 28
+    },
+    {
+      "id": "qubic_ludii56",
+      "family": "Qubic",
+      "role": "development",
+      "tier": "related",
+      "lud": "lud/board/space/line/3D Tic-Tac-Toe.lud",
+      "options": [
+        "Board Size/4x4x4x4"
+      ],
+      "sha256_lud": "fe4a0096f9a46bc435250ab091d236ba9818484fdd4e082da755c0482cfb97fd",
+      "board_sites_ludii": 76,
+      "legal_moves_at_start_checked": 64
+    },
+    {
+      "id": "agon",
+      "family": "Agon",
+      "role": "development",
+      "tier": "distant",
+      "lud": "lud/board/race/fill/Agon.lud",
+      "options": [],
+      "sha256_lud": "02c1da55cfe78fdde65f78a29aad9b16c5681cf0e168e7625a8d99f585ad48a0",
+      "board_sites_ludii": 91,
+      "legal_moves_at_start_checked": 27
+    },
+    {
+      "id": "hex11",
+      "family": "Hex",
+      "role": "final",
+      "tier": "same_family",
+      "lud": "lud/board/space/connection/Hex.lud",
+      "options": [
+        "Board Size/11x11",
+        "Swap Rules/On",
+        "End Rules/Standard"
+      ],
+      "sha256_lud": "8a5b7a8c29313ec5f49259724f51db7a2caaddb7866bd42f964981147ad695d7",
+      "board_sites_ludii": 121
+    },
+    {
+      "id": "havannah5",
+      "family": "Havannah",
+      "role": "final",
+      "tier": "related",
+      "lud": "lud/board/space/connection/Havannah.lud",
+      "options": [
+        "Board Size/5x5",
+        "Swap Rules/Off"
+      ],
+      "sha256_lud": "526402217a89146fe606ce6bf955cefd3f129ad5629314d68ddf105aa608444e",
+      "board_sites_ludii": 61
+    },
+    {
+      "id": "reversi6",
+      "family": "Reversi",
+      "role": "final",
+      "tier": "distant",
+      "lud": "lud/board/space/territory/Reversi.lud",
+      "options": [
+        "Board Size/6x6",
+        "Start Rules/Fixed Start"
+      ],
+      "sha256_lud": "f955e1b142461afda77b090c4a08d48a1d8b6032dbee9feb389f3a135f80c522",
+      "board_sites_ludii": 36
+    },
+    {
+      "id": "english_draughts",
+      "family": "English Draughts",
+      "role": "final",
+      "tier": "distant",
+      "lud": "lud/board/war/leaping/diagonal/English Draughts.lud",
+      "options": [],
+      "sha256_lud": "1ed76b43f0155c6c53153633fa3ecfc6fb5b7e751b30e6a00680056159f53f9d",
+      "board_sites_ludii": 64
+    }
+  ],
+  "split_policy": {
+    "unit": "Một họ gồm các biến thể của cùng trò giữ cơ chế đi và mục tiêu thắng. Đổi cỡ bàn vẫn thuộc cùng họ. Hai trò khác họ được xếp gần nếu cùng cơ chế nối vùng hoặc tạo đường thắng. Nhóm xa có cơ chế thắng khác tập nguồn. Gán nhãn trước khi đo.",
+    "anchors": {
+      "hex9": "Hex 7 → 9, giữ swap và luật thắng.",
+      "hex11": "Hex 7 → 11, giữ swap và luật thắng.",
+      "y7": "Hex → Y, chuyển từ nối hai cạnh đối diện sang nối ba cạnh.",
+      "qubic_ludii56": "Score Four → Qubic, từ xếp quân theo tầng sang đặt tự do. Dùng đúng luật ludii56. Cả quy tắc đặt và tập đường thắng có thể thay đổi.",
+      "havannah5": "Hex → Havannah, có mục tiêu cầu, chạc ba và vòng kín.",
+      "agon": "Tạo cấu hình quân quanh tâm. Họ dùng để phát triển giao thức thích nghi xa.",
+      "reversi6": "Lật quân và tính điểm cuối ván. Toàn bộ họ Reversi/Othello dành riêng cho kiểm thử.",
+      "english_draughts": "Đi, bắt bắt buộc, bắt tiếp và phong cấp theo English Draughts của Ludii. Toàn bộ họ draughts/checkers dành riêng cho kiểm thử."
+    },
+    "leakage": "Pretrain từ đầu chỉ trên source. Chỉ dùng development để chọn biểu diễn và cấu hình. Khóa phiên bản bộ mã hóa, đối thủ, siêu tham số, checkpoint nguồn và mã chạy trước khi mở final. Mỗi game đích, seed và nhánh bắt đầu độc lập từ khởi tạo đã chỉ định. Cho phép học trên từng game final trong đúng K sau mốc zero-shot. Tách kết quả chấm cuối khỏi replay, fitness, chọn checkpoint và quyết định dừng. Lưu mọi run đã lên lịch.",
+    "scope_of_claim": "Hex 11 kiểm tra game instance mới trong họ đã học. Havannah kiểm tra luật nối vùng liên quan. Kết luận về họ xa được trình bày riêng cho Reversi và English Draughts."
+  },
+  "encoding": {
+    "schema_version": "ludii_semantic_actor_v1",
+    "node": "Một đỉnh cho mỗi vị trí chơi. Khi luật cho xếp chồng hữu hạn, dùng (vị trí, tầng) đến giới hạn từ luật. Che vị trí phân cách không chơi được. Giữ thông tin site type và hướng. Ví dụ Score Four có 16 cọc × 4 tầng. Qubic ludii56 có 64 ô chơi và 12 ô phân cách trong layout Ludii.",
+    "node_fields": [
+      "loại vị trí (cell, vertex, edge hoặc tầng của stack)",
+      "tọa độ x, y, z chuẩn hóa theo min–max trên bàn và mặt nạ chiều có nghĩa",
+      "tầng, chiều cao chồng, bậc kề chuẩn hóa theo giới hạn bàn",
+      "trống, quân mình, quân đối thủ, quân trung lập (màu hiệu dụng từ state khi luật biểu diễn quân hai mặt)",
+      "kiểu vận động của quân từ luật (đặt, bước, nhảy, trượt), phong cấp, trạng thái đặc biệt và mặt nạ khả dụng",
+      "ô của nước trước, ô đang buộc đi tiếp, thuộc vùng mục tiêu của mình hoặc của đối thủ"
+    ],
+    "state_fields": [
+      "người được quyền đi và ánh xạ ghế sau swap",
+      "quyền swap, quyền đi tiếp, lượt pass liên tiếp",
+      "cờ giai đoạn theo primitive và bộ đếm công khai cần cho luật lặp hoặc hòa",
+      "điểm mỗi bên và số quyết định đã đi so với trần ván"
+    ],
+    "action": "Mỗi Move hợp lệ của Ludii là một ứng viên. Dùng đỉnh nguồn, đích, các đỉnh liên quan và chuỗi thao tác công khai có thứ tự, gồm loại, vai trò, vị trí và tầng. Dùng token toàn bàn khi vắng nguồn hoặc đích. Chấm từng ứng viên bằng cùng một hàm, chuẩn hóa softmax trên danh sách hợp lệ. Lưu khóa Move để thực thi lại. Chỉ số trong danh sách và tên game chỉ dùng làm metadata.",
+    "action_vocabulary": [
+      "add",
+      "move",
+      "remove",
+      "flip",
+      "promote",
+      "swap",
+      "pass",
+      "set_state",
+      "continue_turn",
+      "other"
+    ],
+    "network": "Chiều của mỗi trường và thứ tự từ vựng cố định giữa source và target. Trường vắng mặt có mask. Các số lượng theo bàn được chuẩn hóa bằng giới hạn luật. Dùng pooling có mask cho các đỉnh và GRU dùng chung cho chuỗi thao tác của một Move. Các tập có độ dài biến đổi được mask. Trạng thái và hiệu ứng lấy từ thông tin công khai hiện tại. Ghi tần suất token other và kiểu hành động mới trên từng game.",
+    "checkpoint": "Chuyển toàn bộ actor gồm phép chiếu đặc trưng, encoder quan hệ và đầu chấm nước đi. Critic, target critic, optimizer và replay khởi tạo mới giống quy trình giữa các nhánh trên mỗi target. Lưu schema, thứ tự trường, vocabulary, kiến trúc, hash actor và nguồn train. Nạp strict trong cùng kiến trúc, lấy H hoặc graph mới từ luật game đích, ghi hash actor tại mốc 0.",
+    "checks": "Đổi thứ tự đỉnh và ứng viên phải bảo toàn logit ứng với cùng nước trong sai số 1e-5 ở eval mode. Không có va chạm khóa giữa các Move có hiệu ứng khác nhau. Kiểm tra pass, swap, tầng xếp chồng và lượt bắt tiếp khi có ví dụ. Nạp cùng checkpoint sang game khác cỡ, khóa toàn bộ trọng số trước phép đo zero-shot.",
+    "tensor_contract": {
+      "node_numeric_order": [
+        "x",
+        "y",
+        "z",
+        "level",
+        "stack_height",
+        "adjacent_degree",
+        "public_piece_state"
+      ],
+      "node_categories": {
+        "site_type": [
+          "cell",
+          "vertex",
+          "edge"
+        ],
+        "occupant": [
+          "empty",
+          "self",
+          "opponent",
+          "neutral"
+        ]
+      },
+      "node_flag_order": [
+        "stack_slot",
+        "addable_piece",
+        "steps",
+        "hops",
+        "slides",
+        "promoted",
+        "last_from",
+        "last_to",
+        "forced_from",
+        "own_goal_region",
+        "opponent_goal_region"
+      ],
+      "global_numeric_order": [
+        "official_score_self",
+        "official_score_opponent",
+        "consecutive_passes",
+        "position_occurrences_if_tracked_by_rule",
+        "decisions_elapsed"
+      ],
+      "global_flag_order": [
+        "seat_one_to_move",
+        "seats_swapped",
+        "swap_legal",
+        "same_agent_as_previous_decision",
+        "continued_capture",
+        "setup_phase",
+        "placement_phase",
+        "movement_phase"
+      ],
+      "numeric_scaling": "Mỗi scalar có một cờ defined. Giá trị thiếu bằng 0 với defined=0. Tọa độ dùng min–max về [0,1] cho các trục có biến thiên. Tầng, chiều cao và bậc chia giới hạn hình học tương ứng, decisions_elapsed chia 256. Các số còn lại dùng v/(1+|v|). Đầu vào categorical dùng one-hot theo đúng thứ tự liệt kê.",
+      "action_events": "Với từng thao tác, nối one-hot trong action_vocabulary, embedding đỉnh from/to (token toàn bàn nếu vắng), hai mức tầng với mask như trên, và cờ tác động lên mình/đối thủ. GRU 32 chiều đọc theo thứ tự. Đầu chấm nhận embedding nguồn, đích, trung bình đỉnh liên quan, vector GRU và vector toàn bàn. MLP dùng một tầng 64 ReLU và một logit.",
+      "pooling": "Masked mean cho pooling toàn bàn, ghép biến toàn cục qua phép chiếu chung. Dùng cùng hợp đồng tensor cho GNN và HGNN."
+    }
+  },
+  "representation": {
+    "derivation": "Giải quyết tùy chọn và mở rộng define của .lud. Dùng cùng một bộ quy tắc đọc bàn, hướng, vùng và các vị từ trong luật để phát sinh quan hệ (type, member, role). Gắn nguồn của từng quan hệ với biểu thức luật hoặc topology. Trường hợp chưa hỗ trợ được ghi rõ. Khóa từ vựng và mã sinh quan hệ trước kiểm thử cuối.",
+    "templates": [
+      "Kề nhau có hướng từ topology của vị trí chơi. Với stack, thêm kề theo tầng hợp lệ.",
+      "Từ is Line(k) và các biểu thức tập vị trí tường minh, sinh từng bộ k vị trí thỏa đúng các hướng và tầng mà luật cho phép.",
+      "Từ regions, sides, corners hoặc centre được luật dùng, tạo nhóm theo từng vùng mục tiêu. Với is Connected và is Loop, giữ topology và loại mục tiêu. Không liệt kê mọi đường thắng hoặc chèn kết quả tìm đường.",
+      "Với luật đi, bắt, lật có nhiều vị trí liên quan, tạo nhóm vai trò dựa trên các thao tác của từng nước hợp lệ và trạng thái hiện tại. Hai encoder nhận cùng tập nhóm gốc và đặc trưng gốc."
+    ],
+    "hgnn": "Giữ danh tính từng nhóm. Tính thông điệp phi tuyến cho từng siêu cạnh từ các đỉnh thành viên và vai trò, sau đó mới gộp về các đỉnh.",
+    "gnn": "Bung cùng mỗi nhóm thành các cặp có hướng tương ứng với vai trò. Giữ loại quan hệ, kích thước nhóm và số lần xuất hiện của cặp. GNN gộp thông điệp theo cạnh cặp. Danh tính riêng của siêu cạnh là biến nghiên cứu.",
+    "matched_controls": {
+      "depth": 2,
+      "nominal_hidden_dim": 64,
+      "max_relative_actor_parameter_gap": 0.05,
+      "rule": "Cùng đầu vào, đầu policy, phạm vi truyền tin mỗi lớp, seed, ngân sách nguồn/đích và lịch cập nhật. Chỉ điều chỉnh chiều ẩn bên trong khối thông điệp trước khi xem điểm. Sai lệch tham số actor được tính bằng |N_HGNN − N_GNN|/N_GNN.",
+      "linear_control": "Ở chế độ gộp tuyến tính trước activation, kiểm tra H và ma trận cặp có trọng số tương đương cho cùng đầu ra trong sai số 1e-5 trên đồ thị phát triển."
+    },
+    "structure_summary": "Báo cáo số nhóm, phân bố kích thước và tỷ lệ incidence nằm trong nhóm từ ba thành viên theo game. Liên hệ với chênh lệch transfer gain ở mức thăm dò."
+  },
+  "experiments": {
+    "rq1": {
+      "representation": "pairwise_gnn",
+      "arms": [
+        "SAC từ khởi tạo ngẫu nhiên",
+        "SAC từ actor đã pretrain trên nguồn"
+      ],
+      "pilot_targets": [
+        "y7",
+        "agon"
+      ],
+      "contrast": "Cùng thuật toán thích nghi SAC. Đo hiệu ứng khởi tạo cả tại 0 và trong quá trình học trên đích."
+    },
+    "rq2": {
+      "representations": [
+        "pairwise_gnn",
+        "rule_hgnn"
+      ],
+      "initializations": [
+        "random",
+        "source_pretrained"
+      ],
+      "adaptation": "SAC",
+      "pilot_targets": [
+        "hex9",
+        "y7",
+        "qubic_ludii56",
+        "agon"
+      ],
+      "contrast": "TG_A = nAUC(A, pretrained) − nAUC(A, random) cho mỗi game và seed. Ước lượng TG_HGNN − TG_GNN cùng khoảng tin cậy. Pretrain riêng mỗi kiến trúc với cùng ngân sách."
+    },
+    "rq3": {
+      "arms": [
+        "SAC",
+        "global_ea",
+        "modular_esp"
+      ],
+      "pilot_targets": [
+        "y7",
+        "agon"
+      ],
+      "initialization": "Chọn họ biểu diễn có nAUC pretrained cao hơn trên development, lấy trung bình đều theo seed, theo game trong tầng, rồi theo ba tầng. Nếu bằng điểm dùng GNN. Mỗi seed có một checkpoint nguồn của biểu diễn đã chọn, chia nguyên SHA-256 đó cho cả ba nhánh. Cả hai nhánh EA thích nghi thuần tiến hóa.",
+      "contrast": "So sánh nAUC, điểm cuối, số lượt đánh giá ứng viên và thời gian của ESP với từng đối chứng."
+    },
+    "full_factorial": "Khi thực hiện thiết kế đầy đủ, chạy cả 2 biểu diễn × 3 phương pháp thích nghi từ pretrained. Trong mỗi kiến trúc và seed dùng chung checkpoint nguồn. Tương tác định trước là (HGNN_ESP − HGNN_SAC) − (GNN_ESP − GNN_SAC) trên nAUC.",
+    "reuse": "Một run có cùng game, seed, actor ban đầu, thuật toán, lịch đối thủ và ngân sách có thể dùng trong các tương phản tương ứng. Định danh run và ghi một lần."
+  },
+  "source_pretraining": {
+    "method": "SAC rời rạc trên các ứng viên hợp lệ, self-play. Dùng cùng lịch lấy dữ liệu và hyperparameters cho hai kiến trúc. Mỗi game nguồn nhận số quyết định bằng nhau. Lưu actor tại cuối ngân sách cho từng seed. Phân công cả hai phía và quy đổi phần thưởng theo người thực sự được đi tiếp.",
+    "games": [
+      "hex7",
+      "score_four",
+      "mu_torere"
+    ],
+    "steps_per_game_per_seed": 100000,
+    "total_steps_per_seed_per_representation": 300000,
+    "sac": {
+      "actor_lr": 0.0001,
+      "critic_lr": 0.0003,
+      "gamma": 0.99,
+      "entropy_alpha": 0.02,
+      "target_tau": 0.01,
+      "batch_size": 64,
+      "replay_capacity": 4096,
+      "replay_warmup_transitions": 128,
+      "environment_steps_per_gradient_update": 4,
+      "source_prior_penalty": 0
+    },
+    "reset": "Khi chuyển game đích, xóa dữ liệu replay và trạng thái optimizer. Ở nhánh scratch, khởi tạo actor mới cùng kiến trúc. Dùng cùng quy tắc khởi tạo critic đích cho cả hai nhánh SAC.",
+    "reward": "Phần thưởng trung gian bằng 0, thắng +1, thua −1, hòa chính thức hoặc cap bằng 0. Điều chỉnh dấu giá trị theo ghế của người được đi tiếp, kể cả trường hợp một người có nhiều Move liên tiếp."
+  },
+  "evolution": {
+    "genotype": "Mọi trọng số actor thuộc đúng một trong ba nhóm dưới đây. Toàn bộ actor có thể thích nghi trong cả Global EA và ESP. Critic chỉ phục vụ SAC. Topology xuất phát từ luật cố định.",
+    "modules": [
+      "M1 chứa phép chiếu đặc trưng trạng thái, biến toàn cục và liên kết skip tương ứng.",
+      "M2 chứa mọi lớp truyền tin giữa đỉnh và cạnh cặp hoặc giữa đỉnh và siêu cạnh.",
+      "M3 chứa encoder chuỗi thao tác, embedding hành động và đầu chấm điểm nước đi."
+    ],
+    "genomes_per_subpopulation": 10,
+    "collaborations_per_genome": 2,
+    "policy_evaluation_blocks_per_generation": 20,
+    "games_per_block": 4,
+    "games_per_generation": 80,
+    "schedule": "Mỗi lượt cộng tác hoán vị độc lập 10 genome ở từng mô-đun rồi ghép theo vị trí để tạo 10 actor. Lặp hai lượt với cộng sự khác nhau (tránh lặp cùng tổ hợp khi khả thi). Mỗi actor đánh bốn ván gồm hai đối thủ thích nghi × hai ghế, cùng lịch khai cuộc giữa hai nhánh EA.",
+    "fitness": "Điểm một đội là trung bình bốn ván. Credit của genome là trung bình điểm hai đội nó tham gia. Global EA dùng một quần thể 10 vector chứa toàn actor, mỗi vector cũng được chấm hai block. Ghi số vector, số đội khác nhau, số block và số ván thực tế.",
+    "variation": {
+      "elite_genomes_per_pool": 1,
+      "parents_from_top": 5,
+      "crossover": "uniform",
+      "parent_a_probability": 0.5,
+      "mutation_probability_per_scalar": 0.1,
+      "mutation_sigma": 0.01,
+      "initialization": "Tại 0 báo cáo actor nguồn nguyên vẹn. Sau mốc 0, mỗi nhóm có một bản gốc và chín bản nhiễu. Ghép các khối tương ứng từ cùng nhiễu khởi đầu cho mười vector Global EA.",
+      "schedule": "Mỗi nhóm giữ nguyên elite, sinh chín con từ hai bố mẹ lấy đều có hoàn lại trong top 5, lai theo từng trọng số rồi đột biến Gaussian. Dùng cùng các toán tử và mức nhiễu ở Global EA."
+    },
+    "reported_actor": "Chỉ dùng thế hệ đã chấm đủ. Chọn trong các đội đã được đánh giá của thế hệ gần nhất theo trung bình credit của các thành viên, tiếp theo điểm đội, cuối cùng ID ổn định. Global EA dùng cùng quy tắc với một genome/đội. Trước thế hệ hoàn tất đầu tiên, dùng actor nguồn. Fitness chỉ dùng dữ liệu thích nghi."
+  },
+  "budgets": {
+    "unit": "Một Move quyết định được engine áp dụng trên game đích, kể cả pass hoặc swap do engine đưa ra làm Move, từ bất kỳ ghế nào. Nếu cùng người phải chọn tiếp trong chuỗi bắt thì mỗi lần chọn là một bước. Các hiệu ứng tự động nằm trong một Move chỉ tính một lần.",
+    "target_pilot_steps_per_game_seed_arm": 25000,
+    "target_final_steps_per_game_seed_arm": 100000,
+    "checkpoint_fractions": [0, 0.1, 0.25, 0.5, 1],
+    "max_decisions_per_game": 256,
+    "charged": "Tính mọi bước thu dữ liệu, kể cả bước của đối thủ, khai cuộc dùng để học, fitness và chọn đội, cộng trên toàn quần thể. Nếu dùng mô phỏng đích để quyết định hoặc lựa chọn trong thích nghi, mỗi bước mô phỏng cũng tính vào K. Hai đối thủ thích nghi đã chọn không tìm kiếm. Dùng lại replay, cập nhật gradient và đếm điểm từ log không tạo thêm bước.",
+    "boundary": "Chụp actor đã cập nhật hợp lệ tại hoặc trước mỗi mốc. Dừng đúng K, tính cả bước của ván dở. Không cấp fitness cho block hoặc thế hệ dở. Số bước còn lại sau lần cập nhật cuối cùng vẫn ghi trong K.",
+    "scoring_only": "Ván chấm với actor đóng băng, khai cuộc và rollout của đối thủ tìm kiếm trong các ván này có bộ đếm riêng. Tuyệt đối cách ly khỏi replay, lựa chọn cá thể và dừng sớm. Ghi riêng chi phí nguồn, thích nghi và đánh giá.",
+    "compute": [
+      "bước thật và bước mô phỏng theo mục đích",
+      "số chính sách phân biệt, số block chấm, số ván",
+      "lượt forward của actor và lượt cập nhật gradient",
+      "số rollout và nút tìm kiếm",
+      "thời gian thực, phần cứng CPU/GPU, số thread"
+    ]
+  },
+  "opponents": {
+    "policies": {
+      "uniform": "Lấy mẫu đều trên các Move hợp lệ.",
+      "greedy": "Xếp hạng lần lượt theo số quân đối thủ bị lấy hoặc lật trong hiệu ứng công khai của nước, cờ phong cấp, rồi độ gần tâm của đích (khoảng cách Euclid nhỏ hơn trong tọa độ bàn đã chuẩn hóa). Nước thiếu đích xếp sau nước có đích ở tiêu chí khoảng cách. Phá hòa bằng RNG của trận.",
+      "uct32": "UCT một luồng, c = sqrt(2), 32 mô phỏng/nước, rollout ngẫu nhiên đều, chọn nhánh có nhiều lượt thăm nhất. Kết thúc mô phỏng theo luật hoặc trần ván chung.",
+      "uct128": "Như uct32 với 128 mô phỏng/nước. Chỉ dùng trong bảng điểm cuối.",
+      "source_archive": "Actor GNN pairwise, SAC, seed 907, checkpoint cuối của lịch 300.000 bước chỉ trên source. Đóng băng và ghi SHA-256 trước khi mở final. Dùng làm đối thủ cuối cho mọi nhánh."
+    },
+    "target_adaptation": [
+      "uniform",
+      "greedy"
+    ],
+    "development_scoring": [
+      "uniform",
+      "greedy",
+      "uct32"
+    ],
+    "final_scoring": [
+      "uniform",
+      "uct128",
+      "source_archive"
+    ],
+    "target_sac_schedule": "Đối thủ thích nghi luân phiên uniform và greedy. Luân phiên ghế theo cặp như các đấu thủ ở nhánh tiến hóa. Bật khám phá ở SAC khi học. Các mốc chấm dùng actor chọn logit lớn nhất, phá hòa bằng seed trận.",
+    "match_pair": "Hai ván bắt đầu từ cùng một khai cuộc, đổi agent điều khiển hai ghế. Ở các bảng điểm, dùng luân phiên khai cuộc từ trạng thái ban đầu và khai cuộc sau hai Move hợp lệ lấy đều. Bỏ tiền tố đã kết thúc và lấy lại. Ghép cùng tập khai cuộc, seed đối thủ và ghế giữa các nhánh và giữa các mốc của cùng game/seed. Đếm các tiền tố lặp và số trạng thái khác nhau.",
+    "adaptation_opening": "Khởi đầu từ bàn ban đầu trong các trận thích nghi. Cùng seed RNG đối thủ theo game, thế hệ/block và ghế cho Global EA và ESP.",
+    "development_pairs_per_opponent_checkpoint": 8,
+    "final_pairs_per_opponent_checkpoint": 20,
+    "result": "Dùng kết quả chính thức của Ludii trước. Nếu sau 256 quyết định vẫn chưa kết thúc, ghi cap riêng và quy ước 0,5 điểm. Báo cáo tỷ lệ cap và phân tích bổ sung trên các ván kết thúc theo luật. Ván bị ngừng giữa chừng do hết K có trạng thái budget_stop, không dùng để chấm fitness."
+  },
+  "seeds": {
+    "development": [11, 23, 37],
+    "final": [101, 103, 107, 109, 113, 127, 131, 137, 139, 149],
+    "archive": 907,
+    "streams": "Tách RNG cho khởi tạo, lấy mẫu, ghép đội, đột biến, khai cuộc và đối thủ. Dẫn xuất 64 bit đầu của SHA-256 trên mảng JSON UTF-8 compact [protocol_id, split, game_id, seed, purpose, replicate, seat]. Dùng cùng stream khai cuộc giữa hai ghế của một cặp (seat=0), cùng seed đối thủ giữa các phương pháp. Dùng namespace riêng cho tập nghiệm thu kỹ thuật và đánh giá cuối."
+  },
+  "metrics": {
+    "score": "S = (W + 0,5 D + 0,5 C)/(W + D + L + C), với C là số ván cap. Tính từng đối thủ rồi lấy trung bình đều giữa các đối thủ của cùng panel. Ghi riêng W/D/L/C và tỷ lệ thắng.",
+    "primary": "nAUC = tổng [(b_i − b_(i−1)) × (S_i + S_(i−1))/2] chia K trên năm mốc thực tế. Báo cáo S_0 trước mọi cập nhật và nhiễu tiến hóa, và S_K cho actor tại hết K.",
+    "threshold": 0.55,
+    "threshold_rule": "Mốc đầu tiên có S ≥ 0,55. Nếu chưa đạt khi hết K, ghi kiểm duyệt phải tại K và tỷ lệ run đạt. Nếu đã đạt tại mốc 0 thì chi phí đạt ngưỡng bằng 0.",
+    "inference": "Tính chênh lệch ghép cặp theo game và seed. Khi gộp, cân bằng seed, game và tầng. Báo cáo hiệu ứng và khoảng tin cậy percentile bootstrap 95% theo khối seed (10.000 lần, giữ nguyên toàn bộ nhánh và game của seed trong mỗi lần lấy lại mẫu). Tách kết quả từng game/họ, từng đối thủ và tỷ lệ cap. Pilot dùng để kiểm tra độ khả thi."
+  },
+  "readiness": {
+    "checked": "Đã kiểm tra SHA-256 của JAR và tệp .lud, biên dịch 11 cấu hình, đối chiếu tùy chọn và số site. Đã khởi tạo bảy bàn nguồn/phát triển và thống kê nước hợp lệ gốc. Bốn cấu hình final chỉ được biên dịch và kiểm tra metadata.",
+    "before_p1": "Trên source/development, nghiệm thu ánh xạ nước đi, lượt đổi ghế, mask, tính bất biến theo thứ tự, strict-load actor và bộ đếm ở biên K. Kiểm tra cầu nối bằng một checkpoint kỹ thuật rồi mới pretrain các actor nguồn và đo zero-shot theo lịch.",
+    "before_p2_p3": "Nghiệm thu truy vết quan hệ từ luật và phép đối chiếu tuyến tính. Đếm tham số hai encoder. Kiểm tra mỗi tham số actor nằm trong đúng một mô-đun, mỗi genome xuất hiện đúng hai lần/thế hệ, hai nhánh EA có cùng lịch 80 ván, và ba nhánh P3 cùng hash actor tại 0.",
+    "before_final": "Sau P1–P3 trên development, khóa hash mã chạy, schema/quan hệ, cấu hình, checkpoint nguồn từng seed và đối thủ nguồn lưu trữ. Khóa hash giao thức và lịch seed cho khai cuộc. Sinh khai cuộc final theo lịch đã khóa, lưu khóa định danh của từng khai cuộc, hoàn thành toàn bộ các nhánh rồi mở bảng điểm. Ghi mọi sai lệch theo phiên bản.",
+    "checked_linear_control": {
+      "scope": "Phép kiểm tra kỹ thuật CPU float64 với lớp HGNN hiện tại trên hai ma trận incidence native. Dùng cùng X và trọng số, so với ma trận cặp có trọng số và có đường chéo. Đây là kiểm tra số học của encoder hiện tại.",
+      "native_test_cases": {
+        "ScoreFour": {
+          "incidence": [64, 76],
+          "max_abs_error": {
+            "mean": 1.1102230246251565e-16,
+            "symmetric": 1.1102230246251565e-16
+          }
+        },
+        "Qubic_ludii56": {
+          "incidence": [64, 56],
+          "max_abs_error": {
+            "mean": 1.249000902703301e-16,
+            "symmetric": 1.1102230246251565e-16
+          }
+        }
+      },
+      "torch_seed": 1729
+    }
+  },
+  "references": {
+    "proposal": "Cross_Game_Research_Proposal_Storyline_RQs_Literature_Gaps_Experiments.pdf, tr. 3–4, 11–14",
+    "ludii": "https://ludii.games/",
+    "ludii_api": "https://github.com/Ludeme/LudiiTutorials/blob/master/docs/ludii_terminology.rst",
+    "openspiel": "https://openspiel.readthedocs.io/en/latest/intro.html",
+    "group_messages": "https://arxiv.org/abs/2106.13264"
+  }
+}
