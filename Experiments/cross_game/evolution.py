@@ -74,10 +74,12 @@ class Evolution:
 
     def evaluate(self, agents, meter, name, record):
         meter.phase = name
+        meter.counts["fitness_population_stages_started"] += 1
         rows = []
         record["stages"][name] = rows
         environment = self.encoder.env
         for i, agent in enumerate(agents):
+            meter.counts["policy_evaluation_blocks_started"] += 1
             block = self.generation * len(agents) + i
             games = []
             for opponent in ADAPTATION:
@@ -85,6 +87,7 @@ class Evolution:
                     def player(position, roll, ledger):
                         return actor_move(agent, self.encoder, position, roll, ledger)
 
+                    meter.counts["fitness_matches_started"] += 1
                     game = match(environment, self.encoder, player, opponent, seat=seat,
                                  position=environment.start(),
                                  opponent_rng=rng(self.settings.split, environment.id, self.seed,
@@ -92,10 +95,12 @@ class Evolution:
                                  policy_rng=rng(self.settings.split, environment.id, self.seed,
                                                 "fitness_actor", block, seat),
                                  meter=meter, settings=self.settings)
+                    meter.counts["fitness_matches_finished"] += 1
                     games.append(dict(game, opponent=opponent, seat=seat))
             meter.counts["policy_evaluation_blocks"] += 1
             rows.append({"score": sum(SCORES[g["outcome"]] for g in games) / len(games),
                          "actor": i, "games": games})
+        meter.counts["fitness_population_stages_completed"] += 1
         return [row["score"] for row in rows]
 
     def share_learned(self, teams, agents):

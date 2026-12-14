@@ -1,6 +1,6 @@
 # Điều phối thí nghiệm nhiều trò chơi
 
-Chạy từ `D:\HGNN_boardgame` bằng `.venv-recovery\Scripts\python.exe`.
+Chạy từ `D:\HGNN_boardgame` bằng `.venv\Scripts\python.exe`.
 `Experiments.config.GAMES` đăng ký 16 trò chơi; mỗi adapter giữ luật riêng.
 Mạng dùng chung nhận đặc trưng qua ánh xạ có phiên bản, không tự suy ra luật
 hay coi checkpoint native của các game khác nhau là tương thích.
@@ -8,8 +8,8 @@ hay coi checkpoint native của các game khác nhau là tương thích.
 ## Kiểm tra cấu hình
 
 ```powershell
-& '.\.venv-recovery\Scripts\python.exe' -B -m Toono.run_pipeline --dry-run
-& '.\.venv-recovery\Scripts\python.exe' -B -m Toono.run_pipeline --dry-run --set supervised.max_epochs=1
+& '.\.venv\Scripts\python.exe' -B -m Toono.run_pipeline --dry-run
+& '.\.venv\Scripts\python.exe' -B -m Toono.run_pipeline --dry-run --set supervised.max_epochs=1
 ```
 
 `--config` đọc JSON cấu hình, `--set section.key=JSON` ghi đè từng giá trị,
@@ -36,7 +36,7 @@ output mới cho mỗi thí nghiệm. Cấu hình game nằm trong `<Game>/pipel
 cấu hình nhiều game nằm trong `Experiments/suite_config.json`.
 
 ```powershell
-& '.\.venv-recovery\Scripts\python.exe' -B -m Experiments.suite --config Experiments/suite_config.json
+& '.\.venv\Scripts\python.exe' -B -m Experiments.suite --config Experiments/suite_config.json
 ```
 
 `train_games` chọn game nguồn, `test_games` chọn game đích, `modes` chọn các nhánh.
@@ -59,7 +59,7 @@ Ván bị cắt không được đổi thành hòa hoặc đưa vào replay như
 ## Kiểm thử
 
 ```powershell
-& '.\.venv-recovery\Scripts\python.exe' -B -m unittest discover -s Experiments/tests -v
+& '.\.venv\Scripts\python.exe' -B -m unittest discover -s Experiments/tests -v
 ```
 
 Kiểm thử bao gồm forward của 16 adapter, schema checkpoint, chuyển đổi native,

@@ -4,10 +4,10 @@ Thư mục này lưu các bản phát hành và mã nguồn dùng để đấu t
 
 ## Chạy lại
 
-Chạy từ thư mục gốc dự án trên Windows với môi trường `.venv-recovery` hiện có.
+Chạy từ thư mục gốc dự án trên Windows với môi trường `.venv` hiện có.
 
 ```powershell
-.\.venv-recovery\Scripts\python.exe -B "Baseline_Model/FixedOpponents/arena.py" Chess --output "Baseline_Model/FixedOpponents/runs/chess-retest" --seed 1729 --opening-pairs 2
+.\.venv\Scripts\python.exe -B "Baseline_Model/FixedOpponents/arena.py" Chess --output "Baseline_Model/FixedOpponents/runs/chess-retest" --seed 1729 --opening-pairs 2
 ```
 
 Mỗi seed tạo một khai cuộc dùng chung cho mọi cặp trong game. Hai đối thủ đổi bên trên cùng khai cuộc. Có thể chọn hai hoặc nhiều ID bằng `--opponents`. Dùng `--roster` để chạy một bản cấu hình riêng mà vẫn giữ được cấu hình đối chứng ban đầu. Mỗi thư mục kết quả chứa cấu hình thực tế, lịch đấu, toàn bộ nước đi, bên thắng, lý do kết thúc và thời gian chọn nước.
@@ -56,11 +56,11 @@ Budget trong roster phục vụ đấu thử trên máy này. AB, MCTS, NNUE và
 Nếu tác vụ dừng, chạy lại cùng lệnh dưới đây sau khi các tiến trình của lượt cũ đã thoát. Runner giữ các ván đã ghi và đánh dấu ván bị gián đoạn. Giới hạn 100 tính cả các lượt đã bắt đầu.
 
 ```powershell
-.\.venv-recovery\Scripts\python.exe -B "Baseline_Model/FixedOpponents/tournament.py" run --run "Baseline_Model/FixedOpponents/runs/round_robin_20261124" --workers 4
+.\.venv\Scripts\python.exe -B "Baseline_Model/FixedOpponents/tournament.py" run --run "Baseline_Model/FixedOpponents/runs/round_robin_20261124" --workers 4
 ```
 
 Cập nhật thủ công báo cáo từ cơ sở dữ liệu của giải.
 
 ```powershell
-.\.venv-recovery\Scripts\python.exe -B "Baseline_Model/FixedOpponents/tournament_report.py" "Baseline_Model/FixedOpponents/runs/round_robin_20261124"
+.\.venv\Scripts\python.exe -B "Baseline_Model/FixedOpponents/tournament_report.py" "Baseline_Model/FixedOpponents/runs/round_robin_20261124"
 ```

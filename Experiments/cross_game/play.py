@@ -183,7 +183,9 @@ def opponent_move(name, encoder, position, random, meter, settings, archive=None
         best = max(visits)
         return moves[random.choice([i for i, visits_i in enumerate(visits) if visits_i == best])]
     if name == "source_archive" and archive is not None:
-        return actor_move(archive, encoder, position, random, meter)
+        move = actor_move(archive, encoder, position, random, meter)
+        meter.counts["archive_actor_forwards"] += 1
+        return move
     raise ValueError(f"Opponent unavailable: {name}")
 
 
@@ -226,23 +228,27 @@ def match(environment, encoder, policy, opponent, *, seat, position, opponent_rn
     return {"outcome": status, "moves": position.steps - first, "seconds": perf_counter() - started}
 
 
-def panel(environment, encoder, policy, settings, seed, *, archive=None, count_caps=False):
+def panel(environment, encoder, policy, settings, seed, *, archive=None, count_caps=False,
+          purpose="scoring"):
+    if purpose not in ("scoring", "heldout"):
+        raise ValueError(f"Unknown panel purpose: {purpose}")
     opponents = ("uniform", "uct", "source_archive") if settings.size == "final" else ("uniform", "greedy", "uct")
-    meter = Meter(phase="scoring")
+    meter = Meter(phase=purpose)
     opponents_result = {}
     for name in opponents:
         games = []
         for i in range(settings.pairs_per_opponent):
-            position, keys = opening(environment, rng(settings.split, environment.id, seed, "scoring_opening", i), i)
+            position, keys = opening(environment, rng(settings.split, environment.id, seed, f"{purpose}_opening", i), i)
             meter.counts["opening_moves"] += len(keys)
             for seat in (1, 2):
-                purpose = f"scoring_opponent_{name}"
+                opponent_purpose = f"{purpose}_opponent_{name}"
                 record = match(environment, encoder, policy, name, seat=seat, position=position.copy(),
-                               opponent_rng=rng(settings.split, environment.id, seed, purpose, i, seat),
-                               policy_rng=rng(settings.split, environment.id, seed, "scoring_actor", i, seat),
+                               opponent_rng=rng(settings.split, environment.id, seed, opponent_purpose, i, seat),
+                               policy_rng=rng(settings.split, environment.id, seed, f"{purpose}_actor", i, seat),
                                meter=meter, settings=settings, archive=archive)
                 games.append(dict(record, seat=seat, pair=i, opening=keys,
-                                  opponent_seed=stream_seed(settings.split, environment.id, seed, purpose, i, seat)))
+                                  opponent_seed=stream_seed(settings.split, environment.id, seed,
+                                                            opponent_purpose, i, seat)))
         counts = Counter(record["outcome"] for record in games)
         w, d, l, c = (counts[k] for k in ("W", "D", "L", "C"))
         total = w + d + l + c
@@ -256,6 +262,8 @@ def panel(environment, encoder, policy, settings, seed, *, archive=None, count_c
             "score": numerator / denominator if denominator else None, "games": games,
         }
     scores = [entry["score"] for entry in opponents_result.values()]
-    return {"score": sum(scores) / len(scores) if None not in scores else None,
+    return {"purpose": purpose, "split": settings.split, "pairs_per_opponent": settings.pairs_per_opponent,
+            "count_caps": count_caps, "score": sum(scores) / len(scores) if None not in scores else None,
             "opponents": opponents_result, "compute": dict(meter.counts),
-            "unique_openings": len({tuple(g["opening"]) for g in games})}
+            "unique_openings": len({tuple(game["opening"]) for row in opponents_result.values()
+                                    for game in row["games"]})}

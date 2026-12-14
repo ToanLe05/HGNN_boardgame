@@ -1,24 +1,50 @@
 """Learning curves and explicitly paired contrasts for the research questions."""
 
 from collections import defaultdict
+from math import isfinite
 from statistics import fmean
 import random
 
 from .protocol import Arm, ENCODERS, METHODS, HYBRIDS
 
 
-def curve(points, threshold):
-    budget = points[-1]["step"]
-    scores = [point["evaluation"]["score"] for point in points]
-    crossing = next((point["step"] for point, score in zip(points, scores, strict=True)
+def panel_outcomes(opponents):
+    """Pool completed matches for win rate, keeping capped games visible."""
+    counts = {key: sum(row[key] for row in opponents.values())
+              for key in ("wins", "draws", "losses", "capped")}
+    completed = counts["wins"] + counts["draws"] + counts["losses"]
+    return {**counts, "completed_matches": completed, "matches": completed + counts["capped"],
+            "win_rate_completed": counts["wins"] / completed if completed else None}
+
+
+def curve(points, threshold, *, budget=None, expected_steps=None):
+    steps = [point["step"] for point in points]
+    budget = (steps[-1] if steps else 0) if budget is None else budget
+    if any(not 0 <= step <= budget for step in steps) or steps != sorted(set(steps)):
+        raise ValueError("Curve checkpoints must be strictly increasing and within the adaptation budget")
+    expected = list(expected_steps) if expected_steps is not None else (steps or [0])
+    if (not expected or expected[0] != 0 or expected[-1] != budget or expected != sorted(set(expected))
+            or not set(steps) <= set(expected)):
+        if expected_steps is not None:
+            raise ValueError("Curve checkpoints do not match the planned milestones")
+        expected = sorted(set(steps) | {0, budget})
+    by_step = {point["step"]: (point.get("evaluation") or {}).get("score") for point in points}
+    scores = [by_step.get(step) for step in expected]
+    if any(score is not None and (not isfinite(score) or not 0 <= score <= 1) for score in scores):
+        raise ValueError("Curve scores must be between zero and one")
+    crossing = next((step for step, score in zip(expected, scores, strict=True)
                      if score is not None and score >= threshold), None)
-    area = None if None in scores else sum(
-        (right["step"] - left["step"]) * (a + b) / 2
-        for left, right, a, b in zip(points[:-1], points[1:], scores[:-1], scores[1:], strict=True)) / budget
-    return {"zero_shot": scores[0], "final_score": scores[-1], "nauc": area,
-            "steps_to_threshold": crossing,
-            "right_censored_at": budget if crossing is None and None not in scores else None,
-            "missing_scores": sum(score is None for score in scores)}
+    missing = scores.count(None)
+    area = None if missing or not budget else sum(
+        (right - left) * (a + b) / 2
+        for left, right, a, b in zip(expected[:-1], expected[1:], scores[:-1], scores[1:], strict=True))
+    censored = budget if crossing is None and not missing and budget else None
+    return {"zero_shot": by_step.get(0), "final_score": by_step.get(budget),
+            "auc": area, "nauc": area / budget if area is not None else None,
+            "steps_to_threshold": crossing, "right_censored_at": censored,
+            "threshold_status": ("reached" if crossing is not None else
+                                 "right_censored" if censored is not None else "incomplete"),
+            "missing_scores": missing}
 
 
 def interval(values, repetitions, seed=1729):
@@ -81,13 +107,14 @@ def summarize(profile, question, reports, targets, seeds, specs, settings, chose
     by_arm = {}
     for target in targets:
         for name, terms in contrast_terms(profile, question, target, chosen).items():
-            metrics = ("nauc", "final_score", "zero_shot")
+            metrics = ("nauc", "final_score", "zero_shot", "heldout_final_score")
             for metric in metrics:
                 contrast_values[name, metric][target] = {}
             for seed in seeds:
                 jobs = [reports[target, seed, arm] for arm in terms]
                 for metric in metrics:
-                    values = [entry["curve"][metric] for entry in jobs]
+                    values = [(entry.get("final_test") or {}).get("evaluation", {}).get("score")
+                              if metric == "heldout_final_score" else entry["curve"][metric] for entry in jobs]
                     if None not in values:
                         contrast_values[name, metric][target][seed] = sum(
                             value * weight for value, weight in zip(values, terms.values(), strict=True))

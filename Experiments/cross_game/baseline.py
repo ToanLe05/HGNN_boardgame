@@ -122,6 +122,7 @@ class AlphaZero:
 
     def update(self, meter):
         samples = self.random.sample(list(self.replay), self.settings.batch_size)
+        meter.counts["replay_transitions_sampled"] += len(samples)
         x = torch.stack([row.state for row in samples]).to(self.actor.device)
         values = x.new_tensor([row.value for row in samples])
         net = self.actor.net.train()
@@ -165,10 +166,13 @@ class AlphaZero:
                         self.update(meter)
             except BudgetExhausted:
                 meter.counts["budget_stop_games"] += 1
+                meter.counts["replay_transitions_discarded"] += len(episode)
                 return
             status = result_for(position, self.settings.max_moves, 1)
             meter.counts[f"matches_{status}"] += 1
             for row in episode:
                 value_seat1 = {"W": 1., "L": -1., "D": 0., "C": 0.}[status]
                 row.value = value_seat1 if row.seat == 1 else -value_seat1
+            meter.counts["replay_transitions_added"] += len(episode)
+            meter.counts["replay_transitions_evicted"] += max(0, len(self.replay) + len(episode) - self.replay.maxlen)
             self.replay.extend(episode)

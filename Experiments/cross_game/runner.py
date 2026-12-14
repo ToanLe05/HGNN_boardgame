@@ -4,14 +4,12 @@ from dataclasses import asdict
 from itertools import product
 from pathlib import Path
 from time import perf_counter
-import json
-import os
 import platform
-import tempfile
 
 import torch
 
 from hgnn_boardgame.population import state_hash
+from .artifacts import write_json
 from .baseline import BASELINE, MODEL_REVISION, AlphaZero, HexPolicy
 from .encoding import Encoder
 from .evolution import Evolution
@@ -23,25 +21,6 @@ from .play import Meter, actor_move, panel
 from .protocol import ENCODERS, PAIRS, arms_for, checksum, game_specs, read_protocol, stream_seed, targets_for
 
 QUESTIONS = ("p1", "p2", "p3", "factorial")
-
-
-def write_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(exist_ok=True, parents=True)
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                     delete=False, suffix=".tmp") as output:
-        temporary = Path(output.name)
-        try:
-            json.dump(data, output, indent=2, ensure_ascii=False, allow_nan=False)
-            output.write("\n")
-        except BaseException:
-            output.close()
-            temporary.unlink(missing_ok=True)
-            raise
-    try:
-        os.replace(temporary, path)
-    finally:
-        temporary.unlink(missing_ok=True)
 
 
 class Experiment:
@@ -120,6 +99,7 @@ class Experiment:
         if any(meter.spent != k for meter in per_game.values()):
             raise RuntimeError("Incomplete source budget")
         record = {"games": games, "seed": seed, "steps_per_game": k, "method": method,
+                  "telemetry_version": 1,
                   "initial_weights_sha256": initial_hash, "encoder": encoder, "archive": archive,
                   "compute_by_game": {game: dict(meter.counts) for game, meter in per_game.items()},
                   "seconds": perf_counter() - started,
@@ -217,6 +197,7 @@ class Experiment:
             raise RuntimeError("Target actor changed before the zero-shot checkpoint")
         self.adapted[key] = {
             "target": target, "seed": seed, "arm": asdict(arm), "milestones": points,
+            "telemetry_version": 1, "adaptation_seconds": perf_counter() - started,
             "budget": s.target_steps, "compute": dict(meter.counts), "source": source, "baseline_mapping": mapping,
             "encoded_action_tokens": dict(encoder.token_counts - encoder_before),
         }
@@ -235,20 +216,34 @@ class Experiment:
             encoder_before = encoder.token_counts.copy()
             path = self.output / point["checkpoint"]
             if arm.encoder == "soemers_hex":
-                actor, _ = HexPolicy.load(path, encoder.env, self.device)
+                actor, saved = HexPolicy.load(path, encoder.env, self.device)
                 policy = actor.play
             else:
-                actor, _ = load_actor(path, self.device)
+                actor, saved = load_actor(path, self.device)
                 def policy(position, random, meter):
                     return actor_move(actor, encoder, position, random, meter)
 
+            if saved["weights_sha256"] != point["weights_sha256"]:
+                raise ValueError(f"Checkpoint no longer matches the adaptation record: {path}")
             score_started = perf_counter()
             point.update({"evaluation": panel(encoder.env, encoder, policy, settings, seed,
                                                archive=self.fitted_opponent, count_caps=self.profile == "v1"),
                           "scoring_seconds": perf_counter() - score_started,
                           "encoded_action_tokens_scoring": dict(encoder.token_counts - encoder_before)})
-        report["curve"] = curve(report["milestones"], settings.threshold)
+        report["curve"] = curve(report["milestones"], settings.threshold,
+                                budget=report["budget"], expected_steps=settings.milestones)
         report["scoring_seconds"] = perf_counter() - started
+        if point["step"] != report["budget"]:
+            raise RuntimeError("Held-out test requires the budget-end checkpoint")
+        started = perf_counter()
+        encoder_before = encoder.token_counts.copy()
+        evaluation = panel(encoder.env, encoder, policy, settings, seed, archive=self.fitted_opponent,
+                           count_caps=self.profile == "v1", purpose="heldout")
+        report["final_test"] = {
+            "step": point["step"], "checkpoint": point["checkpoint"], "weights_sha256": point["weights_sha256"],
+            "evaluation": evaluation, "seconds": perf_counter() - started,
+            "encoded_action_tokens": dict(encoder.token_counts - encoder_before),
+        }
         self.reports[key] = report
         write_json(self.output / "runs" / target / str(seed) / arm.key / "results.json", report)
         print(f"[scored] {target} | {seed} | {arm.key} | nAUC {report['curve']['nauc']}", flush=True)
@@ -258,6 +253,7 @@ class Experiment:
                 for arm in arms_for(self.profile, stage, target, selected)]
 
     def execute(self, phases, targets, seeds, validation=None):
+        started = perf_counter()
         result = {
             "protocol_sha256": self.protocol_hash, "profile": self.profile, "size": self.settings.size,
             "settings": asdict(self.settings), "hardware": self.hardware(),
@@ -299,6 +295,7 @@ class Experiment:
                 result["p2_selection"] = select_representation(subset, targets[phase], seeds, self.specs)
                 if validation is None:
                     selected = result["p2_selection"]["chosen"]
+            result["execution_seconds"] = perf_counter() - started
             write_json(self.output / "summary.json", result)
         return result
 

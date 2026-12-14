@@ -54,6 +54,9 @@ class SAC:
         self.collected = 0
 
     def record(self, row, meter):
+        meter.counts["replay_transitions_added"] += 1
+        if len(self.buffer) == self.buffer.maxlen:
+            meter.counts["replay_transitions_evicted"] += 1
         self.buffer.append(row)
         self.collected += 1
         if (len(self.buffer) >= max(self.settings.warmup, self.settings.batch_size)
@@ -63,6 +66,7 @@ class SAC:
     def update(self, meter):
         s = self.settings
         rows = self.random.sample(list(self.buffer), s.batch_size)
+        meter.counts["replay_transitions_sampled"] += len(rows)
         batch = pack([row.observation for row in rows], self.actor.encoder).to(self.device)
         reward = torch.tensor([row.reward for row in rows], device=self.device)
         actions = torch.tensor([offset + row.choice for offset, row in zip(batch.action_offsets, rows)],

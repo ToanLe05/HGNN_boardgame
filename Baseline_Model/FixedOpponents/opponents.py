@@ -28,7 +28,8 @@ class EngineProcess:
         self.errors = deque(maxlen=8)
         self.process = subprocess.Popen(command, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         stderr=subprocess.PIPE, text=True, encoding="utf-8",
-                                        errors="replace", bufsize=1, creationflags=subprocess.CREATE_NO_WINDOW)
+                                        errors="replace", bufsize=1,
+                                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.reader = Thread(target=self.read_stdout, daemon=True)
         self.reader.start()
         self.error_reader = Thread(target=self.read_stderr, daemon=True)

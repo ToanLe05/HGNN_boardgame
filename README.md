@@ -34,7 +34,7 @@ HGNN_boardgame/
 ├── tools/java/              # Runtime dùng chung nhiều game
 ├── LudiiPythonAI/Ludii.jar   # Engine nhiều game, không chỉ Chess
 ├── tmp/                     # Tài liệu HGNN, dependency/scratch đã có
-└── .venv/                   # Môi trường Windows đã có; không di chuyển
+└── .venv/                   # Môi trường Python Windows dùng chung
 ```
 
 ## Chạy và kiểm tra
@@ -145,20 +145,17 @@ Mỗi môn có `run_pipeline.py` và `pipeline_config.json` cho supervised → s
 
 ## Windows: dự án chính ở D:
 
-Thư mục dự án chính là `D:\HGNN_boardgame`. Bản phục hồi hiện có dùng
-`.venv-recovery\Scripts\python.exe`; `.venv` cũ chưa đầy đủ và không được dùng
-làm runtime. Chạy từ thư mục gốc để các adapter nạp đúng dữ liệu và cấu hình.
+Thư mục dự án chính là `D:\HGNN_boardgame`. Chạy từ thư mục gốc bằng Python 3.12 trong `.venv` để các adapter nạp đúng dữ liệu và cấu hình.
 
 ```powershell
 Set-Location -LiteralPath 'D:\HGNN_boardgame'
-& '.\.venv-esp\Scripts\python.exe' -B recovery_20261121\check_project.py --workers 2 --timeout 600
-& '.\.venv-esp\Scripts\python.exe' -B -m Toono.run_pipeline --help
+& '.\.venv\Scripts\python.exe' -B recovery_20261121\check_project.py --workers 2 --timeout 600
+& '.\.venv\Scripts\python.exe' -B -m Toono.run_pipeline --help
 ```
 
-`requirements-recovery.txt` ghi dependency Windows đã kiểm tra cho các game.
-Nếu tạo mới môi trường, dùng Python 3.12 và cài tệp này trong môi trường ảo mới.
-Baseline JAX/PGX/KLENT có dependency riêng; việc import đủ các game HGNN không
-đồng nghĩa đã xác minh các baseline tùy chọn đó.
+[requirements-unified.txt](requirements-unified.txt) ghi các gói Python Windows
+cho pipeline và baseline. Chọn `.venv\Scripts\python.exe` tại bộ chọn kernel.
+Các engine cần thư viện Linux được gọi qua Ubuntu WSL. [Quy trình paper smoke](Baseline_Model/Paper_Architectures/PAPER_PIPELINE_REPORT.md).
 
 Output của runner chung nằm trong `outputs/boardgame-experiments/`. Các CLI
 native và checkpoint mới dùng `outputs/<game>/...` trong dự án; `--output` và

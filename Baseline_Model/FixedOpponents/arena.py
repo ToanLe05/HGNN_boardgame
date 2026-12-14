@@ -15,7 +15,10 @@ HOME = Path(__file__).resolve().parent
 PROJECT = HOME.parents[1]
 sys.path.insert(0, str(PROJECT))
 
-from opponents import build_opponent
+if __package__:
+    from .opponents import build_opponent
+else:
+    from opponents import build_opponent
 
 
 def make_environment(game, board_options):

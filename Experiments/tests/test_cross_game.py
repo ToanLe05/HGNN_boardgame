@@ -72,9 +72,24 @@ class CrossGameTests(unittest.TestCase):
         points = [{"step": b, "evaluation": {"score": p}} for b, p in [(0, .2), (20, .4), (100, .5)]]
         report = curve(points, .55)
         self.assertAlmostEqual(report["nauc"], .42)
+        self.assertAlmostEqual(report["auc"], 42)
         self.assertEqual(report["right_censored_at"], 100)
+        self.assertEqual(report["threshold_status"], "right_censored")
         self.assertIsNone(report["steps_to_threshold"])
         self.assertIsNone(interval([.1], 100)["ci95"])
+
+    def test_incomplete_curve_does_not_censor_or_extrapolate(self):
+        points = [{"step": 0, "evaluation": {"score": .2}}, {"step": 100, "evaluation": {"score": .4}}]
+        report = curve(points, .55, budget=100, expected_steps=(0, 25, 100))
+        self.assertEqual(report["missing_scores"], 1)
+        self.assertEqual(report["threshold_status"], "incomplete")
+        self.assertIsNone(report["nauc"])
+        self.assertIsNone(report["right_censored_at"])
+        zero = curve(points, .2, budget=100, expected_steps=(0, 25, 100))
+        self.assertEqual(zero["steps_to_threshold"], 0)
+        self.assertEqual(zero["threshold_status"], "reached")
+        with self.assertRaises(ValueError):
+            curve(list(reversed(points)), .55, budget=100)
 
     def test_3d_structured_lines_and_seeds(self):
         grid = {(x, y, z): x + y * 4 + z * 16 for x in range(4) for y in range(4) for z in range(4)}

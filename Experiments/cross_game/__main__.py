@@ -7,11 +7,9 @@ from pathlib import Path
 import json
 import platform
 
-import torch
-
+from .artifacts import write_json
 from .protocol import ROOT, arms_for, checksum, game_specs, read_protocol, settings_for
-from .runner import Experiment, phase_targets, write_json
-from .verification import hex_transfer, preflight
+from .reporting import export_report
 
 
 def parser():
@@ -26,6 +24,9 @@ def parser():
     transfer = commands.add_parser("hex-transfer", help="Fit a small Hex 7 model and verify it on Hex 9")
     transfer.add_argument("--output", type=Path)
     transfer.add_argument("--steps", type=int, default=128)
+    report = commands.add_parser("report", help="Export the saved experiment metrics without loading models")
+    report.add_argument("--run", required=True, type=Path, help="Directory containing plan.json and run artifacts")
+    report.add_argument("--output", type=Path, help="Report destination; defaults to --run")
     for name in ("plan", "run"):
         cmd = commands.add_parser(name, help="Expand the experiment grid" if name == "plan" else "Adapt and score the grid")
         cmd.add_argument("--profile", choices=["v1", "table"], default="v1")
@@ -65,6 +66,16 @@ def directory(args, suffix):
 def main(argv=None):
     argparser = parser()
     args = argparser.parse_args(argv)
+    if args.command == "report":
+        for path in export_report(args.run, args.output):
+            print(path)
+        return
+
+    import torch
+
+    from .runner import Experiment, phase_targets
+    from .verification import hex_transfer, preflight
+
     if args.threads < 1:
         argparser.error("--threads must be positive")
     torch.set_num_threads(args.threads)
@@ -121,7 +132,9 @@ def main(argv=None):
     plan = {"profile": args.profile, "size": args.size, "protocol_sha256": digest, "settings": asdict(settings),
             "width": args.width, "seeds": seeds, "phases": commands, "game_variants": {
                 target: sizes[target] for group in targets.values() for target in group
-            }, "validation": validation, "system": platform.platform(),
+            }, "source_game_families": {game: spec["family"] for game, spec in sizes.items()
+                                        if spec["role"] == "source"},
+            "validation": validation, "system": platform.platform(),
             "implementation_sha256": {file.name: checksum(file) for file in sorted(Path(__file__).parent.glob("*.py"))}}
     if args.command == "plan":
         if args.output:
@@ -135,6 +148,8 @@ def main(argv=None):
     engine = Experiment(root, output, args.profile, settings, device=args.device, jvm=args.jvm, width=args.width)
     engine.execute(phases, targets, seeds, validation)
     print(output / "summary.json")
+    for path in export_report(output):
+        print(path)
 
 
 if __name__ == "__main__":

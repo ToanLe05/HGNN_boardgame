@@ -201,3 +201,13 @@ cáo và tiếp tục được loại khỏi replay huấn luyện.
 Trong luồng ESP, bật `report.save_replay` để lưu buffer của từng agent sau
 mỗi vòng SAC vào `generation_XX/replay/round_XX`. Báo cáo generation ghi
 đường dẫn tương đối của file replay ở mục cập nhật của agent.
+
+## Báo cáo thí nghiệm chuyển giao giữa các game
+
+`python -B -m Experiments.cross_game run ...` lưu `metrics_report.md` và
+`metrics_report.json` cùng kết quả. Dùng
+`python -B -m Experiments.cross_game report --run <thu_muc_ket_qua>` để xuất lại
+từ log. Báo cáo lấy zero-shot, AUC và mốc đạt ngưỡng từ các checkpoint theo
+ngân sách tương tác. Kết quả cuối lấy từ panel held-out tại K. Báo cáo chia
+theo họ game và ghi chi phí thích nghi, chấm checkpoint và huấn luyện nguồn.
+Xem [cách chạy và định nghĩa từng metric](Experiments/cross_game/README.md#báo-cáo).

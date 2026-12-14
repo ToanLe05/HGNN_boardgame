@@ -1,4 +1,4 @@
-# Tested Windows game runtime; optional JAX baselines use a separate environment.
+# Minimal Windows game runtime. requirements-unified.txt also includes paper baseline dependencies.
 -r requirements.txt
 chess==1.11.2
 JPype1==1.7.1
