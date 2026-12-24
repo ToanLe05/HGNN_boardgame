@@ -1,0 +1,18 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+--find-links https://data.pyg.org/whl/torch-2.8.0+cpu.html
+torch==2.8.0+cpu
+torch-geometric==2.2.0
+torch-scatter==2.1.2+pt28cpu
+torch-sparse==0.6.18+pt28cpu
+networkx==3.7
+pandas==3.1.2
+scikit-learn==1.10.0
+scikit-image==0.26.0
+alive-progress==3.3.0
+rtpt==0.0.4
+wandb==0.31.3
+tqdm==4.70.1
+chess==1.11.2
+sgfmill==1.1.1
+PyYAML==6.0.4
+pybind11==2.13.6

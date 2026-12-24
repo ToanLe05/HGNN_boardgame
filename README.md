@@ -6,6 +6,8 @@
 > Hãy cài các gói Python từ [requirements-recovery.txt](requirements-recovery.txt)
 > trước khi chạy các ví dụ.
 
+[Cài đặt và chạy lại tám baseline Paper Architectures](PAPER_SUITE.md)
+
 Lõi `hgnn_boardgame/` chứa kiến trúc và thuật toán Agent độc lập với luật game. `Chess/` chứa toàn bộ adapter, dữ liệu, thử nghiệm và công cụ chỉ phục vụ cờ vua tiêu chuẩn.
 
 ```text

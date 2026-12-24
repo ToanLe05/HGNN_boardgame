@@ -1,0 +1,178 @@
+diff --git a/pypolygames/__init__.py b/pypolygames/__init__.py
+index 4bf1e8b..8c4deec 100644
+--- a/pypolygames/__init__.py
++++ b/pypolygames/__init__.py
+@@ -25,3 +25,8 @@ if pytube not in sys.path:
+ mcts = os.path.join(root, "build/src", "mcts")
+ if mcts not in sys.path:
+     sys.path.append(mcts)
++
++# Register the ActorPlayer base before importing the mcts binding.
++import torch
++import tube
++import polygames
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index a22040a..24a52ac 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -6,7 +6,7 @@ include_directories(third_party/fmt/include)
+ add_subdirectory(third_party/fmt)
+ 
+ # add_subdirectory(torchRL)
+-add_subdirectory(third_party/pybind11)
++find_package(pybind11 CONFIG REQUIRED)
+ add_subdirectory(tube)
+ add_subdirectory(mcts)
+ 
+@@ -91,7 +91,10 @@ if (JNI_FOUND)
+ endif()
+ 
+ 
+-pybind11_add_module(polygames
++pybind11_add_module(polygames NO_EXTRAS
+   core/pybind.cc
+ )
+ target_link_libraries(polygames PUBLIC libpolygames)
++
++# Keep template-heavy Python bindings cheap to build for smoke.
++target_compile_options(polygames PRIVATE -O0 -g0)
+diff --git a/src/common/async.h b/src/common/async.h
+index 5e2da1b..c8384d2 100644
+--- a/src/common/async.h
++++ b/src/common/async.h
+@@ -1,5 +1,7 @@
+ #pragma once
+ 
++#include <utility>
++
+ #include <condition_variable>
+ #include <deque>
+ #include <functional>
+diff --git a/src/core/model_manager.cc b/src/core/model_manager.cc
+index 7d8af5d..d129f64 100644
+--- a/src/core/model_manager.cc
++++ b/src/core/model_manager.cc
+@@ -8,8 +8,11 @@
+ #include "replay_buffer.h"
+ #include "tube/src_cpp/data_channel.h"
+ 
++#if __has_include(<c10/cuda/impl/cuda_cmake_macros.h>)
++#define POLYGAMES_HAS_CUDA 1
+ #include <c10/cuda/CUDAGuard.h>
+ #include <c10/cuda/CUDAStream.h>
++#endif
+ #include <fmt/printf.h>
+ #include <torch/extension.h>
+ #include <torch/script.h>
+@@ -555,10 +558,14 @@ class ModelManagerImpl {
+     torch::NoGradGuard ng;
+     bool isCuda = device_.is_cuda();
+     PriorityMutex::setThreadPriority(common::getThreadId());
++#ifdef POLYGAMES_HAS_CUDA
+     std::optional<c10::cuda::CUDAStreamGuard> g;
+     if (isCuda) {
+       g.emplace(c10::cuda::getStreamFromPool(false, device_.index()));
+     }
++#else
++    TORCH_CHECK(!isCuda, "Polygames was built with CPU-only PyTorch");
++#endif
+     std::vector<torch::jit::IValue> inp;
+     inp.push_back(input.to(device_, dtype_, true));
+     if (rnnState.defined()) {
+@@ -566,9 +573,11 @@ class ModelManagerImpl {
+     }
+     std::unique_lock<PriorityMutex> lk(*modelMutex_);
+     auto output = model_->forward(inp);
++#ifdef POLYGAMES_HAS_CUDA
+     if (isCuda) {
+       g->current_stream().synchronize();
+     }
++#endif
+     lk.unlock();
+     auto reply = convertIValueToMap(output);
+     v.copy_(reply["v"], true);
+@@ -576,9 +585,11 @@ class ModelManagerImpl {
+     if (rnnStateOut) {
+       *rnnStateOut = reply["rnn_state"];
+     }
++#ifdef POLYGAMES_HAS_CUDA
+     if (isCuda) {
+       g->current_stream().synchronize();
+     }
++#endif
+   }
+ 
+   struct Timer {
+@@ -609,6 +620,10 @@ class ModelManagerImpl {
+     if (hasFoundBatchSize_) {
+       return foundBatchSize_;
+     }
++#ifndef POLYGAMES_HAS_CUDA
++    TORCH_CHECK(!device_.is_cuda(), "Polygames was built with CPU-only PyTorch");
++    return 1;
++#else
+     torch::NoGradGuard ng;
+     bool isCuda = device_.is_cuda();
+     PriorityMutex::setThreadPriority(common::getThreadId());
+@@ -820,6 +835,7 @@ class ModelManagerImpl {
+                 best, li[best].n, li[best].latency / li[best].n,
+                 li[best].throughput / li[best].n, li[best].score());
+     return best;
++#endif
+   }
+ 
+   bool isCuda() const {
+diff --git a/src/core/state.cc b/src/core/state.cc
+index e200284..77daeb7 100644
+--- a/src/core/state.cc
++++ b/src/core/state.cc
+@@ -1,3 +1,4 @@
++#include <utility>
+ /**
+  * Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved.
+  *
+diff --git a/src/distributed/rdma.h b/src/distributed/rdma.h
+index a92f3a5..028c35e 100644
+--- a/src/distributed/rdma.h
++++ b/src/distributed/rdma.h
+@@ -1,5 +1,7 @@
+ #pragma once
+ 
++#include <array>
++
+ #include <cstddef>
+ #include <cstdint>
+ #include <memory>
+diff --git a/src/mcts/CMakeLists.txt b/src/mcts/CMakeLists.txt
+index 487e18c..8e5894b 100644
+--- a/src/mcts/CMakeLists.txt
++++ b/src/mcts/CMakeLists.txt
+@@ -14,10 +14,13 @@ target_include_directories(_mcts PUBLIC ${PYTHON_INCLUDE_DIRS})
+ target_link_libraries(_mcts PUBLIC ${TORCH_LIBRARIES} _tube)
+ 
+ # pybind lib
+-pybind11_add_module(mcts pybind.cc)
++pybind11_add_module(mcts NO_EXTRAS pybind.cc)
+ target_link_libraries(mcts PUBLIC libpolygames)
+ 
+ # tests
+ #add_executable(test_mcts test.cc)
+ #target_link_libraries(test_mcts PUBLIC _mcts)
+ 
++
++# Keep template-heavy Python bindings cheap to build for smoke.
++target_compile_options(mcts PRIVATE -O0 -g0)
+diff --git a/src/tube/CMakeLists.txt b/src/tube/CMakeLists.txt
+index 4d05a79..e0c5d9f 100644
+--- a/src/tube/CMakeLists.txt
++++ b/src/tube/CMakeLists.txt
+@@ -27,5 +27,8 @@ target_link_libraries(_tube PUBLIC ${TORCH_LIBRARIES} ${TorchPath}/lib/libtorch_
+ #target_link_libraries(test_data_channel _tube)
+ 
+ # pybind lib
+-pybind11_add_module(tube src_cpp/pybind.cc)
++pybind11_add_module(tube NO_EXTRAS src_cpp/pybind.cc)
+ target_link_libraries(tube PUBLIC libpolygames)
++
++# Keep template-heavy Python bindings cheap to build for smoke.
++target_compile_options(tube PRIVATE -O0 -g0)

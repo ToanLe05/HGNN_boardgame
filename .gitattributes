@@ -1,2 +1,14 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Portable Paper Architectures scripts and pinned input files
+repro/paper_suite/*.sh text eol=lf
+repro/paper_suite/*.patch text eol=lf
+repro/paper_suite/*.lock text eol=lf
+Baseline_Model/FixedOpponents/runs/round_robin_20261124/protocol.json -text
+Baseline_Model/FixedOpponents/runs/round_robin_20261124/games.sqlite3 -text
+Baseline_Model/Paper_Architectures/Go_Adversary/upstream/*.zip -text
+Baseline_Model/Paper_Architectures/Dragonchess_CMAES/upstream/** -text
+Baseline_Model/Dragonfish_CMAES_Reproduction/upstream_baselines/** -text
+Baseline_Model/Paper_Architectures/Polygames/upstream/** -text
+Baseline_Model/Paper_Architectures/Polygames/paper_scripts/** -text

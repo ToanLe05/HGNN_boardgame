@@ -1,0 +1,149 @@
+[
+  {
+    "path": "Polygames/upstream/LICENSE",
+    "repository": "facebookarchive/Polygames",
+    "commit": "eb5390e57cc38e5287bf6dcfb420308a5995d194",
+    "repository_path": "LICENSE",
+    "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+  },
+  {
+    "path": "Polygames/upstream/pypolygames/model_zoo/res_conv_conv_logit_pool_model_v2.py",
+    "repository": "facebookarchive/Polygames",
+    "commit": "eb5390e57cc38e5287bf6dcfb420308a5995d194",
+    "repository_path": "pypolygames/model_zoo/res_conv_conv_logit_pool_model_v2.py",
+    "sha256": "11264509792bd30cd36d7baa2c4e972ba46b682ba87530756827324867f997e9"
+  },
+  {
+    "path": "Polygames/upstream/pypolygames/model_zoo/utils.py",
+    "repository": "facebookarchive/Polygames",
+    "commit": "eb5390e57cc38e5287bf6dcfb420308a5995d194",
+    "repository_path": "pypolygames/model_zoo/utils.py",
+    "sha256": "230780632e6e1ff5f03b9ad84dab5f7efb7b8976ed9dee2c746cf1218bded32e"
+  },
+  {
+    "path": "Polygames/upstream/pypolygames/params.py",
+    "repository": "facebookarchive/Polygames",
+    "commit": "eb5390e57cc38e5287bf6dcfb420308a5995d194",
+    "repository_path": "pypolygames/params.py",
+    "sha256": "23732de89022ec1386746841f3366454949cd91f95faf77064cfd7bf9e111197"
+  },
+  {
+    "path": "Polygames/upstream/pypolygames/weight_init.py",
+    "repository": "facebookarchive/Polygames",
+    "commit": "eb5390e57cc38e5287bf6dcfb420308a5995d194",
+    "repository_path": "pypolygames/weight_init.py",
+    "sha256": "aa6677916dc1a6a0b7c61029b210b86a5fd4d37afb2e38c211b1990ee6237895"
+  },
+  {
+    "path": "Polygames/paper_scripts/LICENSE",
+    "repository": "DennisSoemers/Transfer-DNNs-Ludii-Polygames",
+    "commit": "62f0705d119904172d5e5dcf801072f61edca7f8",
+    "repository_path": "LICENSE",
+    "sha256": "92f9fab017fa5bec7f06b8a1b757841f80d7745aa73a15c4abe97bf957641ee7"
+  },
+  {
+    "path": "Polygames/paper_scripts/README.md",
+    "repository": "DennisSoemers/Transfer-DNNs-Ludii-Polygames",
+    "commit": "62f0705d119904172d5e5dcf801072f61edca7f8",
+    "repository_path": "README.md",
+    "sha256": "ed7ca24e744bc4b4033138cf5a5942c09b0813f47a79c24d8892a9bb56facf46"
+  },
+  {
+    "path": "Polygames/paper_scripts/train_scripts/ludii_train_with_options.sh",
+    "repository": "DennisSoemers/Transfer-DNNs-Ludii-Polygames",
+    "commit": "62f0705d119904172d5e5dcf801072f61edca7f8",
+    "repository_path": "train_scripts/ludii_train_with_options.sh",
+    "sha256": "45c7f744811197bdd366bbb23d395168769e348d82f7865992bc6574604f8e83"
+  },
+  {
+    "path": "Polygames/paper_scripts/convert_scripts/ConvertLudiiModelsCrossGameZeroShot.java",
+    "repository": "DennisSoemers/Transfer-DNNs-Ludii-Polygames",
+    "commit": "62f0705d119904172d5e5dcf801072f61edca7f8",
+    "repository_path": "convert_scripts/ConvertLudiiModelsCrossGameZeroShot.java",
+    "sha256": "69fbce06e093e0e1b628c0f5998f5e59b79a313bd2b4a59bbb291e5b369b3464"
+  },
+  {
+    "path": "Polygames/paper_scripts/convert_scripts/ConvertLudiiModelsCrossGameNoAutoTune.java",
+    "repository": "DennisSoemers/Transfer-DNNs-Ludii-Polygames",
+    "commit": "62f0705d119904172d5e5dcf801072f61edca7f8",
+    "repository_path": "convert_scripts/ConvertLudiiModelsCrossGameNoAutoTune.java",
+    "sha256": "60c00f81c75f2be90ff94d312a6e1c6fd5e8a02332234a6faa882bbb402ee31a"
+  },
+  {
+    "path": "Polygames/paper_scripts/convert_scripts/ConvertLudiiModelsCrossGameAutoTune.java",
+    "repository": "DennisSoemers/Transfer-DNNs-Ludii-Polygames",
+    "commit": "62f0705d119904172d5e5dcf801072f61edca7f8",
+    "repository_path": "convert_scripts/ConvertLudiiModelsCrossGameAutoTune.java",
+    "sha256": "2805fa20a5b24c3d92e6a335355a77d2e34002ab33f6d33e846fe0664ee65ef1"
+  },
+  {
+    "path": "Dragonchess_CMAES/upstream/LICENSE",
+    "repository": "joconno2/DragonchessAI",
+    "commit": "444777988be6a2597d961f70665b7bd7fa695dd3",
+    "repository_path": "LICENSE",
+    "sha256": "adbc45972456c262bbcb16921b31bf47417b16258912c7d932764c2eba86047a"
+  },
+  {
+    "path": "Dragonchess_CMAES/upstream/bots/dragonfish_evo.py",
+    "repository": "joconno2/DragonchessAI",
+    "commit": "444777988be6a2597d961f70665b7bd7fa695dd3",
+    "repository_path": "bots/dragonfish_evo.py",
+    "sha256": "8790a5fe5ba06b83d25352829468cf10da29c33f4c81286494189b0c12eaa096"
+  },
+  {
+    "path": "Dragonchess_CMAES/upstream/bitboard.py",
+    "repository": "joconno2/DragonchessAI",
+    "commit": "444777988be6a2597d961f70665b7bd7fa695dd3",
+    "repository_path": "bitboard.py",
+    "sha256": "1d3ebd15aadcff0bd64241b631675c7655bae144c77ac4c8994f7289c72f09c7"
+  },
+  {
+    "path": "Dragonchess_CMAES/upstream/moves.py",
+    "repository": "joconno2/DragonchessAI",
+    "commit": "444777988be6a2597d961f70665b7bd7fa695dd3",
+    "repository_path": "moves.py",
+    "sha256": "e5e5df5b47ef766c608d52d173e8487d888f8f3f1ea47f47d77176157903c037"
+  },
+  {
+    "path": "Dragonchess_CMAES/upstream/game.py",
+    "repository": "joconno2/DragonchessAI",
+    "commit": "444777988be6a2597d961f70665b7bd7fa695dd3",
+    "repository_path": "game.py",
+    "sha256": "1555fb24edc8d8d9d60073169720ecaa019a3faf1895a17a4d5822fbc29bc0e6"
+  },
+  {
+    "path": "Dragonchess_CMAES/upstream/ai.py",
+    "repository": "joconno2/DragonchessAI",
+    "commit": "444777988be6a2597d961f70665b7bd7fa695dd3",
+    "repository_path": "ai.py",
+    "sha256": "a2f47a6336853a0e2616e16d7503fc48b768d7c66660fba053c8b78741575d54"
+  },
+  {
+    "path": "GRUSM_ESP/upstream/README.md",
+    "repository": "Greuseome/reuse",
+    "commit": "785b15b4a484e1e3ad64f433657ee43b5f1f2e54",
+    "repository_path": "README.md",
+    "sha256": "24799136b47d3bd0fe580fd146e7645c9e86c19a1232fde83384586ae8cb75c4"
+  },
+  {
+    "path": "GRUSM_ESP/upstream/ReuseNetwork.py",
+    "repository": "Greuseome/reuse",
+    "commit": "785b15b4a484e1e3ad64f433657ee43b5f1f2e54",
+    "repository_path": "ReuseNetwork.py",
+    "sha256": "740c86ed39d53e1ff76277f078891f1f65c3af6bf7902edf524b2fc7ce0a156a"
+  },
+  {
+    "path": "GRUSM_ESP/upstream/GSP.py",
+    "repository": "Greuseome/reuse",
+    "commit": "785b15b4a484e1e3ad64f433657ee43b5f1f2e54",
+    "repository_path": "GSP.py",
+    "sha256": "60dab1bff3b6920e251b04f04c4904ecdea9fb05182576b1ad6a13f882b6a9b7"
+  },
+  {
+    "path": "GRUSM_ESP/upstream/Subpopulation.py",
+    "repository": "Greuseome/reuse",
+    "commit": "785b15b4a484e1e3ad64f433657ee43b5f1f2e54",
+    "repository_path": "Subpopulation.py",
+    "sha256": "57c7c9b4e5b1ae765315aed8bb1a3b37ff5007533e4dd370968f6ba97bc8c7ff"
+  }
+]

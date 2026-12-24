@@ -1,0 +1,8 @@
+{
+  "commit": "444777988be6a2597d961f70665b7bd7fa695dd3",
+  "sha256": {
+    "LICENSE": "adbc45972456c262bbcb16921b31bf47417b16258912c7d932764c2eba86047a",
+    "bots/jackman.py": "d547ea7b3975049a52ecf22b8f838ee39b1743b3b3d6fed827396e679e3b95b0",
+    "bots/gygax.py": "eab30822db80f437da418412444144d3220b9261cb6f696ce62a0c0e31af41fd"
+  }
+}

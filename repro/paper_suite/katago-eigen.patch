@@ -1,0 +1,88 @@
+--- a/cpp/command/gatekeeper.cpp
++++ b/cpp/command/gatekeeper.cpp
+@@ -268,7 +268,7 @@
+   }
+ 
+   // Sleep for `seconds` seconds.
+-  void sleep(size_t seconds) {
++  void sleepForSeconds(size_t seconds) {
+     for (size_t i = 0; i < seconds; i++) {
+       std::this_thread::sleep_for(std::chrono::seconds(1));
+       if(shouldStop.load())
+@@ -628,7 +628,7 @@
+     );
+     if (!acceptedModelInfo.has_value()) {
+       logger.write("No accepted model found in " + acceptedModelsDir);
+-      sleep(4);
++      sleepForSeconds(4);
+       continue;
+     }
+ 
+@@ -655,7 +655,7 @@
+       );
+       if (!victimModelInfo.has_value()) {
+         logger.write("No victim model found in " + victimModelsDir);
+-        sleep(4);
++        sleepForSeconds(4);
+         continue;
+       }
+       victimModelInfo->name = "victim-" + victimModelInfo->name;
+@@ -717,7 +717,7 @@
+       }
+ 
+       if (!testModelInfo.has_value()) {
+-        sleep(4);
++        sleepForSeconds(4);
+         continue;
+       }
+       // Evaluate new test model vs. victim.
+@@ -761,7 +761,7 @@
+       netAndStuff = NULL;
+     } else {
+       if (!testModelInfo.has_value()) {
+-        sleep(4);
++        sleepForSeconds(4);
+         continue;
+       }
+       netAndStuff = loadNetAndStuff(*acceptedModelInfo, *testModelInfo, !victimplay);
+@@ -791,12 +791,12 @@
+       //a filesystem
+       if(selfplayDir != "") {
+         MakeDir::make(selfplayDir + "/" + testModelInfo->name);
+-        sleep(1);
++        sleepForSeconds(1);
+         MakeDir::make(selfplayDir + "/" + testModelInfo->name + "/" + "sgfs");
+         MakeDir::make(selfplayDir + "/" + testModelInfo->name + "/" + "tdata");
+         MakeDir::make(selfplayDir + "/" + testModelInfo->name + "/" + "vadata");
+       }
+-      sleep(2);
++      sleepForSeconds(2);
+ 
+       logger.write("Accepting model " + testModelInfo->name);
+       moveModel(testModelInfo->name, testModelInfo->file, testModelInfo->dir, testModelsDir, acceptedModelsDir, logger);
+--- a/cpp/command/match.cpp
++++ b/cpp/command/match.cpp
+@@ -316,15 +316,15 @@
+ 
+       FinishedGameData* gameData = NULL;
+ 
+-      MatchPairer::BotSpec botSpecB;
+-      MatchPairer::BotSpec botSpecW;
+-      if (predictorEval) {
+-        if (botSpecB.botIdx == 1)
+-          botSpecB.predictorNNEval = predictorEval;
+-        else
+-          botSpecW.predictorNNEval = predictorEval;
+-      }
++      MatchPairer::BotSpec botSpecB{};
++      MatchPairer::BotSpec botSpecW{};
+       if(matchPairer->getMatchup(botSpecB, botSpecW, logger)) {
++        if (predictorEval) {
++          if (botSpecB.botIdx == 1)
++            botSpecB.predictorNNEval = predictorEval;
++          else
++            botSpecW.predictorNNEval = predictorEval;
++        }
+         string seed = gameSeedBase + ":" + Global::uint64ToHexString(thisLoopSeedRand.nextUInt64());
+         std::function<void(const MatchPairer::BotSpec&, Search*)> afterInitialization = [&patternBonusTables](const MatchPairer::BotSpec& spec, Search* search) {
+           assert(spec.botIdx < patternBonusTables.size());

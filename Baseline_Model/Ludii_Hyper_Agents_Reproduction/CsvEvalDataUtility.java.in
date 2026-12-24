@@ -1,0 +1,53 @@
+package experiments.utils;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.Arrays;
+import java.util.List;
+import main.Status.EndType;
+
+public final class EvalDataUtility {
+    // UPSTREAM_LISTS
+
+    public static boolean recordGameResult(String game, String agent, double score, double plies,
+                                           EndType flag, int iteration, String heuristic,
+                                           String selectedAgent, int ensembleSize) {
+        append("games.csv", game, agent, iteration, score, plies, flag, heuristic, selectedAgent, ensembleSize);
+        return true;
+    }
+
+    public static boolean recordResults(String game, String agent, int gi, int ai,
+                                        int playCount, EvalResults data) {
+        append("groups.csv", game, agent, gi, ai, "completed", playCount, data.agentPoints().mean());
+        return true;
+    }
+
+    public static boolean recordUnsupported(String game, String agent, int gi, int ai) {
+        append("groups.csv", game, agent, gi, ai, "unsupported", 0, "");
+        return true;
+    }
+
+    public static boolean recordSkip(int container, String game, int gi, boolean exception) {
+        append("groups.csv", game, "", gi, "", exception ? "load_error" : "unavailable", 0, "");
+        return true;
+    }
+
+    private static void append(String file, Object... fields) {
+        Path path = Path.of(System.getProperty("reproduction.output"), file);
+        StringBuilder row = new StringBuilder();
+        for (Object value : fields) {
+            if (row.length() != 0) row.append(',');
+            row.append('"').append(String.valueOf(value).replace("\"", "\"\"")).append('"');
+        }
+        row.append(System.lineSeparator());
+        try {
+            Files.writeString(path, row, StandardCharsets.UTF_8,
+                              StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot record " + path, e);
+        }
+    }
+}
