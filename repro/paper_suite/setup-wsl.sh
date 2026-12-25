@@ -57,8 +57,9 @@ if ! git -C "$source_dir" apply --ignore-space-change --reverse --check "$here/k
     git -C "$source_dir" apply --ignore-space-change "$here/katago-eigen.patch"
 fi
 
+torch_cmake=$("$mamba" run -p "$prefix" python -c 'from torch.utils import cmake_prefix_path; print(cmake_prefix_path)')
 "$mamba" run -p "$prefix" cmake -S "$source_dir/cpp" -B "$runtime/build-katago" -G Ninja \
-    -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$prefix" \
+    -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$prefix;$torch_cmake" \
     -DCMAKE_C_COMPILER="$prefix/bin/cc" -DCMAKE_CXX_COMPILER="$prefix/bin/c++" \
     -DUSE_BACKEND=EIGEN -DBUILD_DISTRIBUTED=0 -DUSE_TCMALLOC=0 -DNO_GIT_REVISION=1
 "$mamba" run -p "$prefix" cmake --build "$runtime/build-katago" --parallel "$jobs"
