@@ -16,3 +16,4 @@ chess==1.11.2
 sgfmill==1.1.1
 PyYAML==6.0.4
 pybind11==2.13.6
+JPype1==1.7.1

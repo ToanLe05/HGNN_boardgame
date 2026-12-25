@@ -1,12 +1,15 @@
 """Install and verify the runtime assets for the paper suite."""
 
 import argparse
+from hashlib import file_digest
 from importlib import import_module
+import json
 import os
 from pathlib import Path
 import shutil
 import sys
 from uuid import uuid4
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -71,6 +74,58 @@ def install():
     check()
 
 
+def install_fixed():
+    """Install the Chess and Go engine assets used by the selected roster."""
+    manifest = {entry["path"]: entry for entry in
+                json.loads((FIXED / "assets.json").read_text(encoding="utf-8"))}
+
+    def archive(relative):
+        entry = manifest[relative]
+        destination = CACHE / "fixed-opponents" / Path(relative).name
+        original = FIXED / relative
+        print(f"Preparing {destination.name}", flush=True)
+        if original.is_file():
+            require_hash(original, entry["sha256"])
+            return original
+        return download(entry["url"], destination, checksum=entry["sha256"])
+
+    stockfish = FIXED / "Chess/Stockfish-19/upstream"
+    stockfish_zip = archive("Chess/Stockfish-19/downloads/stockfish-windows-x86-64-universal.zip")
+    extract_once(stockfish_zip, stockfish)
+    with ZipFile(stockfish_zip) as packaged:
+        executables = [name for name in packaged.namelist() if name.startswith("stockfish/") and name.endswith(".exe")]
+    installed = sorted(p.relative_to(stockfish).as_posix() for p in (stockfish / "stockfish").glob("*.exe"))
+    if len(executables) != 1 or installed != executables:
+        raise RuntimeError(f"Expected the released Stockfish executable under {stockfish}")
+    with ZipFile(stockfish_zip) as packaged, packaged.open(executables[0]) as expected:
+        require_hash(stockfish / executables[0], file_digest(expected, "sha256").hexdigest())
+
+    katago = "Go/KataGo-1.18.1/upstream"
+    katago_zip = archive("Go/KataGo-1.18.1/downloads/katago-v1.18.1-eigenavx2-windows-x64.zip")
+    extract_once(katago_zip, FIXED / katago)
+    require_hash(FIXED / katago / "katago.exe", manifest[f"{katago}/katago.exe"]["sha256"])
+    with ZipFile(katago_zip) as packaged, packaged.open("default_gtp.cfg") as expected:
+        require_hash(FIXED / katago / "default_gtp.cfg", file_digest(expected, "sha256").hexdigest())
+
+    weight = "Pachi-12.90/g170e-b15c192-s1672170752-d466197061.bin.gz"
+    relative = f"Go/Pachi-12.90/upstream/{weight}"
+    target = FIXED / relative
+    expected_hash = manifest[relative]["sha256"]
+    if not target.is_file():
+        pachi = archive("Go/Pachi-12.90/downloads/pachi-12.90-win64-avx.zip")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        pending = target.with_name(f".{target.name}.{uuid4().hex}.tmp")
+        try:
+            with ZipFile(pachi) as packaged, packaged.open(weight) as stream, pending.open("xb") as output:
+                shutil.copyfileobj(stream, output)
+            require_hash(pending, expected_hash)
+            pending.replace(target)
+        finally:
+            pending.unlink(missing_ok=True)
+    require_hash(target, expected_hash)
+    print("[READY] Stockfish 19 and KataGo 1.18.1 g170e-b15 are ready for the fixed panel.", flush=True)
+
+
 def check():
     for path, _, expected in DOWNLOADS:
         require_hash(path, expected)
@@ -93,8 +148,5 @@ def check():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("install", "check"))
-    if parser.parse_args().command == "install":
-        install()
-    else:
-        check()
+    parser.add_argument("command", choices=("install", "check", "fixed"))
+    {"install": install, "check": check, "fixed": install_fixed}[parser.parse_args().command]()

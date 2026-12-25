@@ -70,6 +70,7 @@ set -euo pipefail
 prefix=$(cd -- "$(dirname -- "$0")/../native" && pwd)
 export LD_LIBRARY_PATH="$prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PATH="$prefix/bin:$PATH"
+export JAVA_HOME="$prefix/lib/jvm"
 exec "$prefix/bin/python" "$@"
 PYTHON_WRAPPER
 
@@ -82,7 +83,7 @@ exec "$runtime/build-katago/katago" "$@"
 KATAGO_WRAPPER
 chmod +x "$bin/hgnn-python" "$bin/hgnn-katago"
 
-"$bin/hgnn-python" -B -c 'import torch, graph_tool.all, torch_sparse, torch_scatter'
+"$bin/hgnn-python" -B -c 'import torch, graph_tool.all, torch_sparse, torch_scatter, jpype; print(jpype.getDefaultJVMPath())'
 "$bin/hgnn-katago" version
 "$bin/hgnn-python" -B - "$project" "$distro" "$runtime" "$katago_revision" <<'CONFIG'
 import hashlib

@@ -61,6 +61,10 @@ param(
         if ($LASTEXITCODE -ne 0) { throw 'Windows dependency or asset check failed.' }
         & wsl.exe -d $native.wsl_distribution --exec $native.python -B -c 'import torch, graph_tool.all, torch_geometric, torch_scatter, torch_sparse; print("WSL GraphDQN imports verified")'
         if ($LASTEXITCODE -ne 0) { throw 'WSL GraphDQN check failed.' }
+        if ($WinScore -and 'GNN_Hex' -in $Models) {
+            & wsl.exe -d $native.wsl_distribution --exec $native.python -B -c 'import jpype; print(jpype.getDefaultJVMPath())'
+            if ($LASTEXITCODE -ne 0) { throw 'WSL Ludii bridge missing. Rerun setup-paper-suite.ps1 with your WSL distribution.' }
+        }
         & wsl.exe -d $native.wsl_distribution --exec $native.katago version
         if ($LASTEXITCODE -ne 0) { throw 'WSL KataGo check failed.' }
 
@@ -332,8 +336,16 @@ print(f"Verified {len(saved_held)} held-out games, zero overlap, 150 trees")
             }
         }
 
+        $runRoot = Join-Path $root $rel
+        New-Item -ItemType Directory -Force -Path $runRoot | Out-Null
+        $rows | Export-Csv -LiteralPath (Join-Path $runRoot 'suite_status.csv') -NoTypeInformation -Encoding utf8BOM
         $rows | Format-Table Run, Status, Detail -AutoSize -Wrap
-        Write-Host ('Output: ' + (Join-Path $root $rel))
+        Write-Host ('Output: ' + $runRoot)
+        $result = Join-Path $root ('results/paper_reproduction/' + (Split-Path -Leaf $runRoot))
+        & $py -B -X utf8 (Join-Path $root 'repro/paper_suite/export_results.py') --input $runRoot --output $result
+        if ($LASTEXITCODE -ne 0) {
+            throw 'The paper result export failed. See the raw outputs and rerun export_results.py.'
+        }
         if ($rows | Where-Object Status -EQ 'FAIL') {
             throw 'One or more suite stages failed. See the manifests listed above.'
         }
