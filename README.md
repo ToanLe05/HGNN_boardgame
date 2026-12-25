@@ -181,7 +181,12 @@ git clone https://github.com/ToanLe05/HGNN_boardgame.git
 Set-Location HGNN_boardgame
 pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\setup-paper-suite.ps1 -WslDistribution Ubuntu-24.04
 ```
-Nếu đã clone trước đó, dùng `git pull --ff-only` trong repo để lấy bản sửa mới nhất. Nếu bộ cài chưa tìm thấy Java, thêm `-JavaHome` kèm đường dẫn thực tế tới thư mục cài Java 21.
+Nếu đã clone trước đó thì chạy trong PowerShell 7.
+```powershell
+git pull --ff-only
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1 -WinScore
+```
+Nếu bộ cài chưa tìm thấy Java, thêm `-JavaHome` kèm đường dẫn thực tế tới thư mục cài Java 21.
 
 3. Chờ [READY], rồi chạy thí nghiệm. Có thể dùng lệnh đầu để kiểm tra lại bất cứ lúc nào.
 ```powershell
