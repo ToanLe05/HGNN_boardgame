@@ -164,3 +164,20 @@ native và checkpoint mới dùng `outputs/<game>/...` trong dự án; `--output
 `checkpoint_dir` caller truyền vào vẫn được tôn trọng. Artifact lịch sử trong
 `Chess/` giữ nguyên vị trí. Bảng đối chiếu và kiểm thử phục hồi nằm trong
 `recovery_20261121/` và `recovery_20261122/`.
+
+Chạy tái lập thí nghiệm trên Windows
+1. Cài Git, PowerShell 7, Python 3.12 x64 có lệnh py, Java 21 x64 và WSL 2. Nếu chưa có Ubuntu trong WSL, chạy lệnh sau trong PowerShell với quyền quản trị. Hướng dẫn cài WSL
+wsl --install -d Ubuntu-24.04
+Mở Ubuntu lần đầu để tạo tài khoản Linux, rồi chạy trong cửa sổ Ubuntu.
+sudo apt-get update
+sudo apt-get install -y git curl ca-certificates bzip2
+2. Mở PowerShell 7, clone repo và chạy bộ cài.
+git clone https://github.com/ToanLe05/HGNN_boardgame.git
+Set-Location HGNN_boardgame
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\setup-paper-suite.ps1 -WslDistribution Ubuntu-24.04
+Nếu đã clone trước đó, dùng git pull --ff-only trong repo để lấy bản sửa mới nhất. Nếu bộ cài chưa tìm thấy Java, thêm -JavaHome kèm đường dẫn thực tế tới thư mục cài Java 21.
+
+3. Chờ [READY], rồi chạy thí nghiệm. Có thể dùng lệnh đầu để kiểm tra lại bất cứ lúc nào.
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1 -Check
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1
+Kết quả và log từng lượt nằm trong outputs/paper_reproduction/paper-<id>/.
