@@ -52,9 +52,9 @@ if [[ $(git -C "$source_dir" rev-parse HEAD) != "$katago_revision" ]]; then
     echo 'KataGo checkout revision differs from the suite revision.' >&2
     exit 1
 fi
-if ! git -C "$source_dir" apply --reverse --check "$here/katago-eigen.patch" 2>/dev/null; then
-    git -C "$source_dir" apply --check "$here/katago-eigen.patch"
-    git -C "$source_dir" apply "$here/katago-eigen.patch"
+if ! git -C "$source_dir" apply --ignore-space-change --reverse --check "$here/katago-eigen.patch" 2>/dev/null; then
+    git -C "$source_dir" apply --ignore-space-change --check "$here/katago-eigen.patch"
+    git -C "$source_dir" apply --ignore-space-change "$here/katago-eigen.patch"
 fi
 
 "$mamba" run -p "$prefix" cmake -S "$source_dir/cpp" -B "$runtime/build-katago" -G Ninja \

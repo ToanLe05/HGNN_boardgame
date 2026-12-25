@@ -28,7 +28,7 @@ Mở PowerShell 7. Chọn thư mục trên một ổ Windows mà WSL gắn đư�
 ```powershell
 git clone https://github.com/ToanLe05/HGNN_boardgame.git
 Set-Location HGNN_boardgame
-.\setup-paper-suite.ps1 -WslDistribution Ubuntu-24.04
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\setup-paper-suite.ps1 -WslDistribution Ubuntu-24.04
 ```
 
 Nếu Java chưa có trong `JAVA_HOME` hoặc `PATH`, truyền `-JavaHome` với thư mục cài Java 21 đã có. Thư mục đó chứa `bin\java.exe` và `bin\server\jvm.dll`.
@@ -42,19 +42,19 @@ Archive SQLite đi kèm là 5.400 ván round-robin của dự án dùng cho Ludi
 Chờ bộ cài in `[READY]`. Có thể kiểm tra độc lập sau khi đổi thư mục hoặc thay runtime:
 
 ```powershell
-.\run-paper-suite.ps1 -Check
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1 -Check
 ```
 
 Preflight kiểm tra tệp đã pin, module Windows/WSL, KataGo và 16 lệnh `plan`. Sau đó chạy:
 
 ```powershell
-.\run-paper-suite.ps1
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1
 ```
 
 Ví dụ chọn một baseline với cùng preset:
 
 ```powershell
-.\run-paper-suite.ps1 -Models Searchless_Chess
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1 -Models Searchless_Chess
 ```
 
 Mỗi đợt có thư mục mới `outputs/paper_reproduction/paper-<id>/`. Xem bảng `OK`, `FAIL`, `BLOCKED`, `SKIP` khi đợt kết thúc. Mỗi giai đoạn đã mở có `run.json` và log riêng. KLENT project chỉ bắt đầu khi `final.keras` từ lượt fit original qua kiểm tra seed và SHA-256. Có thể chạy lại một baseline bằng `-Models` sau khi sửa nguyên nhân trong `run.json`.
