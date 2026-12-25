@@ -165,7 +165,7 @@ native và checkpoint mới dùng `outputs/<game>/...` trong dự án; `--output
 `Chess/` giữ nguyên vị trí. Bảng đối chiếu và kiểm thử phục hồi nằm trong
 `recovery_20261121/` và `recovery_20261122/`.
 
-Chạy tái lập thí nghiệm trên Windows
+## Chạy tái lập thí nghiệm trên Windows
 1. Cài Git, PowerShell 7, Python 3.12 x64 có lệnh py, Java 21 x64 và WSL 2. Nếu chưa có Ubuntu trong WSL, chạy lệnh sau trong PowerShell với quyền quản trị. Hướng dẫn cài WSL
 ```powershell
 wsl --install -d Ubuntu-24.04
