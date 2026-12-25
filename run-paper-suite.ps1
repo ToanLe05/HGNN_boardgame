@@ -1,12 +1,13 @@
 [CmdletBinding()]
 param(
     [ValidateRange(0, 2147483647)][int]$Seed = 1729,
-    [ValidateSet('Searchless_Chess', 'Ludii_Hyper_Agents', 'Dragonchess_CMAES', 'Polygames', 'AlphaViT', 'GNN_Hex', 'Go_Adversary', 'KLENT')]
+    [ValidateSet('Searchless_Chess', 'Ludii_Hyper_Agents', 'Dragonchess_CMAES', 'Polygames', 'AlphaViT', 'GNN_Hex', 'Go_Adversary', 'KLENT', 'GRUSM_ESP')]
     [string[]]$Models = @(
         'Searchless_Chess', 'Ludii_Hyper_Agents', 'Dragonchess_CMAES',
-        'Polygames', 'AlphaViT', 'GNN_Hex', 'Go_Adversary', 'KLENT'
+        'Polygames', 'AlphaViT', 'GNN_Hex', 'Go_Adversary', 'KLENT', 'GRUSM_ESP'
     ),
     [string]$LudiiEvalGame = '',
+    [ValidateSet('Qubic:ludii56', 'GameOfY', 'Hex')][string]$LudiiProjectGame,
     [switch]$WinScore,
     [ValidateRange(2, 100000)][int]$ScoreGames,
     [switch]$Check
@@ -59,6 +60,10 @@ param(
         if ($LASTEXITCODE -ne 0) { throw 'Windows Java check failed.' }
         & $py -B -X utf8 (Join-Path $root 'repro/paper_suite/setup_assets.py') check
         if ($LASTEXITCODE -ne 0) { throw 'Windows dependency or asset check failed.' }
+        if ($WinScore -and ($Models -contains 'Searchless_Chess' -or $Models -contains 'Go_Adversary' -or $Models -contains 'KLENT')) {
+            & $py -B -X utf8 (Join-Path $root 'repro/paper_suite/setup_assets.py') check-fixed
+            if ($LASTEXITCODE -ne 0) { throw 'Fixed opponent files are missing or damaged. Rerun setup-paper-suite.ps1 with -WinScore.' }
+        }
         & wsl.exe -d $native.wsl_distribution --exec $native.python -B -c 'import torch, graph_tool.all, torch_geometric, torch_scatter, torch_sparse; print("WSL GraphDQN imports verified")'
         if ($LASTEXITCODE -ne 0) { throw 'WSL GraphDQN check failed.' }
         if ($WinScore -and 'GNN_Hex' -in $Models) {
@@ -71,18 +76,22 @@ param(
         foreach ($model in $Models) {
             foreach ($mode in @('original', 'project')) {
                 $runner = Join-Path $root "$paper/$model/run_$($mode).py"
-                $plan = @(& $py -B -X utf8 $runner plan --preset paper)
+                $planArgs = @('plan', '--preset', 'paper')
+                if ($WinScore) { $planArgs += '--win-score' }
+                $plan = @(& $py -B -X utf8 $runner @planArgs)
                 if ($LASTEXITCODE -ne 0) { throw "Could not plan $model/$mode." }
                 $null = ($plan -join [Environment]::NewLine) | ConvertFrom-Json
             }
         }
-        $polygamesRuntime = if ($native.polygames_python) { $native.polygames_python } else { $native.python }
-        $devices = @(& wsl.exe -d $native.wsl_distribution --exec $polygamesRuntime -B -c 'import torch; print(torch.cuda.device_count())')
-        if ($LASTEXITCODE -ne 0 -or $devices.Count -eq 0 -or $devices[-1] -notmatch '^\s*\d+\s*$') {
-            throw 'Could not check CUDA devices in the Polygames runtime.'
-        }
-        if ([int]$devices[-1] -lt 8 -or -not $native.polygames_checkout) {
-            Write-Host "[BLOCKED] Polygames/original requires a built checkout and 8 CUDA devices. Visible devices: $($devices[-1])."
+        if ('Polygames' -in $Models) {
+            $polygamesRuntime = if ($native.polygames_python) { $native.polygames_python } else { $native.python }
+            $devices = @(& wsl.exe -d $native.wsl_distribution --exec $polygamesRuntime -B -c 'import torch; print(torch.cuda.device_count())')
+            if ($LASTEXITCODE -ne 0 -or $devices.Count -eq 0 -or $devices[-1] -notmatch '^\s*\d+\s*$') {
+                throw 'Could not check CUDA devices in the Polygames runtime.'
+            }
+            if ([int]$devices[-1] -lt 8 -or -not $native.polygames_checkout) {
+                Write-Host "[BLOCKED] Polygames/original requires a built checkout and 8 CUDA devices. Visible devices: $($devices[-1])."
+            }
         }
         Write-Host "[READY] Windows and WSL prerequisites verified. Plans checked: $($Models.Count * 2)."
         return
@@ -95,9 +104,10 @@ param(
 
     function Invoke-Paper(
         [string]$Model, [string]$Mode, [string]$Stage, [string[]]$Options = @(),
-        [string]$Runtime = 'windows', [string]$Verb = 'run', [string]$Device = 'cpu'
+        [string]$Runtime = 'windows', [string]$Verb = 'run', [string]$Device = 'cpu',
+        [string]$Track
     ) {
-        $name = "$Model/$Mode/$Verb-$Stage"
+        $name = if ($Track) { "$Model/$Mode/$Track/$Verb-$Stage" } else { "$Model/$Mode/$Verb-$Stage" }
         $destination = "$rel/$name"
         $out = Join-Path $root $destination
         $manifest = Join-Path $out 'run.json'
@@ -207,6 +217,7 @@ print(f"Verified {len(saved_held)} held-out games, zero overlap, 150 trees")
                 'Searchless_Chess' {
                     foreach ($mode in @('original', 'project')) {
                         [void](Invoke-Paper $model $mode puzzles @('--game', 'Chess', '--case', '9M'))
+                        Report "$model/$mode/train+tournament" 'BLOCKED' 'Run the ChessBench and league steps in PAPER_SUITE.md with their inputs.'
                     }
                 }
 
@@ -244,13 +255,19 @@ print(f"Verified {len(saved_held)} held-out games, zero overlap, 150 trees")
                     }
 
                     $archive = Join-Path $root 'Baseline_Model/FixedOpponents/runs/round_robin_20261124'
-                    $opts = @('--game', 'Qubic:ludii56', '--dataset', $archive)
-                    $fit = Invoke-Paper $model project fit $opts
-                    if ($fit) {
-                        $forests = Join-Path $fit 'forests'
-                        [void](Invoke-Paper $model project evaluate ($opts + @('--checkpoint', $forests)))
-                    } else {
-                        Report 'Ludii_Hyper_Agents/project/evaluate' 'SKIP' 'Completed native fit required'
+                    $projectGames = if ($LudiiProjectGame) { @($LudiiProjectGame) } elseif ($WinScore) {
+                        @('Qubic:ludii56', 'GameOfY', 'Hex')
+                    } else { @('Qubic:ludii56') }
+                    foreach ($game in $projectGames) {
+                        $opts = @('--game', $game, '--dataset', $archive)
+                        $track = if ($game -ne 'Qubic:ludii56') { $game } else { '' }
+                        $fit = Invoke-Paper $model project fit $opts -Track $track
+                        if ($fit) {
+                            $forests = Join-Path $fit 'forests'
+                            [void](Invoke-Paper $model project evaluate ($opts + @('--checkpoint', $forests)) -Track $track)
+                        } else {
+                            Report "Ludii_Hyper_Agents/project/$game/evaluate" 'SKIP' 'Completed native fit required'
+                        }
                     }
                 }
 
@@ -310,6 +327,11 @@ print(f"Verified {len(saved_held)} held-out games, zero overlap, 150 trees")
                     Report 'Go_Adversary/original/victimplay+fit' 'BLOCKED' 'Paper training requires the upstream distributed curriculum'
                     [void](Invoke-Paper $model project match $go)
                     [void](Invoke-Paper $model project selfplay $go)
+                }
+
+                'GRUSM_ESP' {
+                    Report 'GRUSM_ESP/original' 'BLOCKED' 'Requires the historical Atari runtime and inputs. See PAPER_SUITE.md.'
+                    [void](Invoke-Paper $model project all @('--game', 'Othello', '--source-size', '6', '--target-size', '8'))
                 }
 
                 'KLENT' {

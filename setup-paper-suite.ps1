@@ -4,7 +4,8 @@ param(
     [string]$JavaHome,
     [ValidateRange(1, 64)][int]$BuildJobs = 4,
     [switch]$UseExistingWsl,
-    [switch]$SkipPythonInstall
+    [switch]$SkipPythonInstall,
+    [switch]$WinScore
 )
 
 $ErrorActionPreference = 'Stop'
@@ -17,6 +18,8 @@ $portable = Join-Path $repo 'repro/paper_suite'
 if (-not $JavaHome) {
     $candidates = @(
         $env:JAVA_HOME
+        Get-ChildItem -LiteralPath (Join-Path $env:ProgramFiles 'Eclipse Adoptium') -Directory -Filter 'jdk-21*' -ErrorAction SilentlyContinue |
+            Sort-Object Name -Descending | Select-Object -ExpandProperty FullName
         Get-ChildItem -LiteralPath (Join-Path $toolDir 'java') -Directory -ErrorAction SilentlyContinue |
             Select-Object -ExpandProperty FullName
         Get-Command java.exe -ErrorAction SilentlyContinue |
@@ -40,6 +43,9 @@ if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
     if ($LASTEXITCODE -ne 0) { throw 'Install 64-bit Python 3.12 with the Windows py launcher.' }
 }
 
+& $python -B -c 'import struct, sys; sys.exit(not (sys.version_info[:2] == (3, 12) and struct.calcsize("P") == 8))'
+if ($LASTEXITCODE -ne 0) { throw 'This suite requires Python 3.12 x64. Use a fresh clone or rebuild its .venv with Python 3.12.' }
+
 if (-not $SkipPythonInstall) {
     & $python -m pip install --no-compile -r (Join-Path $portable 'windows-requirements.txt')
     if ($LASTEXITCODE -ne 0) { throw 'Windows dependencies failed to install.' }
@@ -47,6 +53,10 @@ if (-not $SkipPythonInstall) {
 
 & $python -B -X utf8 (Join-Path $portable 'setup_assets.py') install
 if ($LASTEXITCODE -ne 0) { throw 'Asset preparation failed. See the preceding file or URL.' }
+if ($WinScore) {
+    & $python -B -X utf8 (Join-Path $portable 'setup_assets.py') fixed
+    if ($LASTEXITCODE -ne 0) { throw 'Fixed opponent preparation failed. See the preceding file or URL.' }
+}
 
 New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
 @{ java_home = $JavaHome; java = $java } | ConvertTo-Json |
@@ -66,4 +76,4 @@ if ($UseExistingWsl) {
     & wsl.exe --distribution $WslDistribution --exec bash "$linuxRepo/repro/paper_suite/setup-wsl.sh" "$linuxRepo" "$WslDistribution" "$BuildJobs"
     if ($LASTEXITCODE -ne 0) { throw 'WSL setup failed. See the preceding command.' }
 }
-& (Join-Path $repo 'run-paper-suite.ps1') -Check
+& (Join-Path $repo 'run-paper-suite.ps1') -Check -WinScore:$WinScore

@@ -6,7 +6,7 @@
 > Hãy cài các gói Python từ [requirements-recovery.txt](requirements-recovery.txt)
 > trước khi chạy các ví dụ.
 
-[Cài đặt và chạy lại tám baseline Paper Architectures](PAPER_SUITE.md)
+[Cài đặt và chạy lại chín baseline Paper Architectures](PAPER_SUITE.md)
 
 Lõi `hgnn_boardgame/` chứa kiến trúc và thuật toán Agent độc lập với luật game. `Chess/` chứa toàn bộ adapter, dữ liệu, thử nghiệm và công cụ chỉ phục vụ cờ vua tiêu chuẩn.
 
@@ -179,7 +179,7 @@ sudo apt-get install -y git curl ca-certificates bzip2
 ```powershell
 git clone https://github.com/ToanLe05/HGNN_boardgame.git
 Set-Location HGNN_boardgame
-pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\setup-paper-suite.ps1 -WslDistribution Ubuntu-24.04
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\setup-paper-suite.ps1 -WslDistribution Ubuntu-24.04 -WinScore
 ```
 Nếu đã clone trước đó thì chạy trong PowerShell 7.
 ```powershell

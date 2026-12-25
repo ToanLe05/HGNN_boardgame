@@ -74,8 +74,8 @@ def install():
     check()
 
 
-def install_fixed():
-    """Install the Chess and Go engine assets used by the selected roster."""
+def fixed_assets(*, install):
+    """Verify the pinned Chess and Go engine assets, installing if requested."""
     manifest = {entry["path"]: entry for entry in
                 json.loads((FIXED / "assets.json").read_text(encoding="utf-8"))}
 
@@ -87,11 +87,15 @@ def install_fixed():
         if original.is_file():
             require_hash(original, entry["sha256"])
             return original
-        return download(entry["url"], destination, checksum=entry["sha256"])
+        if install:
+            return download(entry["url"], destination, checksum=entry["sha256"])
+        require_hash(destination, entry["sha256"])
+        return destination
 
     stockfish = FIXED / "Chess/Stockfish-19/upstream"
     stockfish_zip = archive("Chess/Stockfish-19/downloads/stockfish-windows-x86-64-universal.zip")
-    extract_once(stockfish_zip, stockfish)
+    if install:
+        extract_once(stockfish_zip, stockfish)
     with ZipFile(stockfish_zip) as packaged:
         executables = [name for name in packaged.namelist() if name.startswith("stockfish/") and name.endswith(".exe")]
     installed = sorted(p.relative_to(stockfish).as_posix() for p in (stockfish / "stockfish").glob("*.exe"))
@@ -102,7 +106,8 @@ def install_fixed():
 
     katago = "Go/KataGo-1.18.1/upstream"
     katago_zip = archive("Go/KataGo-1.18.1/downloads/katago-v1.18.1-eigenavx2-windows-x64.zip")
-    extract_once(katago_zip, FIXED / katago)
+    if install:
+        extract_once(katago_zip, FIXED / katago)
     require_hash(FIXED / katago / "katago.exe", manifest[f"{katago}/katago.exe"]["sha256"])
     with ZipFile(katago_zip) as packaged, packaged.open("default_gtp.cfg") as expected:
         require_hash(FIXED / katago / "default_gtp.cfg", file_digest(expected, "sha256").hexdigest())
@@ -111,7 +116,7 @@ def install_fixed():
     relative = f"Go/Pachi-12.90/upstream/{weight}"
     target = FIXED / relative
     expected_hash = manifest[relative]["sha256"]
-    if not target.is_file():
+    if install and not target.is_file():
         pachi = archive("Go/Pachi-12.90/downloads/pachi-12.90-win64-avx.zip")
         target.parent.mkdir(parents=True, exist_ok=True)
         pending = target.with_name(f".{target.name}.{uuid4().hex}.tmp")
@@ -148,5 +153,9 @@ def check():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("install", "check", "fixed"))
-    {"install": install, "check": check, "fixed": install_fixed}[parser.parse_args().command]()
+    parser.add_argument("command", choices=("install", "check", "fixed", "check-fixed"))
+    command = parser.parse_args().command
+    if command in ("fixed", "check-fixed"):
+        fixed_assets(install=command == "fixed")
+    else:
+        {"install": install, "check": check}[command]()
