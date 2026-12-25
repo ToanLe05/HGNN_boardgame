@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
+from http.client import IncompleteRead
 from importlib import import_module
 from pathlib import Path, PurePosixPath
 import json
@@ -11,8 +12,8 @@ import os
 import shutil
 import subprocess
 import sys
-from time import perf_counter
-from urllib.error import URLError
+from time import perf_counter, sleep
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import uuid4
 from zipfile import ZipFile
@@ -53,22 +54,30 @@ def download(url, destination, *, checksum=None, max_bytes=512 * 1024 * 1024):
     if not destination.is_file():
         temporary = destination.with_name(f".{destination.name}.{uuid4().hex}.part")
         destination.parent.mkdir(parents=True, exist_ok=True)
+        request = Request(url, headers={"User-Agent": "boardgame-paper-reproduction"})
         try:
-            with urlopen(Request(url, headers={"User-Agent": "boardgame-paper-reproduction"}), timeout=45) as stream:
-                with temporary.open("xb") as file:
-                    total = 0
-                    for block in iter(lambda: stream.read(1024 * 1024), b""):
-                        total += len(block)
-                        if total > max_bytes:
-                            raise PrerequisiteError(f"Download exceeds the bound for {url}")
-                        file.write(block)
+            for delay in (1, 3, None):
+                try:
+                    with urlopen(request, timeout=45) as stream, temporary.open("xb") as file:
+                        total = 0
+                        for block in iter(lambda: stream.read(1024 * 1024), b""):
+                            total += len(block)
+                            if total > max_bytes:
+                                raise PrerequisiteError(f"Download exceeds the bound for {url}")
+                            file.write(block)
+                    break
+                except (URLError, TimeoutError, ConnectionError, IncompleteRead) as error:
+                    retryable = not isinstance(error, HTTPError) or error.code in (408, 429, 500, 502, 503, 504)
+                    if delay is None or not retryable:
+                        raise PrerequisiteError(
+                            f"Could not retrieve {url} ({error}). "
+                            f"Place the verified download at {destination} or pass the matching local asset."
+                        ) from error
+                    temporary.unlink(missing_ok=True)
+                    sleep(delay)
             if checksum and digest(temporary) != checksum:
                 raise PrerequisiteError(f"Source SHA-256 mismatch for {url}")
             temporary.replace(destination)
-        except URLError as error:
-            raise PrerequisiteError(
-                f"Could not retrieve {url}. Place the verified download at {destination} or pass the matching local asset."
-            ) from error
         finally:
             temporary.unlink(missing_ok=True)
     if checksum and digest(destination) != checksum:

@@ -4,7 +4,7 @@
 
 ## 1. Chuẩn bị công cụ
 
-Cài Git, PowerShell 7, Python 3.12 x64 có lệnh `py`, Java 21 x64 và WSL 2. Bộ gói WSL đã khóa cho Linux x86-64 có AVX2. Máy cần kết nối mạng để cài Python, tải các bản phát hành của tác giả và build KataGo. [Cài WSL](https://learn.microsoft.com/windows/wsl/install) · [Python cho Windows](https://www.python.org/downloads/windows/) · [Temurin Java](https://adoptium.net/temurin/releases/?version=21)
+Cài Git, PowerShell 7, Python 3.12 x64 có lệnh `py`, Java 21 x64 và WSL 2. Bộ gói WSL đã khóa cho Linux x86-64-v3 có AVX2. Máy cần kết nối mạng để cài Python, tải các bản phát hành của tác giả và build KataGo. [Cài WSL](https://learn.microsoft.com/windows/wsl/install) · [Python cho Windows](https://www.python.org/downloads/windows/) · [Temurin Java](https://adoptium.net/temurin/releases/?version=21)
 
 Nếu chưa có Ubuntu trong WSL, mở PowerShell với quyền quản trị và chạy:
 
@@ -68,6 +68,6 @@ Mỗi đợt có thư mục mới `outputs/paper_reproduction/paper-<id>/`. Xem 
 
 ### Bật Polygames original trên máy có tám GPU
 
-Dùng Python Linux có PyTorch CUDA và kiểm tra `torch.cuda.device_count()` trả về ít nhất 8. Chuẩn bị checkout Polygames `eb5390e57cc38e5287bf6dcfb420308a5995d194` với submodule và JAR Ludii 1.1.6 theo `Polygames_Transfer_Reproduction/README.md`. Bản vá build đã dùng với Torch 2.8 nằm trong `repro/paper_suite/polygames-build.patch`. Sau khi build và kiểm tra import `torch`, `tube` và `polygames`, đặt `polygames_python`, `polygames_checkout`, `java` và `javac` trong `.venv/tools/paper-native.json` thành các đường dẫn bên trong distro WSL. `polygames_python` có thể là wrapper thiết lập `JAVA_HOME`, đường dẫn thư viện JNI và thư mục extension đã build trước khi gọi Python.
+Dùng Python Linux có PyTorch CUDA và kiểm tra `torch.cuda.device_count()` trả về ít nhất 8. Chuẩn bị checkout Polygames `eb5390e57cc38e5287bf6dcfb420308a5995d194` với submodule và JAR Ludii 1.1.6 theo [hướng dẫn Polygames](Baseline_Model/Polygames_Transfer_Reproduction/README.md). Bản vá build đã dùng với Torch 2.8 nằm trong `repro/paper_suite/polygames-build.patch`. Sau khi build và kiểm tra import `torch`, `tube` và `polygames`, đặt `polygames_python`, `polygames_checkout`, `java` và `javac` trong `.venv/tools/paper-native.json` thành các đường dẫn bên trong distro WSL. `polygames_python` có thể là wrapper thiết lập `JAVA_HOME`, đường dẫn thư viện JNI và thư mục extension đã build trước khi gọi Python.
 
 Kiểm tra lại bằng `-Check` trước khi chạy preset paper. Budget original đặt tám thiết bị và 20 giờ cho mỗi pha chạy chuẩn. [Mã và cài đặt Polygames](https://github.com/facebookarchive/Polygames#installation)
