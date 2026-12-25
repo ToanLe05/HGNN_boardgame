@@ -189,3 +189,5 @@ pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1 -Check
 pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1
 ```
 Kết quả và log từng lượt nằm trong `outputs/paper_reproduction/paper-<id>/`.
+
+Thêm `-WinScore` khi gọi `run-paper-suite.ps1` để xuất điểm đối đầu và nAUC ở các nhánh tương thích. Xem [cách đọc kết quả](PAPER_SUITE.md#win-score-v%C3%A0-nauc-c%E1%BB%A7a-c%C3%A1c-paper-runner).

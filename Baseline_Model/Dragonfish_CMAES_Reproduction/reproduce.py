@@ -102,8 +102,11 @@ def make_move(adapter, board, legal, player, coefficients, settings, rng, second
     return rng.choice(legal), True
 
 
-def match(adapter, names, vectors, settings, seed, *, seconds):
+def match(adapter, names, vectors, settings, seed, *, seconds, opening=()):
     board = adapter.board()
+    for move in opening:
+        adapter.push(board, move)
+    seat_plies = [0, 0]
     rng = random.Random(seed)
     fallbacks = 0
     stop = None
@@ -115,16 +118,18 @@ def match(adapter, names, vectors, settings, seed, *, seconds):
             break
         move, fallback = make_move(adapter, board, legal, names[seat], vectors[seat], settings, rng, seconds)
         adapter.push(board, move)
+        seat_plies[seat] += 1
         fallbacks += fallback
         if adapter.outcome(board) is not None:
             break
     outcome = adapter.outcome(board)
     result = outcome.result() if outcome else None
     return dict(players=names, seed=seed, result=result, plies=len(board.history), moves=board.history,
+                opening=list(opening), seat_plies=seat_plies,
                 status="completed" if result else stop or "truncated", search_fallbacks=fallbacks)
 
 
-def fit(output, *, settings=None, smoke=False):
+def fit(output, *, settings=None, smoke=False, observe=None):
     import cma
 
     cfg = options(smoke) | (settings or {})
@@ -143,7 +148,10 @@ def fit(output, *, settings=None, smoke=False):
         "verbose": -9, "verb_disp": 0, "verb_log": 0,
     })
     history = []
+    environment_steps = 0
     with material_variant(adapter.evaluator, not historical):
+        if observe is not None:
+            observe(adapter, search, 0, environment_steps, list(x0))
         while not optimizer.stop():
             candidates = optimizer.ask()
             fitnesses, collection = [], []
@@ -158,6 +166,7 @@ def fit(output, *, settings=None, smoke=False):
                             vectors = (vector, None)[::1 if seat == 0 else -1]
                             game = match(adapter, names, vectors, search, seed, seconds=cfg["train_seconds"])
                             games.append(game)
+                            environment_steps += game["plies"]
                             win = game["result"] == ("1-0" if seat == 0 else "0-1")
                             if game["status"] == "completed":
                                 score = (1. + 300. / game["plies"] if historical else 1.) if win else (
@@ -173,11 +182,14 @@ def fit(output, *, settings=None, smoke=False):
                 fitnesses.append(-sum(scores) / len(scores))
             optimizer.tell(candidates, fitnesses)
             history.append(dict(iteration=len(history) + 1, best=-min(fitnesses), candidates=collection,
-                                fitness=[-value for value in fitnesses]))
+                                fitness=[-value for value in fitnesses], training_environment_steps=environment_steps))
             write(destination / "training.json", history)
+            if observe is not None:
+                observe(adapter, search, len(history), environment_steps, list(map(float, optimizer.result.xbest)))
     vector = list(map(float, optimizer.result.xbest))
     checkpoint = dict(schema="dragonfish_cmaes_v1", source=SOURCE, settings=cfg,
-                      generations=len(history), best=float(-optimizer.result.fbest), vector=vector)
+                      generations=len(history), best=float(-optimizer.result.fbest), vector=vector,
+                      training_environment_steps=environment_steps)
     write(destination / "dragonfish.json", checkpoint)
     return checkpoint
 

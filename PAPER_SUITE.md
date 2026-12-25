@@ -71,3 +71,60 @@ Mỗi đợt có thư mục mới `outputs/paper_reproduction/paper-<id>/`. Xem 
 Dùng Python Linux có PyTorch CUDA và kiểm tra `torch.cuda.device_count()` trả về ít nhất 8. Chuẩn bị checkout Polygames `eb5390e57cc38e5287bf6dcfb420308a5995d194` với submodule và JAR Ludii 1.1.6 theo [hướng dẫn Polygames](Baseline_Model/Polygames_Transfer_Reproduction/README.md). Bản vá build đã dùng với Torch 2.8 nằm trong `repro/paper_suite/polygames-build.patch`. Sau khi build và kiểm tra import `torch`, `tube` và `polygames`, đặt `polygames_python`, `polygames_checkout`, `java` và `javac` trong `.venv/tools/paper-native.json` thành các đường dẫn bên trong distro WSL. `polygames_python` có thể là wrapper thiết lập `JAVA_HOME`, đường dẫn thư viện JNI và thư mục extension đã build trước khi gọi Python.
 
 Kiểm tra lại bằng `-Check` trước khi chạy preset paper. Budget original đặt tám thiết bị và 20 giờ cho mỗi pha chạy chuẩn. [Mã và cài đặt Polygames](https://github.com/facebookarchive/Polygames#installation)
+
+## Win score và nAUC của các paper runner
+
+Mỗi lệnh `run` của `run_original.py` hoặc `run_project.py` lưu `win_score.csv` và
+`win_score.json` cạnh `run.json`. Tệp CSV có một hàng cho mỗi series, checkpoint
+và đối thủ. JSON ghi lịch mở ván, bàn, cấu hình đối thủ và các đường cong. Chi tiết
+ván có trong `win_score_games/` nếu runtime trả kết quả từng ván. Kết quả có sẵn
+của paper được lưu thành series riêng theo giao thức đã thực sự chạy.
+
+Bật `--win-score` để đánh giá thêm trên panel cố định. Mặc định dùng Random, UCT
+và một đối thủ trong roster của đúng game. Hex và GameOfY chọn Ludii MC-GRAVE.
+Xiangqi chọn Pikafish 2026-09-06 khi runner có checkpoint Xiangqi tương thích.
+Dùng `--score-opponent` nhiều lần để chọn tên cụ thể, và `--score-games` để đặt
+số ván chẵn cho mỗi đối thủ tại một checkpoint. Panel dùng cùng mở ván ở hai
+bên. Preset `paper` mặc định 100 ván/đối thủ, preset `smoke` dùng 2 ván/đối thủ.
+
+Bộ cài chuẩn bị Ludii 1.3.14. Với engine ngoài như Stockfish, KataGo hoặc
+Pikafish, đặt executable và trọng số theo [roster.json](Baseline_Model/FixedOpponents/roster.json)
+và đối chiếu bản tải trong [assets.json](Baseline_Model/FixedOpponents/assets.json).
+Nếu thiếu tài nguyên, lượt đánh giá đối thủ đó ghi lỗi trong `win_score_games/`.
+Random và UCT dùng mã trong repo.
+
+```powershell
+.\.venv\Scripts\python.exe -B Baseline_Model/Paper_Architectures/GNN_Hex/run_project.py run --preset smoke --stage native-eval --game Hex --target-size 7 --win-score --score-games 2 --score-opponent Random --score-opponent UCT --score-opponent 'Ludii MC-GRAVE'
+```
+
+Lệnh sau bật panel cho các lượt chạy với ngân sách huấn luyện paper.
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy RemoteSigned -File .\run-paper-suite.ps1 -WinScore
+```
+
+| Runner | Dữ liệu dùng được |
+| --- | --- |
+| AlphaViT original/project | Đếm nước bootstrap và self-play trước augmentation theo từng phase. Lưu kết quả MCTS của paper. Panel bổ sung hỗ trợ Othello 6×6 và 8×8. |
+| GNN-Hex original/project | `train --win-score` lưu mốc action thực ở GNN-S/L và đo trên Hex native cùng cấu hình bàn. Các lượt đánh giá checkpoint phát hành có điểm đối đầu ở một thời điểm. |
+| Polygames project / GRUSM-ESP project | Lưu mốc trước, trong và sau huấn luyện cho panel. Polygames ghi riêng số nước trong cây tìm kiếm. GRUSM đếm nước của các ván fitness và đo champion trên các mở ván đánh giá riêng. |
+| Dragonchess-CMAES original | Đếm nước các ván fitness và đo checkpoint trên panel riêng với Random, Jackman và Gygax. Thống kê Swiss có series riêng. |
+| KLENT original/project | Original ghi số nước self-play PGX và điểm với PGX Go 9x9 v0 theo vòng. Panel native có thể dùng các checkpoint đã lưu. Project đánh giá policy đã fit ở một thời điểm. |
+| Searchless Chess / Go Adversary / Ludii Hyper-Agents | Chơi với đối thủ tương thích ở checkpoint có sẵn. Các nhánh fit offline hoặc chỉ đánh giá có điểm đối đầu riêng, còn trục huấn luyện online để trống. |
+| Polygames original | Xuất điểm C++/JNI với checkpoint scratch của paper. Log tổng hợp hiện thiếu số nước huấn luyện thật tại checkpoint. |
+| GRUSM-ESP Atari original / Dragonchess project | Atari dùng episodic return một người chơi. Project chưa có trọng tài Dragonchess ba tầng. |
+
+`environment_steps` đếm nước đã thực hiện trong môi trường huấn luyện của phase,
+gồm các lượt self-play thực. `evaluation_steps` và `evaluation_candidate_moves`
+đếm nước đánh giá sau mở ván. Điểm bằng `(thắng + 0.5 × hòa) / số ván hoàn tất`.
+Nếu một ván trong lịch bị cap, lỗi hoặc đi sai luật, điểm chính của lịch để
+trống. `completed_score` vẫn cho biết điểm trên các ván đã hoàn tất. Khi runtime
+tác giả chỉ trả tỷ lệ tổng hợp, series riêng giữ điểm theo giao thức tác giả và
+ghi rõ phần trạng thái hoặc số nước từng ván còn thiếu.
+
+Để vẽ đường cong, dùng `environment_steps` và `score`, nhóm theo `series` và
+`opponent`. `nAUC_actions` được tính bằng hình thang trên khoảng action đã đo.
+Khi so giữa mô hình hoặc seed, dùng cùng game, biến thể, đối thủ và giao thức,
+rồi tích phân trên phần giao của các khoảng action. `normalized_auc` hỗ trợ
+`start` và `stop` để nội suy ở hai đầu khoảng chung. Các điểm đơn, checkpoint
+thiếu action và khoảng có lịch đấu chưa hoàn tất cho nAUC trống.

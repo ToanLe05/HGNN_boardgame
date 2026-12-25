@@ -7,6 +7,8 @@ param(
         'Polygames', 'AlphaViT', 'GNN_Hex', 'Go_Adversary', 'KLENT'
     ),
     [string]$LudiiEvalGame = '',
+    [switch]$WinScore,
+    [ValidateRange(2, 100000)][int]$ScoreGames,
     [switch]$Check
 )
 
@@ -16,6 +18,9 @@ param(
 
     $root = $PSScriptRoot
     $paper = 'Baseline_Model/Paper_Architectures'
+    if ($ScoreGames -and (-not $WinScore -or ($ScoreGames % 2))) {
+        throw '-ScoreGames requires -WinScore and an even number of games.'
+    }
     if ($Models.Count -ne @($Models | Select-Object -Unique).Count) {
         throw 'Choose each model once per suite run.'
     }
@@ -94,6 +99,10 @@ param(
         $manifest = Join-Path $out 'run.json'
         $runner = "$paper/$Model/run_$($Mode).py"
         $cli = @($Verb, '--preset', 'paper', '--stage', $Stage, '--seed', "$seed", '--device', $Device) + $Options
+        if ($WinScore -and $Verb -eq 'run') {
+            $cli += '--win-score'
+            if ($ScoreGames) { $cli += @('--score-games', "$ScoreGames") }
+        }
         Write-Host "[RUN] $name"
 
         try {

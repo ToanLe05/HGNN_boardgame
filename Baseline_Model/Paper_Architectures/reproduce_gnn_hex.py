@@ -9,6 +9,7 @@ import shutil
 
 from .reproduction_cli import PrerequisiteError, UnsupportedRules, digest, prepare_archive, write_json
 from .reproduction_registry import RAINBOW_REVISION
+from .reproduction_scores import Player, milestones
 
 RAINBOW_ARCHIVE = "6b5bc97e942f326247849a553124b69f690a94b4cec39c55810359a4320bdc66"
 ARMS = {
@@ -91,7 +92,7 @@ def require_graph_runtime(run, source):
         raise PrerequisiteError("The official GraphDQN requires graph-tool with matching PyG native extensions") from error
 
 
-def graph_model_overlay(run, source, rainbow=None, *, evaluation=False):
+def graph_model_overlay(run, source, rainbow=None, *, evaluation=False, score_checkpoints=False):
     """Preserve the author's graph reductions and gradient diagnostics on this runtime."""
     overlay = run.output / "runtime-source"
     shutil.copytree(source / "graph_game", overlay / "graph_game", ignore=shutil.ignore_patterns("__pycache__"))
@@ -132,6 +133,26 @@ def graph_model_overlay(run, source, rainbow=None, *, evaluation=False):
         updates["train.py"] = (
             ("(game_frame + args.parallel_envs) * args.frame_skip", "game_frame + args.parallel_envs"),
         )
+        if score_checkpoints:
+            start = """    from pathlib import Path as ScorePath
+    from Baseline_Model.Paper_Architectures.reproduction_scores import milestones
+    score_folder = ScorePath("win_score_checkpoints")
+    score_folder.mkdir(exist_ok=True)
+    score_iterations = milestones(args.training_frames // args.parallel_envs + 1)
+
+    def save_score_checkpoint(steps):
+        torch.save({"args": args, "state_dict": rainbow.q_policy.state_dict()},
+                   score_folder / ("actions_%012d.pt" % steps))
+
+    save_score_checkpoint(0)
+"""
+            step = """            score_iteration = game_frame // args.parallel_envs + 1
+            if score_iteration in score_iterations:
+                save_score_checkpoint(game_frame + args.parallel_envs)
+
+"""
+            updates["train.py"] += (("    # main training loop:\n", start + "    # main training loop:\n"),
+                                    ("            bar.text = ", step + "            bar.text = "))
     differences = []
     for relative, edits in updates.items():
         upstream = rainbow if relative in ("common/rainbow.py", "train.py") else source
@@ -153,9 +174,14 @@ def graph_model_overlay(run, source, rainbow=None, *, evaluation=False):
 
 def gnn_train(run, source, rainbow, arm):
     require_graph_runtime(run, source)
-    overlay = graph_model_overlay(run, source, rainbow)
-    run.difference("Prioritized replay weights use the reward device. The final frame counter counts Hex moves directly.")
     flags = trainer_flags(arm, run.args, run.smoke)
+    scoring = run.scores.enabled and arm in CHECKPOINTS
+    overlay = graph_model_overlay(run, source, rainbow, score_checkpoints=scoring)
+    run.difference("Prioritized replay weights use the reward device. The final frame counter counts Hex moves directly.")
+    board = {"size": flags["hex_size"], "swap": False}
+    panel = run.scores.native_panel("Hex", board) if scoring else None
+    if not scoring:
+        run.scores.note("Rainbow checkpoints require --win-score with a GNN-S/L arm for a fixed-opponent curve.")
     run.data["training_flags"] = flags
     argv = [f"--{key}={value}" for key, value in flags.items()]
     command = [
@@ -186,9 +212,23 @@ def gnn_train(run, source, rainbow, arm):
         command += ["hook.remove()", "assert steps, 'No optimizer steps'", "print('Optimizer steps:',len(steps))"]
     logging = "disabled in smoke" if run.smoke else "offline"
     run.difference(f"W&B logging is {logging}. The Rainbow revision and training flags are recorded.")
-    return run.command("author_graphdqn_train", [run.python, "-B", "-c", "; ".join(command),
-                                                overlay / "train.py", *argv], cwd=run.output,
-                       python_paths=[overlay, source, rainbow])
+    result = run.command("author_graphdqn_train", [run.python, "-B", "-c", "; ".join(command),
+                                                  overlay / "train.py", *argv], cwd=run.output,
+                         python_paths=[overlay, source, rainbow])
+    if panel is not None:
+        checkpoints = sorted((run.output / "win_score_checkpoints").glob("actions_*.pt"))
+        expected_end = (flags["training_frames"] // flags["parallel_envs"] + 1) * flags["parallel_envs"]
+        expected_actions = sorted(i * flags["parallel_envs"] for i in milestones(expected_end // flags["parallel_envs"]))
+        measured_actions = [int(path.stem.split("_")[-1]) for path in checkpoints]
+        if measured_actions != expected_actions:
+            raise RuntimeError("The Rainbow action checkpoint schedule is incomplete")
+        for actions, path in zip(measured_actions, checkpoints, strict=True):
+            _, select = native_selector(path, board["size"])
+            run.scores.native_point(panel, f"rainbow-{arm}", lambda _: Player(select),
+                                    progress=actions, steps=actions, checkpoint=path,
+                                    inference="greedy GraphSAGE Q on common native no-swap Hex",
+                                    training={"referee": "Shannon" if run.mode == "original" else "native Hex"})
+    return result
 
 
 def author_evaluation(args):
@@ -294,44 +334,69 @@ class TensorCheckpoint:
         return value + (advantages - advantages.mean())
 
 
+def native_selector(path, size):
+    import torch
+    from Hex.rules import move_site
+    from .GNN_Hex.adapter import graph_input
+
+    config, parameters = weights_from_checkpoint(path)
+    net = TensorCheckpoint(parameters, config)
+    def choose(board, _history, legal):
+        x, edge_index, map_cells = graph_input(board)
+        with torch.no_grad():
+            predicted = net.values(x, edge_index)
+        if len(predicted) != len(legal) or not torch.isfinite(predicted).all():
+            raise RuntimeError("The Q head does not cover each native legal move")
+        return max(legal, key=lambda move: float(predicted[map_cells[move_site(move, size)]]))
+
+    return config, choose
+
+
 def project_checkpoint(run, rainbow, arm):
     import torch
     from Hex.environment import HexEnvironment
-    from Hex.rules import Board, move_site
-    from .GNN_Hex.adapter import graph_input
+    from Hex.rules import Board
 
     torch.set_num_threads(1)
     path = run.args.checkpoint or (rainbow / CHECKPOINTS[arm])
-    config, parameters = weights_from_checkpoint(path)
-    net = TensorCheckpoint(parameters, config)
     size = run.args.target_size or 9
     if size not in (7, 9, 11, 13):
         raise UnsupportedRules("Choose a native evaluation size among 7/9/11/13")
+    config, choose = native_selector(path, size)
     rng = random.Random(run.args.seed)
     rows = []
+    measured = []
     for i in range(run.args.limit or 2):
         env = HexEnvironment(Board(size=size, swap=False))
         sides = i % 2 == 0
         history = []
+        seat_plies = [0, 0]
         while (end := env.outcome()) is None:
             legal = tuple(env.board.legal_moves)
-            if env.board.turn == sides:
-                x, edge_index, map_cells = graph_input(env.board)
-                with torch.no_grad():
-                    predicted = net.values(x, edge_index)
-                if len(predicted) != len(legal) or not torch.isfinite(predicted).all():
-                    raise RuntimeError("The Q head does not cover each native legal move")
-                legal_values = [float(predicted[map_cells[move_site(m, size)]]) for m in legal]
-                move = legal[max(range(len(legal)), key=legal_values.__getitem__)]
-            else:
-                move = rng.choice(legal)
+            seat = 0 if env.board.turn else 1
+            move = choose(env.board, history, legal) if env.board.turn == sides else rng.choice(legal)
             env.step(move, return_observation=False)
+            seat_plies[seat] += 1
             history.append(move)
         rows.append({"winner": end.result(), "gnn_first": sides, "moves": history, "plies": len(history)})
+        seats = ("GNN", "Random") if sides else ("Random", "GNN")
+        measured.append(dict(first=seats[0], second=seats[1], candidate_seat=1 if sides else 2,
+                             opponent="Random", opening=[], seed=run.args.seed, plies=len(history),
+                             seat_plies=seat_plies, moves=history, status="completed",
+                             winner=None if end.winner is None else seats[0 if end.winner else 1]))
     report = {"checkpoint": str(path), "sha256": digest(path), "release_training_frame": int(
         path.stem.split("_")[-1]) if run.args.checkpoint is None else None,
         "source_board_size": int(config.hex_size), "native_board_size": size, "games": rows}
     write_json(run.output / "native_checkpoint_games.json", report)
+    board = {"size": size, "swap": False}
+    run.scores.from_games(f"hex{size}-checkpoint-probe", "Hex", board, games=measured,
+                          progress=0, steps=None, checkpoint=path,
+                          protocol={"source": "existing native checkpoint probe", "opening": "empty"},
+                          training={"released_checkpoint_frame": report["release_training_frame"]})
+    if run.scores.enabled:
+        panel = run.scores.native_panel("Hex", board)
+        run.scores.native_point(panel, f"hex{size}-released", lambda _: Player(choose),
+                                progress=0, steps=None, checkpoint=path, inference="greedy GraphSAGE Q")
     return report
 
 
@@ -388,6 +453,29 @@ def reproduce(run):
             return json.loads(output.read_text(encoding="utf-8"))
 
         run.difference("Uses the released GNN/FCN pairs for the author's long-range and board-size match functions; the separately named Gao/thesis checkpoints and MoHex tournament are not included.")
-        run.stage("author_shannon_evaluation", evaluate)
+        report = run.stage("author_shannon_evaluation", evaluate)
+        cnn = EVAL_CNN[gnn_arm][0]
+        checkpoint = rainbow / CHECKPOINTS[gnn_arm]
+        for matchup in report["size_transfer"]:
+            wins = sum(matchup[role][gnn_arm] for role in ("gnn_maker", "cnn_maker"))
+            losses = sum(matchup[role][cnn] for role in ("gnn_maker", "cnn_maker"))
+            games = wins + losses
+            if not games:
+                continue
+            score = wins / games
+            result = dict(wins=wins, draws=0, losses=losses, completed=games, scheduled=games,
+                          score=score, completed_score=score, truncated=None)
+            run.scores.record(f"shannon-hex{matchup['size']}", "Hex", {"size": matchup["size"]},
+                              progress=0, steps=None, checkpoint=checkpoint, opponents={cnn: result},
+                              protocol={"source": "author Shannon aggregates", "roles": ["maker", "breaker"],
+                                        "opponent_checkpoint": report["checkpoints"][cnn]})
+        if run.scores.enabled:
+            path = a.checkpoint or (rainbow / CHECKPOINTS[gnn_arm])
+            size = a.target_size or ARMS[gnn_arm][1]
+            _, choose = native_selector(path, size)
+            panel = run.scores.native_panel("Hex", {"size": size, "swap": False})
+            run.scores.native_point(panel, f"hex{size}-author-released", lambda _: Player(choose),
+                                    progress=0, steps=None, checkpoint=path,
+                                    inference="released GraphSAGE Q on common native no-swap Hex")
     else:
         run.stage("graphdqn_training", lambda: gnn_train(run, source, rainbow, arm))

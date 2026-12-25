@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 
 from .reproduction_cli import PrerequisiteError, UnsupportedRules, digest, write_json
+from .reproduction_scores import Player, milestones
 
 
 BOARD_SIZE = 9
@@ -76,6 +77,32 @@ def author_training(run, source):
     )}
     if not math.isfinite(last["train/total_loss"]) or not math.isclose(sum(wdl.values()), 1.0):
         raise RuntimeError("Non-finite training loss or incomplete evaluation")
+    scheduled = 2 if run.smoke else 1024
+    protocol = {"source": "author PGX evaluation", "paired_openings": False,
+                "opponent_sha256": OPPONENT_SHA256,
+                "actions": "one PGX environment step per lane; auto-reset replaces a terminal state in the same step"}
+    saved = []
+    for row in metrics:
+        iteration = int(row["cost/iteration"])
+        weights = checkpoint if row is last else checkpoint.with_name(f"{iteration:04d}.keras")
+        rates = [row[f"eval/vs_baseline_100/{key}_rate"] for key in ("win", "draw", "lose")]
+        wins, draws, losses = [round(rate * scheduled) for rate in rates]
+        if wins + draws + losses != scheduled or any(not 0 <= rate <= 1 for rate in rates):
+            raise RuntimeError("KLENT evaluation rates do not match the fixed PGX schedule")
+        score = (wins + .5 * draws) / scheduled
+        summary = dict(score=score, completed_score=score, wins=wins, draws=draws, losses=losses,
+                       scheduled=scheduled, completed=scheduled, truncated=0, errors=0, illegal_moves=0)
+        run.scores.record("pgx-author", "Go", {"size": BOARD_SIZE, "komi": KOMI},
+                          progress=iteration, steps=int(row["cost/frames/total"]), protocol=protocol,
+                          checkpoint=weights if weights.is_file() else None,
+                          opponents={"PGX Go 9x9 v0": summary}, flush=False,
+                          training={"samples_used": int(row["cost/frames/used"])})
+        if weights.is_file():
+            saved.append((iteration, int(row["cost/frames/total"]), weights))
+    if run.scores.enabled:
+        for index in sorted(milestones(len(saved) - 1)):
+            iteration, actions, weights = saved[index]
+            native_selfplay(run, score_checkpoint=weights, score_actions=actions, score_progress=iteration)
     return {
         "checkpoint": str(checkpoint), "sha256": digest(checkpoint),
         "iterations": last["cost/iteration"], "frames": last["cost/frames/total"],
@@ -84,8 +111,8 @@ def author_training(run, source):
     }
 
 
-def native_selfplay(run):
-    checkpoint = run.args.checkpoint
+def native_selfplay(run, *, score_checkpoint=None, score_actions=None, score_progress=0):
+    checkpoint = score_checkpoint or run.args.checkpoint
     if checkpoint is None or not checkpoint.is_file():
         raise PrerequisiteError("Pass the trained KLENT final.keras as --checkpoint")
     os.environ["KERAS_BACKEND"] = "jax"
@@ -119,10 +146,48 @@ def native_selfplay(run):
         row, col = divmod(parse_point(move, BOARD_SIZE), BOARD_SIZE)
         return (BOARD_SIZE - 1 - row) * BOARD_SIZE + col
 
-    run.data.update(native_referee="GoEnvironment, Tromp–Taylor/positional superko",
-                    checkpoint={"path": str(checkpoint), "sha256": digest(checkpoint)},
-                    model_parameters=model.count_params())
-    run.difference("The PGX encoder reads the eight native board snapshots with the PGX row order. Native legality and two-pass area scoring replace PGX's step, legality and 162-step termination.")
+    if score_checkpoint is None:
+        run.data.update(native_referee="GoEnvironment, Tromp–Taylor/positional superko",
+                        checkpoint={"path": str(checkpoint), "sha256": digest(checkpoint)},
+                        model_parameters=model.count_params())
+        run.difference("The PGX encoder reads the eight native board snapshots with the PGX row order. Native legality and two-pass area scoring replace PGX's step, legality and 162-step termination.")
+    def select(board, legal, history, rng):
+        values = np.asarray(policy(history, np.int32(not board.turn)), dtype=np.float64)
+        if values.shape != (BOARD_SIZE**2 + 1,) or not np.isfinite(values).all():
+            raise RuntimeError("Invalid KLENT action scores")
+        legal_values = values[[action_index(move) for move in legal]]
+        probs = np.exp(legal_values - legal_values.max())
+        return legal[rng.choice(len(legal), p=probs / probs.sum())]
+
+    def update_history(history, board):
+        history[1:] = history[:-1].copy()
+        points = np.asarray(board.points, dtype=np.int32).reshape(BOARD_SIZE, BOARD_SIZE)
+        history[0] = points[::-1].reshape(-1)
+
+    def factory(seed):
+        rng = np.random.default_rng(seed)
+        position = GoEnvironment(Board(size=BOARD_SIZE, komi=KOMI))
+        history = np.full((8, BOARD_SIZE**2), 2, dtype=np.int32)
+        applied = 0
+
+        def choose(board, moves, legal):
+            nonlocal applied
+            for move in moves[applied:]:
+                position.step(move, return_observation=False)
+                update_history(history, position.board)
+                applied += 1
+            return select(board, legal, history, rng)
+
+        return Player(choose)
+
+    if run.scores.enabled:
+        panel = run.scores.native_panel("Go", {"size": BOARD_SIZE, "komi": KOMI})
+        run.scores.native_point(panel, "pgx-trained-native-panel" if score_checkpoint else "native-fitted-policy",
+                                factory, progress=score_progress, steps=score_actions, checkpoint=checkpoint,
+                                inference="KLENT softmax on native legal moves")
+    if score_checkpoint is not None:
+        return
+    run.scores.note("The native runner loads a fitted KLENT policy and performs no additional training.")
     report = {"games": [], "max_plies": 600, "komi": KOMI, "size": BOARD_SIZE}
     for seed in range(run.args.seed, run.args.seed + (run.args.limit or 2)):
         env = GoEnvironment(Board(size=BOARD_SIZE, komi=KOMI))
@@ -132,17 +197,10 @@ def native_selfplay(run):
         result = None
         for _ in range(report["max_plies"]):
             legal = list(env.board.legal_moves)
-            values = np.asarray(policy(history, np.int32(not env.board.turn)), dtype=np.float64)
-            if values.shape != (BOARD_SIZE**2 + 1,) or not np.isfinite(values).all():
-                raise RuntimeError("Invalid KLENT action scores")
-            legal_values = values[[action_index(move) for move in legal]]
-            probs = np.exp(legal_values - legal_values.max())
-            move = legal[rng.choice(len(legal), p=probs / probs.sum())]
+            move = select(env.board, legal, history, rng)
             _, result = env.step(move, return_observation=False)
             moves.append(move)
-            history[1:] = history[:-1].copy()
-            points = np.asarray(env.board.points, dtype=np.int32).reshape(BOARD_SIZE, BOARD_SIZE)
-            history[0] = points[::-1].reshape(-1)
+            update_history(history, env.board)
             if result is not None:
                 break
 

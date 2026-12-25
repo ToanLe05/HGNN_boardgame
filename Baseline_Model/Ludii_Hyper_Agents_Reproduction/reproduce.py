@@ -103,10 +103,18 @@ def _compile(root, author, java, javac, compiler_jar):
     custom = generated / "EvalDataUtility.java"
     custom.write_text(sink.replace("// UPSTREAM_LISTS", "\n".join(rosters)), encoding="utf-8")
     src = author / JAVA_ROOT
+    source_file = src / "experiments/EvalAgentGameSet.java"
+    text = source_file.read_text(encoding="utf-8")
+    declaration = "final int numPlayers = game.players().count();"
+    if text.count(declaration) != 1:
+        raise RuntimeError("Unexpected Ludii evaluation player-count declaration")
+    instrumented = generated / source_file.name
+    instrumented.write_text(text.replace(declaration, declaration +
+        "\n        experiments.utils.EvalDataUtility.recordPlayerCount(gameName, numPlayers);"), encoding="utf-8")
     sources = list((src / "agents").rglob("*.java"))
-    sources += [src / item for item in ("experiments/EvalHyperAgents.java", "experiments/EvalAgentGameSet.java",
+    sources += [src / item for item in ("experiments/EvalHyperAgents.java",
                                         "experiments/utils/EvalResults.java", "utils/HyperAgentFactory.java")]
-    sources += [custom, FOLDER / "CsvEvaluation.java"]
+    sources += [custom, instrumented, FOLDER / "CsvEvaluation.java"]
     libraries = sorted((author / "Agents/lib").glob("*.jar"))
     libpath = os.pathsep.join(map(str, libraries))
     compiler = [java, "-jar", Path(compiler_jar).resolve(), "-21"] if compiler_jar else [javac, "--release", "21"]
@@ -143,7 +151,7 @@ def evaluate(root, *, output, java="java", javac="javac", compiler_jar=None, gam
     if (output / "games.csv").is_file():
         with (output / "games.csv").open(encoding="utf-8", newline="") as file:
             fields = ("game", "agent", "iteration", "score", "plies", "end_type",
-                      "heuristic", "selected_agent", "ensemble_size")
+                      "heuristic", "selected_agent", "ensemble_size", "players")
             outcomes = list(csv.DictReader(file, fieldnames=fields))
     with (output / "groups.csv").open(encoding="utf-8", newline="") as file:
         fields = ("game", "agent", "game_index", "agent_index", "status", "games", "mean")

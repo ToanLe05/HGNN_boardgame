@@ -11,6 +11,7 @@ from types import ModuleType
 
 from .reproduction_cli import PrerequisiteError, UnsupportedRules, digest, execute_in, write_json
 from .reproduction_registry import ALPHA_GAMES
+from .reproduction_scores import Player, milestones, preserve_python_rng
 
 
 class NativeOthello:
@@ -203,13 +204,15 @@ def run_training(run, src, working, cases, *, native):
 
         def evaluate(game, sims):
             wins = Counter()
-            moves = []
+            moves, games = [], []
             for seat in (1, -1):
                 board = game_factory(game)
                 played = 0
+                seat_plies = [0, 0]
                 params.opening = params.opening_test
                 while not board.Check_game_end():
                     played += 1
+                    seat_plies[0 if board.current_player == 1 else 1] += 1
                     if board.current_player == seat:
                         search = author.A_MCTS(game=board, net=wrapper, game_name=game, params=params)
                         search.num_moves = played
@@ -217,18 +220,111 @@ def run_training(run, src, working, cases, *, native):
                     else:
                         decision = classical(game, board, sims).Run()
                     board.Play_action(decision)
-                wins[{seat: "win", -seat: "loss", 0: "draw"}[board.Get_winner()]] += 1
+                winner = board.Get_winner()
+                wins[{seat: "win", -seat: "loss", 0: "draw"}[winner]] += 1
                 moves.append(played)
-            return {"games": 2, "outcomes": dict(wins), "plies": moves, "opponent_simulations": sims}
+                opponent = f"Author classical MCTS ({sims})"
+                order = ("AlphaViT", opponent) if seat == 1 else (opponent, "AlphaViT")
+                games.append(dict(first=order[0], second=order[1], candidate_seat=1 if seat == 1 else 2,
+                                  opponent=opponent, seed=run.args.seed, opening=[], plies=played, seat_plies=seat_plies,
+                                  status="completed", winner=None if not winner else order[0 if winner == 1 else 1]))
+            return {"games": 2, "outcomes": dict(wins), "plies": moves, "opponent_simulations": sims, "matches": games}
+
+        def fixed_factory(game):
+            size = params.board_x[game]
+
+            def create(seed):
+                random.seed(seed)
+                np.random.seed(seed % 2**32)
+                position = game_factory(game)
+                applied = 0
+
+                def encode_move(xy):
+                    x, y = map(int, xy)
+                    return "pass" if y == size else str(x * size + y)
+
+                def choose(board, history, legal):
+                    nonlocal applied
+                    if native:
+                        position.board = board.copy()
+                    else:
+                        for name in history[applied:]:
+                            decision = (size - 1, size) if name == "pass" else divmod(int(name), size)
+                            valid = {tuple(map(int, xy)) for xy in position.Get_valid_moves()}
+                            if decision not in valid:
+                                raise ValueError("Native history is illegal for the author rules")
+                            position.Play_action(decision)
+                            applied += 1
+                    if {encode_move(xy) for xy in position.Get_valid_moves()} != set(legal):
+                        raise ValueError("The checkpoint's Othello rules disagree with the fixed-panel position")
+                    search = author.A_MCTS(game=position, net=wrapper, game_name=game, params=params)
+                    search.num_moves = len(history) + 1
+                    return encode_move(search.Run())
+
+                return Player(choose)
+
+            return create
 
         results = []
         for stage_index, games in enumerate(cases):
             params.games = games
             prefix = f"schedule_{stage_index + 1}"
+            phase_steps = dict.fromkeys(games, 0)
+            teacher_steps = dict.fromkeys(games, 0)
+            panels = {}
+            if run.scores.enabled:
+                for game in games:
+                    if game in ("Othello", "Othello66"):
+                        panels[game] = run.scores.native_panel("Othello", {"size": params.board_x[game]})
+                    else:
+                        run.scores.note(f"{game} uses the author classical MCTS comparator.")
+
+            def training_counts(game):
+                return {"bootstrap_moves": teacher_steps[game],
+                        "selfplay_moves": phase_steps[game] - teacher_steps[game],
+                        "all_games_environment_steps": sum(phase_steps.values())}
+
+            def record_classical(results, progress, weights):
+                for game, result in results.items():
+                    board = {"rows": params.board_x[game], "columns": params.board_y[game],
+                             "connect": params.connect[game]}
+                    run.scores.from_games(f"{prefix}/{game}/author-mcts", game, board, games=result["matches"],
+                                         progress=progress, steps=phase_steps[game], checkpoint=weights,
+                                         protocol={"source": "runner classical MCTS",
+                                                   "rules": "project" if native else "author",
+                                                   "simulations": result["opponent_simulations"]},
+                                         training=training_counts(game))
+
+            def record_fixed(progress, weights):
+                if not panels:
+                    return
+                np_state = np.random.get_state()
+                training = wrapper.net.training
+                opening = params.opening
+                try:
+                    with preserve_python_rng():
+                        params.opening = params.opening_test
+                        for game, panel in panels.items():
+                            run.scores.native_point(panel, f"{prefix}/{game}/fixed", fixed_factory(game),
+                                                    progress=progress, steps=phase_steps[game], checkpoint=weights,
+                                                    training=training_counts(game),
+                                                    inference="AlphaViT neural MCTS with native legal-action checks")
+                finally:
+                    params.opening = opening
+                    wrapper.net.train(training)
+                    np.random.set_state(np_state)
+
+            initial_weights = run.output / "weights" / f"{prefix}_initial.pt"
+            if stage_index or run.args.checkpoint or panels:
+                atomic_torch_save(wrapper.net.state_dict(), initial_weights)
             if stage_index or run.args.checkpoint:
-                run.stage(prefix + "_zero_shot", lambda: {
+                result = run.stage(prefix + "_zero_shot", lambda: {
                     game: evaluate(game, 2 if run.smoke else 100) for game in games
                 })
+                record_classical(result, 0, initial_weights)
+            if panels and len(games) == 1:
+                wrapper.net.game_token = params.game_token[games[0]]
+            record_fixed(0, initial_weights)
             queues = {g: tuple(author.RingBuffer(params.input_size) for _ in range(3)) for g in games}
             warm_sims = 2 if run.smoke else 100
 
@@ -244,7 +340,9 @@ def run_training(run, src, working, cases, *, native):
                     report[game] = {"games": games_played, "positions": original, "augmented": n,
                                     "queue_entries": len(queues[game][0].Get_buffer_start_end()), "mcts": warm_sims}
                 return report
-            run.stage(prefix + "_bootstrap", bootstrap)
+            boot = run.stage(prefix + "_bootstrap", bootstrap)
+            for game in games:
+                phase_steps[game] = teacher_steps[game] = boot[game]["positions"]
             # Training is performed by the upstream wrapper. For the
             # single-task schedule explicitly initialize the game token.
             wrapper.device = run.args.device
@@ -261,6 +359,7 @@ def run_training(run, src, working, cases, *, native):
                         ids, boards, policies, values = trainer.self_play(wrapper.device, schedule)
                         for game in games:
                             chosen = [i for i, name in enumerate(ids) if name == game]
+                            phase_steps[game] += len(chosen)
                             add(queues, game, [boards[i] for i in chosen],
                                 [policies[i] for i in chosen], np.asarray(values)[chosen])
                     original_loader = torch.utils.data.DataLoader
@@ -287,18 +386,26 @@ def run_training(run, src, working, cases, *, native):
                             {g: queues[g][2] for g in games}, games,
                         )
                     losses.append({"iteration": iteration, "policy_loss": wrapper.lo_pi,
-                                   "value_loss": wrapper.lo_v, "total_loss": wrapper.total_loss})
-                    if iteration in params.savepoint_intervals or iteration == iterations:
-                        atomic_torch_save(wrapper.net.state_dict(), run.output / "weights" / (
-                            f"{prefix}_{iteration:04d}.pt"))
-                    if not run.smoke and iteration % params.checkpoint_interval == 0:
+                                   "value_loss": wrapper.lo_v, "total_loss": wrapper.total_loss,
+                                   "training_environment_steps": dict(phase_steps)})
+                    fixed_point = bool(panels) and iteration in milestones(iterations)
+                    paper_point = not run.smoke and iteration % params.checkpoint_interval == 0
+                    weights = run.output / "weights" / f"{prefix}_{iteration:04d}.pt"
+                    if iteration in params.savepoint_intervals or iteration == iterations or fixed_point or paper_point:
+                        atomic_torch_save(wrapper.net.state_dict(), weights)
+                    if paper_point:
                         losses[-1]["paired_mcts100"] = {game: evaluate(game, 100) for game in games}
+                        if iteration != iterations:
+                            record_classical(losses[-1]["paired_mcts100"], iteration, weights)
+                    if fixed_point:
+                        record_fixed(iteration, weights)
                     write_json(run.output / f"{prefix}_learning.json", losses)
                 return {"updates": len(losses), "last_loss": losses[-1], "architecture_layers": params.num_layers}
             run.stage(prefix + "_self_play_augmented_adamw", fit)
             measured = run.stage(prefix + "_paired_evaluation", lambda: {
                 game: evaluate(game, 2 if run.smoke else 100) for game in games
             })
+            record_classical(measured, iterations, run.output / "weights" / f"{prefix}_{iterations:04d}.pt")
             results.append(measured)
         final_hash = state_hash(wrapper.net.state_dict())
         if final_hash == fitted_hash:

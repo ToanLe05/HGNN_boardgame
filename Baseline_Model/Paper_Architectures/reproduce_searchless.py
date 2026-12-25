@@ -12,6 +12,7 @@ import io
 import sys
 
 from .reproduction_cli import PrerequisiteError, UnsupportedRules, digest, download, execute_in, extract_once, write_json
+from .reproduction_scores import Player
 
 GCS = "https://storage.googleapis.com/searchless_chess"
 ARCHITECTURE = {"9M": (8, 256), "136M": (8, 1024), "270M": (16, 1024)}
@@ -353,3 +354,16 @@ def reproduce(run):
                 run.stage("puzzle_accuracy", lambda: puzzles(run, size, params=params))
             else:
                 run.stage("tournament", lambda: tournament(run, size, params=params))
+
+    run.scores.note("ChessBench fits on offline samples. Puzzle plies and optimizer steps are not online training moves.")
+    if run.scores.enabled:
+        panel = run.scores.native_panel("Chess", {})
+        with imports(source, inference=True, record=run.difference):
+            checkpoint = checkpoint_for(run, size) if params is None else None
+            engine = load_engine(run, size, checkpoint=checkpoint, params=params)
+            run.scores.native_point(panel, f"Chess-{size}",
+                                    lambda _: Player(lambda board, _history, _legal: engine.play(
+                                        board=board.copy(stack=True)).uci()),
+                                    progress=0, steps=None,
+                                    checkpoint=checkpoint or run.data["stages"]["chessbench_fit"]["detail"]["checkpoint"],
+                                    inference="Searchless action-value engine on python-chess")

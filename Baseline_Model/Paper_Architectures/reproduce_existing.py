@@ -2,9 +2,25 @@
 
 from pathlib import Path
 import json
+import random
 import shutil
 
 from .reproduction_cli import PrerequisiteError, digest, write_json
+from .reproduction_scores import milestones
+
+
+def dragon_score_rows(games, candidate="Dragonfish evolved"):
+    rows = []
+    for game in games:
+        first, second = game["players"]
+        if candidate not in (first, second):
+            continue
+        result = game["result"]
+        rows.append(dict(game, first=first, second=second,
+                         candidate_seat=1 if first == candidate else 2,
+                         opponent=second if first == candidate else first,
+                         winner={"1-0": first, "0-1": second}.get(result)))
+    return rows
 
 
 def dragonfish(run):
@@ -37,16 +53,58 @@ def dragonfish(run):
         run.stage("historical_rules", lambda: {"source": author.SOURCE,
                                               "agents": list(author.PARTICIPANTS)})
         return
+    candidate = "Dragonfish evolved"
+    chosen = args.score_opponent or ["Random", "Jackman", "Gygax"]
+    if run.scores.enabled and set(chosen) - {"Random", "Jackman", "Gygax"}:
+        raise PrerequisiteError("The author Dragonchess fixed panel offers Random, Jackman and Gygax")
+    checkpoints = milestones(cfg["iterations"])
+
+    def measure(adapter, search, generation, moves, vector):
+        if generation not in checkpoints:
+            return
+        game_count = args.score_games or (2 if run.smoke else 100)
+        cap = args.score_max_plies or cfg["max_plies"]
+        games = []
+        openings = {}
+        weights = run.output / f"dragonfish_gen_{generation:04d}.json"
+        write_json(weights, {"schema": "dragonfish_cmaes_v1", "source": author.SOURCE, "settings": cfg,
+                             "generations": generation, "vector": vector, "training_environment_steps": moves})
+        for pair in range(game_count // 2):
+            seed = args.seed + 1_000_003 + pair
+            board = adapter.board()
+            rng = random.Random(seed)
+            opening = []
+            for _ in range(2):
+                move = rng.choice(sorted(adapter.legal_names(board)))
+                adapter.push(board, move)
+                opening.append(move)
+            openings[str(seed)] = opening
+            for opponent in chosen:
+                for names, vectors in (((candidate, opponent), (vector, None)),
+                                       ((opponent, candidate), (None, vector))):
+                    games.append(author.match(adapter, names, vectors, search | {"max_plies": cap},
+                                              seed, seconds=cfg["seconds"], opening=opening))
+        protocol = {"source": "paired author Dragonchess", "opening": openings, "max_plies": cap,
+                    "depth": cfg["depth"], "seconds": cfg["seconds"], "objective": cfg["objective"]}
+        run.scores.from_games("dragonfish-fixed", "Dragonchess", cfg["board"], games=dragon_score_rows(games),
+                              progress=generation, steps=moves, checkpoint=weights, protocol=protocol)
+
     if args.stage == "swiss":
         if not args.checkpoint or not args.checkpoint.is_file():
             raise PrerequisiteError("Supply a fitted dragonfish.json via --checkpoint")
         checkpoint = args.checkpoint
     else:
         destination = run.output / "fit"
-        run.stage("heuristic_transfer_and_cma_es", lambda: author.fit(destination, settings=cfg, smoke=run.smoke))
+        run.stage("heuristic_transfer_and_cma_es", lambda: author.fit(
+            destination, settings=cfg, smoke=run.smoke, observe=measure if run.scores.enabled else None))
         checkpoint = destination / "dragonfish.json"
     if args.stage in ("all", "swiss"):
-        run.stage("swiss_tournament", lambda: author.swiss(checkpoint, run.output / "swiss", overrides=cfg))
+        result = run.stage("swiss_tournament", lambda: author.swiss(checkpoint, run.output / "swiss", overrides=cfg))
+        data = json.loads(checkpoint.read_text(encoding="utf-8"))
+        run.scores.from_games("dragonfish-swiss", "Dragonchess", cfg["board"],
+                              games=dragon_score_rows(result["games"]), progress=int(data["generations"]),
+                              steps=data.get("training_environment_steps"), checkpoint=checkpoint,
+                              protocol={"source": "existing Swiss pairing", "objective": cfg["objective"]})
         run.data["tournament_path"] = "swiss"
 
 
@@ -84,6 +142,7 @@ def hyper_original(run):
     run.difference("The harness uses the provided CSV result sink adapter in place of MySQL.")
     if a.command == "prepare":
         return
+    run.scores.note("The author RF fit uses the paper datasets, without online training moves.")
     if run.smoke:
         run.difference("Three trees, two games for the selected agent and a reduced turn limit.")
     if a.stage in ("all", "fit"):
@@ -96,11 +155,30 @@ def hyper_original(run):
             raise PrerequisiteError("Supply --checkpoint pointing to a completed original fit")
         game = a.game if not a.game or a.game.endswith(".lud") else a.game + ".lud"
         group = (game,) if game else ("Agon.lud",) if run.smoke else ()
-        run.stage("author_evaluation", lambda: author.evaluate(
+        report = run.stage("author_evaluation", lambda: author.evaluate(
             directory, output=run.output / "evaluation", java=run.java, javac=a.javac,
             compiler_jar=a.ecj, games=group, agents=(a.case or "Portfolio",) if run.smoke else (),
             playouts=(a.limit or 2) if run.smoke else 50, turn_limit=160 if run.smoke else 1000,
         ))
+        results = {}
+        for row in report["games"]:
+            if row["players"] != "2":
+                continue
+            agent, game = row["agent"], row["game"]
+            score = float(row["score"])
+            if score not in (0.0, 0.5, 1.0):
+                raise ValueError("Unexpected two-player Ludii score")
+            results.setdefault((game, agent), []).append(dict(
+                first=agent, second="Author Ludii UCT", candidate_seat=1, opponent="Author Ludii UCT",
+                seed=int(row["iteration"]), opening=[], status="completed" if row["end_type"] == "NaturalEnd"
+                else "truncated", winner={0.0: "Author Ludii UCT", 1.0: agent}.get(score),
+                plies=int(float(row["plies"])), end_type=row["end_type"], heuristic=row["heuristic"]))
+        for (game, agent), rows in results.items():
+            run.scores.from_games(f"{game}/{agent}", game, {}, games=rows, progress=0, steps=None,
+                                  checkpoint=directory, protocol={"source": "author Ludii evaluation",
+                                                                  "seats": "candidate plays player 1"})
+        if run.scores.enabled:
+            run.scores.note("The author Java experiment uses its own UCT opponent. Extra roster matches use the native runner.")
 
 
 def hyper_project(run):
@@ -125,6 +203,7 @@ def hyper_project(run):
     run.stage("paired_training_data", lambda: {"eligible_tracks": list(tracks), "held_out": track})
     if a.command == "prepare":
         return
+    run.scores.note("The RF fit uses archived bouts as features and labels, without online training moves.")
     model = a.checkpoint or run.output / "forests"
     heuristic_pairs = 0 if run.smoke else 1
     if run.smoke:
@@ -140,6 +219,7 @@ def hyper_project(run):
         run.stage("native_paired_evaluation", lambda: native.evaluate(
             model, track, output=run.output / "evaluation", pairs=(a.limit or 1) if run.smoke else 25,
             seed=a.seed, budget={"seconds": 0.04, "iterations": 2} if run.smoke else {"seconds": 1.0},
+            win_scores=run.scores,
         ))
 
 

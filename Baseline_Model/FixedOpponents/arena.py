@@ -65,6 +65,7 @@ def play(game, config, first, second, opening, seed, *, opponent_factory=build_o
     env = make_environment(game, config.get("board", {}))
     start = time.perf_counter()
     used = [0.0, 0.0]
+    seat_plies = [0, 0]
     history = list(opening)
     direct_go_validation = game == "Go" and first["adapter"] == second["adapter"] == "gtp"
     record = dict(first=first["id"], second=second["id"], seed=seed, opening=opening,
@@ -100,6 +101,7 @@ def play(game, config, first, second, opening, seed, *, opponent_factory=build_o
                     record.update(status="illegal_move", attempted_move=move, fault_seat=seat + 1)
                     break
                 history.append(move)
+                seat_plies[seat] += 1
                 if outcome is not None:
                     winner = None if outcome.winner is None else (first if outcome.winner else second)["id"]
                     termination = getattr(outcome, "termination", "normal")
@@ -110,7 +112,7 @@ def play(game, config, first, second, opening, seed, *, opponent_factory=build_o
                 record["status"] = "truncated"
     except Exception as exc:
         record.update(status="error", fault_seat=seat + 1, error_type=type(exc).__name__, error=str(exc))
-    record.update(plies=len(history), seconds=round(time.perf_counter() - start, 4),
+    record.update(plies=len(history), seat_plies=seat_plies, seconds=round(time.perf_counter() - start, 4),
                   select_seconds=[round(seconds, 4) for seconds in used])
     return record
 

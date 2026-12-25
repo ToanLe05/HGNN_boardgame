@@ -4,8 +4,10 @@ from dataclasses import replace
 from pathlib import Path
 import json
 import random
+import re
 
 from .reproduction_cli import PrerequisiteError, UnsupportedRules, digest, download, write_json
+from .reproduction_scores import Player
 
 
 class NativeHex:
@@ -103,8 +105,27 @@ def original_probe(run, jar, sizes):
             "move_channels": list(map(int, b.moveTensorSourceChannels(a)))}
 
 
+def author_evaluation_summary(log, games):
+    records = re.findall(r"^@@@eval: win: ([0-9.]+), tie: ([0-9.]+), loss: ([0-9.]+), avg: [0-9.]+$",
+                         Path(log).read_text(encoding="utf-8", errors="replace"), re.MULTILINE)
+    if len(records) != 1:
+        raise ValueError(f"Expected one Polygames match summary in {log}")
+    percentages = [float(value) for value in records[0]]
+    wins, draws, losses = [round(value * games / 100) for value in percentages]
+    if (wins + draws + losses != games
+            or any(abs(count * 100 / games - value) > .0051
+                   for count, value in zip((wins, draws, losses), percentages, strict=True))):
+        raise ValueError(f"Polygames percentages do not match the requested game count in {log}")
+    score = (wins + .5 * draws) / games
+    return dict(wins=wins, draws=draws, losses=losses, scheduled=games, completed=games,
+                score=score, completed_score=score, truncated=None)
+
+
 def original(run, sizes):
     from Baseline_Model.Polygames_Transfer_Reproduction import reproduce as author
+
+    if run.scores is not None:
+        run.scores.note("The author C++/JNI run exposes wall-clock budgets and saved models; it has no measured action-indexed fixed-opponent data in this wrapper.")
 
     args = run.args
     if args.stage not in ("all", "probe", "build"):
@@ -139,11 +160,28 @@ def original(run, sizes):
         a, b = options
         defaults = author.smoke_budget(device=args.device) if run.smoke else author.Budget()
         budget = replace(defaults, seed=args.seed)
-        run.stage("polygames_original_transfer", lambda: author.transfer_experiment(
+        report = run.stage("polygames_original_transfer", lambda: author.transfer_experiment(
             folder, a, b, run.output / "experiment", budget=budget, python=run.python,
             java=run.java, javac=args.javac, compiler_jar=args.ecj,
             run_40h_control=not run.smoke, auto_tune_fine=args.case != "fixed-width",
         ))
+        artifacts = report["outcomes"]
+        protocol = {"source": "author pypolygames eval aggregates", "rollouts": budget.evaluation_rollouts,
+                    "board": report["target"], "per_game_status_available": False,
+                    "opponent_checkpoint": artifacts["target_scratch"]}
+        for progress, (artifact, evaluation) in enumerate((("zero_shot", "zero_eval"), ("fine_tuned", "fine_eval"))):
+            result = author_evaluation_summary(artifacts[evaluation], budget.evaluation_games)
+            run.scores.record("author-vs-scratch", b.name, report["target"], progress=progress,
+                              steps=0 if progress == 0 else None, checkpoint=artifacts[artifact],
+                              protocol=protocol, opponents={"Trained scratch": result})
+        if "fine_double_eval" in artifacts:
+            result = author_evaluation_summary(artifacts["fine_double_eval"], budget.evaluation_games)
+            run.scores.record("author-vs-double-budget", b.name, report["target"], progress=1,
+                              steps=None, checkpoint=artifacts["fine_tuned"],
+                              protocol={**protocol, "opponent_checkpoint": artifacts["target_double_budget"]},
+                              opponents={"Double-budget scratch": result})
+        if run.scores.enabled:
+            run.scores.note("The author C++ comparison uses its frozen scratch checkpoints. The named roster is available in project mode.")
 
 
 def project(run, sizes):
@@ -183,13 +221,65 @@ def project(run, sizes):
 
     def train(actor, name, seed):
         meters = Meter(budget, phase=name)
+        checkpoint = run.output / f"{name}.pt"
+        if run.scores.enabled:
+            board = {"size": actor.env.size, "swap": True}
+            panel = run.scores.native_panel("Hex", board)
+            last_moves = -1
+
+            def factory(game_seed):
+                position = actor.env.start()
+                rng = random.Random(game_seed)
+                evaluation_meter = Meter(phase="fixed_evaluation")
+
+                def choose(_board, history, legal):
+                    for move in history[position.steps:]:
+                        position.raw_moves()
+                        position.apply(position._actions[move])
+
+                    position.raw_moves()
+                    if set(position._actions) != set(legal):
+                        raise ValueError("Fixed-panel Hex moves diverged from the Polygames feature shadow")
+
+                    def predictor(state, moves):
+                        logits, value = actor.predict(state, moves, evaluation_meter)
+                        return logits.softmax(0).tolist(), value
+
+                    moves, visits = search(position, rng, evaluation_meter, settings.baseline_rollouts,
+                                           settings.max_moves, predictor)
+                    chosen = moves[max(range(len(moves)), key=visits.__getitem__)]
+                    return next(key for key in legal if position._actions[key].equals(chosen))
+
+                return Player(choose)
+
+            def measure(progress, path, *, saved=False):
+                nonlocal last_moves
+                moves = meters.counts["moves"]
+                if moves == last_moves:
+                    return
+                last_moves = moves
+                if not saved:
+                    actor.save(path, source=actor.env.id, steps=progress)
+                run.scores.native_point(panel, name, factory, progress=progress, steps=moves,
+                                        checkpoint=path.name, training={"search_moves": meters.counts["search_moves"]},
+                                        inference=f"Polygames PUCT, {settings.baseline_rollouts} rollouts")
+
+            def halfway(spent):
+                if spent >= budget // 2:
+                    meters.boundary = None
+                    measure(spent, run.output / f"{name}_middle.pt")
+
+            measure(0, run.output / f"{name}_initial.pt")
+            meters.boundary = halfway
         AlphaZero(actor, settings, seed).run(meters)
         if meters.spent != budget:
             raise RuntimeError("Target budget not exhausted exactly")
-        checkpoint = run.output / f"{name}.pt"
         weight_id = actor.save(checkpoint, source=actor.env.id, steps=budget)
+        if run.scores.enabled:
+            measure(budget, checkpoint, saved=True)
         return {"checkpoint": checkpoint.name, "weight_sha256": weight_id,
-                "compute": dict(meters.counts), "decisions": meters.spent}
+                "compute": dict(meters.counts), "decisions": meters.spent,
+                "training_environment_steps": meters.counts["moves"]}
 
     source = HexPolicy(src, args.seed, args.device)
     scratch = HexPolicy(target, args.seed + 1, args.device)
@@ -200,13 +290,14 @@ def project(run, sizes):
     run.stage("ludii_channel_mapping", lambda: dict(mapping))
     zero.save(run.output / "zero_shot.pt")
 
-    def compete(policy, name):
-        records = []
+    def compete(policy, name, steps, checkpoint, progress):
+        records, measured = [], []
         for seat in (1, 2):
             result = None
             meter = Meter(phase="scoring")
             position = target.start()
             rng = random.Random(args.seed + seat)
+            seat_plies = [0, 0]
             while (result := result_for(position, settings.max_moves, seat)) is None:
                 contestant = policy if position.seat == seat else scratch
 
@@ -216,14 +307,25 @@ def project(run, sizes):
 
                 moves, visits = search(position, rng, meter, settings.baseline_rollouts,
                                        settings.max_moves, predictor)
+                seat_plies[position.seat - 1] += 1
                 meter.apply(position, moves[max(range(len(moves)), key=visits.__getitem__)])
             records.append({"seat": seat, "outcome": result, "decisions": position.steps,
                             "compute": dict(meter.counts)})
+            sides = ("Polygames", "Trained scratch") if seat == 1 else ("Trained scratch", "Polygames")
+            measured.append(dict(first=sides[0], second=sides[1], candidate_seat=seat, seed=args.seed,
+                                 opponent="Trained scratch", opening=[], plies=position.steps, seat_plies=seat_plies,
+                                 status="truncated" if result == "C" else "completed",
+                                 winner={"W": "Polygames", "L": "Trained scratch"}.get(result)))
         write_json(run.output / f"{name}_vs_scratch.json", records)
+        run.scores.from_games("transfer-vs-trained-scratch", "Hex", {"size": target.size, "swap": True},
+                              games=measured, progress=progress, steps=steps, checkpoint=checkpoint,
+                              protocol={"source": "existing PUCT comparison", "opening": "empty",
+                                        "opponent_checkpoint": "scratch.pt", "rollouts": settings.baseline_rollouts})
         return records
-    run.stage("zero_shot_vs_scratch", lambda: compete(zero, "zero"))
-    run.stage("target_fine_tune", lambda: train(fine, "fine", args.seed + 1))
-    run.stage("fine_tune_vs_scratch", lambda: compete(fine, "fine"))
+    run.stage("zero_shot_vs_scratch", lambda: compete(zero, "zero", 0, "zero_shot.pt", 0))
+    fit = run.stage("target_fine_tune", lambda: train(fine, "fine", args.seed + 1))
+    run.stage("fine_tune_vs_scratch", lambda: compete(fine, "fine", fit["training_environment_steps"],
+                                                       fit["checkpoint"], 1))
 
 
 def reproduce(run):

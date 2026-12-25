@@ -251,7 +251,7 @@ class HyperAgent:
             self.players = None
 
 
-def evaluate(artifact, track, *, output, modes=MODES, pairs=1, seed=2718, budget=None):
+def evaluate(artifact, track, *, output, modes=MODES, pairs=1, seed=2718, budget=None, win_scores=None):
     from joblib import load
 
     artifact, output = Path(artifact), Path(output)
@@ -301,11 +301,16 @@ def evaluate(artifact, track, *, output, modes=MODES, pairs=1, seed=2718, budget
             return HyperAgent(members, scores, mode, match_seed)
 
         reference = specs[POOL[1]]
+        panel = win_scores.native_panel(game, profile.get("board", {})) if win_scores and win_scores.enabled else None
         for mode in modes:
             row_stats = Counter()
+            challenger = dict(id=mode, mode=mode, adapter="hyper")
+            if panel is not None:
+                win_scores.native_point(panel, f"{track}-{mode}", lambda agent_seed: factory(
+                    game, challenger, profile, agent_seed), progress=0, steps=None,
+                    checkpoint=artifact, inference={"mode": mode, "component_budgets": budget})
             for index in range(pairs):
                 opening = arena.opening_for(game, profile, seed + index)
-                challenger = dict(id=mode, mode=mode, adapter="hyper")
                 for order in ((challenger, reference), (reference, challenger)):
                     row = arena.play(game, profile, *order, opening, seed + index, opponent_factory=factory)
                     report["games"].append(dict(mode=mode, **row))
@@ -315,4 +320,11 @@ def evaluate(artifact, track, *, output, modes=MODES, pairs=1, seed=2718, budget
                         row_stats[row["status"]] += 1
                 report["summary"][mode] = dict(row_stats)
                 (output / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            if win_scores is not None:
+                games = [dict(row, candidate_seat=1 if row["first"] == mode else 2, opponent=reference["id"])
+                         for row in report["games"] if row["mode"] == mode]
+                win_scores.from_games(f"{track}-{mode}-paper-reference", game, profile.get("board", {}),
+                                      games=games, progress=0, steps=None, checkpoint=artifact,
+                                      protocol={"source": "existing held-out native matches", "mode": mode,
+                                                "opponent": reference, "component_budgets": budget})
     return report

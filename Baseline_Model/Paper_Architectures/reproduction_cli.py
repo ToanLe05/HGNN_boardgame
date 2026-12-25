@@ -171,6 +171,9 @@ class Run:
             "seed": args.seed, "requested_stage": args.stage, "game": args.game,
             "status": "running", "stages": {}, "differences_from_paper": [],
         }
+        from .reproduction_scores import WinScores
+
+        self.scores = WinScores(self) if args.command == "run" else None
 
     def save(self):
         write_json(self.output / "run.json", self.data)
@@ -268,6 +271,10 @@ def parser(model, mode):
     p.add_argument("--python", help="Interpreter for the upstream child process")
     p.add_argument("--device", default="cpu")
     p.add_argument("--limit", type=int, help="Smoke-only limit on puzzles or games")
+    p.add_argument("--win-score", action="store_true", help="Evaluate supported checkpoints against a fixed panel")
+    p.add_argument("--score-games", type=int, help="Even games per opponent (2 smoke, 100 paper)")
+    p.add_argument("--score-opponent", action="append", help="Select a fixed roster ID or Random/UCT. Repeat as needed.")
+    p.add_argument("--score-max-plies", type=int, help="Ply cap for evaluation after the paired opening")
     return p
 
 
@@ -294,6 +301,14 @@ def main(model, mode, argv=None):
         p.error("--limit requires a positive number and --preset smoke")
     if any(x is not None and x < 1 for x in (args.source_size, args.target_size)):
         p.error("Board sizes must be positive")
+    if args.score_games is not None and (args.score_games < 2 or args.score_games % 2):
+        p.error("--score-games must be an even integer of at least 2")
+    if args.score_max_plies is not None and args.score_max_plies < 1:
+        p.error("--score-max-plies must be positive")
+    if args.score_opponent and len(set(args.score_opponent)) != len(args.score_opponent):
+        p.error("Choose each --score-opponent at most once")
+    if any(x is not None for x in (args.score_games, args.score_opponent, args.score_max_plies)) and not args.win_score:
+        p.error("Use --win-score with the fixed-panel options")
     if args.command == "plan":
         value = plan(model, mode, args)
         if args.output:
@@ -343,6 +358,8 @@ def main(model, mode, argv=None):
         run.data.update(status="failed", reason=str(error), traceback="error.log")
         exit_code = 1
     finally:
+        if run.scores is not None:
+            run.scores.finish(run.data["status"])
         run.save()
         print(f"{run.data['status']}: {output / 'run.json'}")
         if "reason" in run.data:
