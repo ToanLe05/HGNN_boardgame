@@ -41,7 +41,7 @@ if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
 }
 
 if (-not $SkipPythonInstall) {
-    & $python -m pip install -r (Join-Path $portable 'windows-requirements.txt')
+    & $python -m pip install --no-compile -r (Join-Path $portable 'windows-requirements.txt')
     if ($LASTEXITCODE -ne 0) { throw 'Windows dependencies failed to install.' }
 }
 
