@@ -525,9 +525,25 @@ wsl.exe -d $Distro --exec $Native.python -B "$LinuxRepo/$Paper/GRUSM_ESP/run_ori
 | `git`, `py` hoặc `pwsh` không được nhận | Đóng cửa sổ, mở lại PowerShell 7 từ Start, rồi kiểm tra phiên bản ở bước 2. |
 | Ubuntu hiện WSL 1 hoặc không khởi động | Đọc `wsl --list --verbose`. Thực hiện lại bước 2 với đúng tên distro. Nếu máy báo thiếu ảo hóa, mở Task Manager → Performance → CPU để kiểm tra `Virtualization`. [Sửa lỗi WSL](https://learn.microsoft.com/windows/wsl/troubleshooting) |
 | `Fixed opponent files are missing` hoặc `WSL Ludii bridge missing` | Chạy lại lệnh cài ở bước 3 có `-WinScore`. |
+| `FileNotFoundError: .../MiniHexchess/variants.ini` khi fit Ludii Hyper-Agents project | Cập nhật repo và chạy lại phần fit trước khi đánh giá. Xem lệnh bên dưới. |
 | Tải một file bị gián đoạn | Chạy lại đúng lệnh vừa dùng sau khi có mạng. Nếu báo sai SHA-256, đối chiếu đúng tên file lỗi trong log và đổi tên riêng file đó trước khi tải lại. |
 | `FAIL` hoặc điểm trống | Mở `run.json`, `error.log` hoặc `win_score.json` ở đường dẫn trong `Detail`. `truncated`, `errors` và `illegal_moves` cho biết ván nào không có kết quả hợp lệ. |
 | Lô bị mất điện hoặc đóng cửa sổ | Giữ thư mục `outputs`. Chạy lại baseline bị gián đoạn theo bước 4 để có thư mục mới, rồi chạy lệnh tổng hợp ở bước 5. |
 | `nauc_common.csv` trống | Xem `nauc_actions.csv` và cột `win_score_status` trong `runs.csv`. Cần hai series hoàn tất có đoạn nước giao nhau và cùng cấu hình chấm. |
+
+**Chạy lại Ludii Hyper-Agents project trên Linux.** Bước fit đọc luật MiniHexchess để trích đặc trưng từ các game huấn luyện trong kho round-robin. Ba lượt giữ riêng Qubic, GameOfY và Hex có thể cùng lỗi nếu bản clone thiếu file luật. Khi fit lỗi, bước đánh giá sẽ bị bỏ qua vì chưa có mô hình đã fit.
+
+Tại thư mục gốc của repo, dùng môi trường Python của lần chạy trước. Các lệnh sau cập nhật mã và chạy lại ba lượt, mỗi lượt fit rồi đánh giá trên game được giữ riêng.
+
+```bash
+git pull --ff-only origin main &&
+git ls-files --error-unmatch MiniHexchess/variants.ini &&
+(
+for game in 'Qubic:ludii56' GameOfY Hex; do
+  python -B Baseline_Model/Paper_Architectures/Ludii_Hyper_Agents/run_project.py \
+    run --preset paper --stage all --game "$game" --win-score || exit "$?"
+done
+)
+```
 
 Khi chia sẻ kết quả, gửi mã commit, thư mục report, và `run.json` cùng log cần đối chiếu. Người nhận có thể đọc seed, luật bàn, ngân sách và đối thủ của chính lượt đó.

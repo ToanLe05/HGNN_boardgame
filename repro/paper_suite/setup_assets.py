@@ -132,6 +132,9 @@ def fixed_assets(*, install):
 
 
 def check():
+    if not (ROOT / "MiniHexchess/variants.ini").is_file():
+        raise RuntimeError("Missing MiniHexchess/variants.ini. Update the Git checkout before running the paper suite.")
+    import_module("MiniHexchess.rules")
     for path, _, expected in DOWNLOADS:
         require_hash(path, expected)
     for path, expected in ARCHIVE_FILES:
